@@ -19,9 +19,1840 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20128%20128%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230F766E%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2314B8A6%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2228%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cpath%20d%3D%22M26%2068c0%2021%2017%2036%2038%2036s38-15%2038-36H26z%22%20fill%3D%22%23FFFFFF%22/%3E%0A%20%20%3Cpath%20d%3D%22M36%2062c2-11%2013-19%2028-19s26%208%2028%2019H36z%22%20fill%3D%22%23CCFBF1%22/%3E%0A%20%20%3Crect%20x%3D%2244%22%20y%3D%22102%22%20width%3D%2240%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22%2399F6E4%22/%3E%0A%20%20%3Ccircle%20cx%3D%2288%22%20cy%3D%2236%22%20r%3D%2214%22%20fill%3D%22%23FDE68A%22/%3E%0A%20%20%3Ctext%20x%3D%2288%22%20y%3D%2241%22%20text-anchor%3D%22middle%22%20font-size%3D%2216%22%20font-weight%3D%22800%22%20font-family%3D%22sans-serif%22%20fill%3D%22%2392400E%22%3E%E2%82%AB%3C/text%3E%0A%3C/svg%3E" />
+  <style>
+:root {
+  --outer-bg: #E5E7EB;
+  --bg: #F3F4F6;
+  --surface: #FFFFFF;
+  --surface-alt: #F8FAFC;
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --nav-bg: rgba(255, 255, 255, 0.96);
+  --border: #E2E8F0;
+  --text: #111827;
+  --text-muted: #64748B;
+  --primary: #0F5E59;
+  --btn-primary-bg: #0F5E59;
+  --primary-light: #CCFBF1;
+  --primary-soft: #ECFDF5;
+  --primary-ink: #065F46;
+  --cash-ink: #047857;
+  --emerald: #10B981;
+  --sky: #0369A1;
+  --sky-soft: #E0F2FE;
+  --sky-border: #BAE6FD;
+  --sky-ink: #0369A1;
+  --amber: #B45309;
+  --amber-soft: #FEF3C7;
+  --amber-border: #FCD34D;
+  --amber-ink: #92400E;
+  --indigo: #4F46E5;
+  --indigo-soft: #EEF2FF;
+  --indigo-border: #C7D2FE;
+  --indigo-ink: #3730A3;
+  --rose: #BE123C;
+  --rose-soft: #FFF1F2;
+  --purple: #4F46E5;
+  --purple-soft: #EEF2FF;
+  --danger: #DC2626;
+  --danger-border: #FECDD3;
+  --hero-gradient: linear-gradient(140deg, #0F172A 0%, #113A44 52%, #0F5E59 100%);
+  --cal-weekend: #ECFDF5;
+  --cal-weekend-border: #86EFAC;
+  --cal-full-cut: #F0FDF4;
+  --cal-full-cut-border: #BBF7D0;
+  --cal-trip-bg: #EEF2FF;
+  --cal-trip-border: #A5B4FC;
+  --cal-leave-bg: #FFF1F2;
+  --cal-leave-border: #FDA4AF;
+  --cal-holiday-bg: #FEF3C7;
+  --cal-holiday-border: #F59E0B;
+  --cal-past-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --today-bg: #ECFDF5;
+  --today-ring: #0F5E59;
+  --today-glow: rgba(15, 94, 89, 0.24);
+  --future-bg: #EAEFF5;
+  --future-border: #CBD5E1;
+  --future-overlay: rgba(15, 23, 42, 0.14);
+  --dot-eat: #CBD5E1;
+  --cut-border: #6EE7B7;
+  --eat-border: #CBD5E1;
+  --toast-bg: #111827;
+  --toast-text: #FFFFFF;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --outer-bg: #05080F;
+  --bg: #0B101B;
+  --surface: #131B2B;
+  --surface-alt: #1A2438;
+  --header-bg: rgba(19, 27, 43, 0.92);
+  --nav-bg: rgba(19, 27, 43, 0.95);
+  --border: #25324A;
+  --text: #F1F5F9;
+  --text-muted: #94A3B8;
+  --primary: #2DD4BF;
+  --btn-primary-bg: #0F766E;
+  --primary-light: #134E4A;
+  --primary-soft: rgba(20, 184, 166, 0.16);
+  --primary-ink: #5EEAD4;
+  --cash-ink: #34D399;
+  --emerald: #10B981;
+  --sky: #38BDF8;
+  --sky-soft: rgba(56, 189, 248, 0.14);
+  --sky-border: rgba(56, 189, 248, 0.34);
+  --sky-ink: #7DD3FC;
+  --amber: #FBBF24;
+  --amber-soft: rgba(245, 158, 11, 0.18);
+  --amber-border: rgba(245, 158, 11, 0.38);
+  --amber-ink: #FDE68A;
+  --indigo: #818CF8;
+  --indigo-soft: rgba(99, 102, 241, 0.2);
+  --indigo-border: rgba(129, 140, 248, 0.42);
+  --indigo-ink: #C7D2FE;
+  --rose: #FB7185;
+  --rose-soft: rgba(225, 29, 72, 0.18);
+  --purple: #818CF8;
+  --purple-soft: rgba(99, 102, 241, 0.2);
+  --danger: #F87171;
+  --danger-border: rgba(248, 113, 113, 0.35);
+  --hero-gradient: linear-gradient(140deg, #0D1B2A 0%, #10323C 55%, #0D4A47 100%);
+  --cal-weekend: rgba(16, 185, 129, 0.14);
+  --cal-weekend-border: rgba(16, 185, 129, 0.42);
+  --cal-full-cut: rgba(16, 185, 129, 0.1);
+  --cal-full-cut-border: rgba(16, 185, 129, 0.3);
+  --cal-trip-bg: rgba(99, 102, 241, 0.22);
+  --cal-trip-border: rgba(129, 140, 248, 0.6);
+  --cal-leave-bg: rgba(225, 29, 72, 0.2);
+  --cal-leave-border: rgba(251, 113, 133, 0.58);
+  --cal-holiday-bg: rgba(217, 119, 6, 0.22);
+  --cal-holiday-border: rgba(251, 191, 36, 0.62);
+  --cal-past-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --today-bg: rgba(20, 184, 166, 0.16);
+  --today-ring: #2DD4BF;
+  --today-glow: rgba(45, 212, 191, 0.25);
+  --future-bg: #0D1320;
+  --future-border: #25324A;
+  --future-overlay: rgba(2, 6, 23, 0.48);
+  --dot-eat: #475569;
+  --cut-border: rgba(16, 185, 129, 0.5);
+  --eat-border: #334155;
+  --toast-bg: #F1F5F9;
+  --toast-text: #0F172A;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--outer-bg);
+  color: var(--text);
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14.5px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.inline-icon-lbl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.inline-icon-lbl svg {
+  flex-shrink: 0;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
+}
+
+/* Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px 10px;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.brand > div {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--hero-gradient);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.header-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.theme-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-single { background: var(--sky-soft); color: var(--sky-ink); }
+.badge-married { background: var(--rose-soft); color: var(--rose); }
+.badge-transition { background: var(--amber-soft); color: var(--amber-ink); }
+.badge-locked { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+
+.month-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+}
+
+.month-label-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  padding: 6px 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.month-pill-today {
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 36px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.icon-btn:active {
+  background: var(--border);
+}
+
+/* Main Content */
+.app-main {
+  flex: 1;
+  padding: 12px 12px calc(86px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.card-sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* Hero Card */
+.hero-card {
+  background: var(--hero-gradient);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 15px;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.hero-caption {
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.segmented {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.segmented-full {
+  width: 100%;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.seg-btn.active {
+  background: #FFFFFF;
+  color: #0F766E;
+}
+
+.segmented-full .seg-btn {
+  flex: 1;
+  color: var(--text-muted);
+  border-radius: 9px;
+  padding: 8px 6px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.segmented-full .seg-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 10px;
+}
+
+.metric-box {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-md);
+  padding: 11px 12px;
+}
+
+.metric-label {
+  font-size: 11.5px;
+  opacity: 0.9;
+}
+
+.metric-value {
+  font-size: 21px;
+  font-weight: 800;
+  margin-top: 3px;
+  letter-spacing: -0.02em;
+}
+
+.metric-sub {
+  font-size: 11.5px;
+  opacity: 0.88;
+  margin-top: 2px;
+}
+
+.hero-alt-line {
+  margin-top: 9px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.13);
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hero-alt-line[hidden] {
+  display: none;
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.hero-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+/* Lock Banner */
+.lock-banner {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  color: var(--amber-ink);
+  border-radius: var(--radius-md);
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lock-banner-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lock-banner[hidden] {
+  display: none;
+}
+
+.text-link-btn {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+/* Quick Today Bar */
+.quick-today-card[hidden] {
+  display: none;
+}
+
+.quick-today-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.quick-today-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-left: 6px;
+}
+
+.quick-today-actions {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.quick-pill {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  border-radius: 10px;
+  padding: 7px 4px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 46px;
+  justify-content: center;
+}
+
+.quick-pill small {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.quick-pill.is-cut {
+  background: var(--primary-soft);
+  border-color: var(--cut-border);
+  color: var(--primary-ink);
+}
+
+.quick-pill.is-eat {
+  background: var(--sky-soft);
+  border-color: var(--sky-border);
+  color: var(--sky-ink);
+}
+
+.quick-pill.is-duty-day {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  color: var(--amber-ink);
+}
+
+.quick-pill.is-duty-night {
+  background: var(--indigo-soft);
+  border-color: var(--indigo-border);
+  color: var(--indigo-ink);
+}
+
+/* Calendar Grid */
+.calendar-card {
+  padding: 12px 10px;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.calendar-weekdays .wknd {
+  color: var(--rose);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.cal-cell {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 11px;
+  min-height: 66px;
+  padding: 5px 3px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.08s ease, border-color 0.12s ease;
+}
+
+.cal-cell.is-past {
+  box-shadow: var(--cal-past-shadow);
+}
+
+.cal-cell.is-future {
+  background: var(--future-bg);
+  border-style: dashed;
+  border-color: var(--future-border);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.cal-cell.is-future > * {
+  opacity: 0.58;
+  filter: saturate(0.68);
+}
+
+.cal-cell.is-future::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--future-overlay);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.cal-cell:active {
+  transform: scale(0.96);
+}
+
+.cal-cell.empty {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+
+.cal-cell.has-full-cut {
+  background: var(--cal-full-cut);
+  border-color: var(--cal-full-cut-border);
+}
+
+.cal-cell.is-weekend {
+  background: var(--cal-weekend);
+  border-color: var(--cal-weekend-border);
+}
+
+.cal-cell.has-trip {
+  background: var(--cal-trip-bg);
+  border-color: var(--cal-trip-border);
+}
+
+.cal-cell.has-leave {
+  background: var(--cal-leave-bg);
+  border-color: var(--cal-leave-border);
+}
+
+.cal-cell.has-holiday {
+  background: var(--cal-holiday-bg);
+  border-color: var(--cal-holiday-border);
+}
+
+.cal-cell.is-today {
+  border: 2px solid var(--today-ring);
+  box-shadow: 0 4px 14px var(--today-glow);
+}
+
+.cal-cell.is-today:not(.has-holiday):not(.has-leave):not(.has-trip):not(.is-weekend) {
+  background: var(--today-bg);
+}
+
+.cal-cell.is-today .cal-day-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--today-ring);
+  color: var(--surface);
+  display: inline-grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.cal-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.cal-day-num {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cal-cell.is-weekend .cal-day-num {
+  color: var(--rose);
+}
+
+.cal-flags {
+  display: inline-flex;
+  gap: 1px;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.flag-day { color: var(--amber); }
+.flag-night { color: var(--indigo); }
+.flag-wedding { font-size: 10px; }
+
+.cal-dots {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 3px 0 2px;
+}
+
+.dot {
+  width: 9px;
+  height: 5px;
+  border-radius: 99px;
+  display: inline-block;
+}
+
+.dot-cut {
+  background: var(--emerald);
+}
+
+.dot-eat {
+  background: var(--dot-eat);
+}
+
+.dot-eat-milk {
+  background: var(--sky);
+  opacity: 0.75;
+}
+
+.cal-cash {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--cash-ink);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.cal-cash.zero {
+  color: var(--sky);
+  font-weight: 600;
+}
+
+.cal-milk-inline {
+  color: var(--sky);
+  font-weight: 600;
+}
+
+.calendar-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.legend-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-icon {
+  font-size: 12px;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+.swatch-past {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--cal-past-shadow);
+}
+
+.swatch-today {
+  background: var(--today-bg);
+  border: 2px solid var(--today-ring);
+}
+
+.swatch-weekend {
+  background: var(--cal-weekend);
+  border: 1.5px solid var(--cal-weekend-border);
+}
+
+.swatch-trip {
+  background: var(--cal-trip-bg);
+  border: 1.5px solid var(--cal-trip-border);
+}
+
+.swatch-leave {
+  background: var(--cal-leave-bg);
+  border: 1.5px solid var(--cal-leave-border);
+}
+
+.swatch-holiday {
+  background: var(--cal-holiday-bg);
+  border: 1.5px solid var(--cal-holiday-border);
+}
+
+.swatch-future {
+  background: var(--future-bg);
+  border: 1.5px dashed var(--future-border);
+}
+
+/* Buttons & Forms */
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.section-desc {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.primary-btn, .secondary-btn, .danger-btn {
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 14px;
+  min-height: 44px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: opacity 0.12s ease;
+}
+
+.primary-btn {
+  background: var(--btn-primary-bg);
+  color: #FFFFFF;
+}
+
+.secondary-btn {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.danger-btn {
+  background: var(--rose-soft);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: 13px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.stack-form, .stack-list, .stack-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.form-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.field > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.field input, .field select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 14px;
+  color: var(--text);
+  font-family: inherit;
+}
+
+.field input:focus, .field select:focus {
+  outline: 2px solid rgba(15, 118, 110, 0.25);
+  border-color: var(--primary);
+}
+
+.check-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  height: 42px;
+}
+
+.check-pill {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.check-pill input {
+  width: auto;
+  min-height: auto;
+  margin: 0;
+}
+
+/* List Items */
+.item-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.item-card-alt {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.item-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.item-title {
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.item-meta {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.item-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mini-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mini-btn.danger {
+  color: var(--danger);
+  border-color: var(--danger-border);
+  background: var(--rose-soft);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.tag-trip { background: var(--purple-soft); color: var(--purple); }
+.tag-leave { background: var(--rose-soft); color: var(--rose); }
+.tag-holiday { background: var(--amber-soft); color: var(--amber-ink); }
+.tag-day { background: var(--amber-soft); color: var(--amber-ink); }
+.tag-night { background: var(--indigo-soft); color: var(--indigo-ink); }
+.tag-cash { background: var(--primary-soft); color: var(--cash-ink); }
+.tag-milk { background: var(--sky-soft); color: var(--sky-ink); }
+
+.empty-state {
+  text-align: center;
+  padding: 20px 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+  background: var(--surface-alt);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+}
+
+/* Summary Tab */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.kpi-cell {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 9px 8px;
+  text-align: center;
+}
+
+.kpi-num {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.kpi-lbl {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.sub-heading {
+  margin: 14px 0 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th, .data-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.data-table th {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.data-table th.num, .data-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table tfoot td {
+  font-weight: 700;
+  border-top: 2px solid var(--border);
+  border-bottom: none;
+  background: var(--surface-alt);
+}
+
+.reasons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.reason-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--surface-alt);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.reason-row strong {
+  white-space: nowrap;
+}
+
+.cut-days-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.cut-day-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.history-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.history-card {
+  flex: 0 0 154px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.history-card.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.milk-withdrawal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--sky-soft);
+  border: 1px solid var(--sky-border);
+  color: var(--sky-ink);
+  font-size: 11px;
+  font-weight: 700;
+  width: fit-content;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.history-milk-balance {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Milk Ledger Card */
+.milk-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.milk-kpi-cell {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 9px 7px;
+  text-align: center;
+}
+
+.milk-kpi-cell.is-balance {
+  background: var(--sky-soft);
+  border-color: var(--sky-border);
+}
+
+.milk-kpi-num {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.milk-kpi-cell.is-balance .milk-kpi-num {
+  color: var(--sky-ink);
+}
+
+.milk-kpi-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.milk-controls-row {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.milk-controls-row .field select {
+  min-height: 36px;
+  font-size: 12.5px;
+  padding: 5px 8px;
+}
+
+.close-month-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.close-check-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.close-check-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Settings */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.setting-row-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.setting-row-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.setting-row-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.switch-toggle {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--dot-eat);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.16s ease, border-color 0.16s ease;
+  padding: 0;
+}
+
+.switch-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.16s ease;
+}
+
+.switch-toggle.is-on {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.switch-toggle.is-on::after {
+  transform: translateX(20px);
+}
+
+.mode-detail-bar {
+  margin-top: 6px;
+}
+
+.mode-detail-panel {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.mode-detail-panel[hidden] {
+  display: none;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 14px 0;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.preset-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.chip-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.rate-total-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+}
+
+.file-btn {
+  cursor: pointer;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+}
+
+.nav-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.nav-btn.active {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* Bottom Sheet Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.bottom-sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 88dvh;
+  background: var(--surface);
+  border-radius: 22px 22px 0 0;
+  padding: 8px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.18s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(24px); opacity: 0.7; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  background: #CBD5E1;
+  border-radius: 999px;
+  margin: 0 auto 10px;
+  flex-shrink: 0;
+}
+
+.sheet-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.sheet-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.sheet-sub {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.sheet-body {
+  overflow-y: auto;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sheet-summary-strip {
+  display: flex;
+  gap: 8px;
+}
+
+.sheet-stat {
+  flex: 1;
+  border-radius: 12px;
+  padding: 9px 11px;
+  font-size: 13px;
+}
+
+.sheet-stat-cash { background: var(--primary-soft); color: var(--primary-ink); }
+.sheet-stat-milk { background: var(--sky-soft); color: var(--sky-ink); }
+
+.duty-toggle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.duty-toggle-btn {
+  border: 1.5px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.duty-toggle-btn.active-day {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+  color: var(--amber-ink);
+}
+
+.duty-toggle-btn.active-night {
+  background: var(--indigo-soft);
+  border-color: var(--indigo);
+  color: var(--indigo-ink);
+}
+
+.duty-impact-note {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  color: var(--amber-ink);
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 12.5px;
+}
+
+.meal-card {
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.meal-card.is-cut {
+  border-color: var(--cut-border);
+  background: var(--cal-full-cut);
+}
+
+.meal-card.is-eat {
+  border-color: var(--sky-border);
+  background: var(--surface-alt);
+}
+
+.meal-info-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meal-info-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.meal-switch-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  min-height: 38px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.meal-switch-btn.btn-cut {
+  background: #059669;
+  color: #FFFFFF;
+}
+
+.meal-switch-btn.btn-eat {
+  background: #0284C7;
+  color: #FFFFFF;
+}
+
+.trip-visual-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trip-day-block {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.trip-day-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.trip-day-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.trip-day-hint {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.trip-meal-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.trip-meal-pill {
+  min-height: 48px;
+  border-radius: 10px;
+  padding: 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+.trip-meal-pill:active {
+  transform: scale(0.97);
+}
+
+.trip-meal-pill small {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.trip-meal-pill.is-cut {
+  background: var(--primary-soft);
+  border: 1.5px solid var(--emerald);
+  color: var(--primary-ink);
+}
+
+.trip-meal-pill.is-eat {
+  background: var(--surface);
+  border: 1.5px solid var(--eat-border);
+  color: var(--text-muted);
+}
+
+.trip-day-caption {
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 600;
+  margin-top: 7px;
+}
+
+.trip-middle-pill {
+  background: var(--primary-soft);
+  border: 1px dashed var(--cut-border);
+  color: var(--primary-ink);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.note-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.note-chip {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.note-chip.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+}
+
+.trip-preview-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--toast-bg);
+  color: var(--toast-text);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 80;
+  max-width: 90vw;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.mt-12 { margin-top: 12px; }
+.mb-8 { margin-bottom: 8px; }
+.mb-10 { margin-bottom: 10px; }
+.mb-12 { margin-bottom: 12px; }
+
+</style>
 </head>
 <body>
   <div class="app-shell">
@@ -506,8 +2337,3140 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/engine.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/app.js"></script>
+  <script>
+(function (root) {
+  'use strict';
+
+  const MEALS = ['breakfast', 'lunch', 'dinner'];
+  const MEAL_LABELS = {
+    breakfast: 'Sáng',
+    lunch: 'Trưa',
+    dinner: 'Tối',
+  };
+  const MEAL_INDEX = {
+    breakfast: 0,
+    lunch: 1,
+    dinner: 2,
+  };
+  const DOW_LABELS = {
+    1: 'T2',
+    2: 'T3',
+    3: 'T4',
+    4: 'T5',
+    5: 'T6',
+    6: 'T7',
+    7: 'CN',
+  };
+  const DOW_FULL = {
+    1: 'Thứ 2',
+    2: 'Thứ 3',
+    3: 'Thứ 4',
+    4: 'Thứ 5',
+    5: 'Thứ 6',
+    6: 'Thứ 7',
+    7: 'Chủ nhật',
+  };
+
+  const DEFAULT_RATE = { breakfast: 66000, lunch: 92000, dinner: 92000 };
+
+  function pad2(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
+  function parseDateStr(dateStr) {
+    const parts = String(dateStr || '').split('-');
+    return {
+      year: Number(parts[0]),
+      month: Number(parts[1]),
+      day: Number(parts[2]),
+    };
+  }
+
+  function formatDateStr(year, month, day) {
+    return `${year}-${pad2(month)}-${pad2(day)}`;
+  }
+
+  function formatDisplayDate(dateStr) {
+    if (!dateStr) return '';
+    const { year, month, day } = parseDateStr(dateStr);
+    return `${pad2(day)}/${pad2(month)}/${year}`;
+  }
+
+  function formatShortDate(dateStr) {
+    if (!dateStr) return '';
+    const { month, day } = parseDateStr(dateStr);
+    return `${pad2(day)}/${pad2(month)}`;
+  }
+
+  function toMonthKey(dateStr) {
+    return String(dateStr || '').slice(0, 7);
+  }
+
+  function parseMonthKey(monthKey) {
+    const parts = String(monthKey || '').split('-');
+    return {
+      year: Number(parts[0]),
+      month: Number(parts[1]),
+    };
+  }
+
+  function formatMonthLabel(monthKey) {
+    const { year, month } = parseMonthKey(monthKey);
+    return `Tháng ${pad2(month)}/${year}`;
+  }
+
+  function getTodayStr() {
+    const d = new Date();
+    return formatDateStr(d.getFullYear(), d.getMonth() + 1, d.getDate());
+  }
+
+  function getCurrentMonthKey() {
+    return toMonthKey(getTodayStr());
+  }
+
+  function getDaysInMonth(monthKey) {
+    const { year, month } = parseMonthKey(monthKey);
+    return new Date(year, month, 0).getDate();
+  }
+
+  function getIsoWeekday(dateStr) {
+    const { year, month, day } = parseDateStr(dateStr);
+    const d = new Date(year, month - 1, day);
+    return ((d.getDay() + 6) % 7) + 1; // 1 = Mon (T2) ... 7 = Sun (CN)
+  }
+
+  function shiftMonth(monthKey, delta) {
+    const { year, month } = parseMonthKey(monthKey);
+    const d = new Date(year, month - 1 + delta, 1);
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+  }
+
+  function formatVnd(amount) {
+    const num = Math.round(Number(amount) || 0);
+    return num.toLocaleString('vi-VN') + ' đ';
+  }
+
+  function formatCompactVnd(amount) {
+    const num = Math.round(Number(amount) || 0);
+    if (num >= 1000000) {
+      const m = num / 1000000;
+      return (Number.isInteger(m) ? m : m.toFixed(2).replace(/\.?0+$/, '')) + 'tr';
+    }
+    if (num >= 1000) {
+      return Math.round(num / 1000) + 'k';
+    }
+    return String(num);
+  }
+
+  function getModeForDate(state, dateStr) {
+    const history = Array.isArray(state.statusHistory) ? state.statusHistory : [];
+    let resolved = state.baseMode === 'married' ? 'married' : 'single';
+    let bestDate = '';
+    for (let i = 0; i < history.length; i++) {
+      const entry = history[i];
+      if (!entry || !entry.effectiveDate) continue;
+      if (entry.effectiveDate <= dateStr && entry.effectiveDate >= bestDate) {
+        bestDate = entry.effectiveDate;
+        resolved = entry.mode === 'married' ? 'married' : 'single';
+      }
+    }
+    return resolved;
+  }
+
+  function getMonthModeSummary(state, monthKey) {
+    const days = getDaysInMonth(monthKey);
+    const firstDay = `${monthKey}-01`;
+    const lastDay = `${monthKey}-${pad2(days)}`;
+    const startMode = getModeForDate(state, firstDay);
+    const endMode = getModeForDate(state, lastDay);
+    const transitions = (state.statusHistory || [])
+      .filter((h) => h && toMonthKey(h.effectiveDate) === monthKey)
+      .sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
+    return {
+      startMode,
+      endMode,
+      hasTransition: transitions.length > 0 || startMode !== endMode,
+      transitions,
+    };
+  }
+
+  function getRateForMonth(state, monthKey) {
+    const monthly = state.monthlyRates && state.monthlyRates[monthKey];
+    if (monthly) {
+      return {
+        breakfast: Number(monthly.breakfast) || 0,
+        lunch: Number(monthly.lunch) || 0,
+        dinner: Number(monthly.dinner) || 0,
+        source: 'month_override',
+      };
+    }
+
+    const hist = Array.isArray(state.rateEffectiveHistory) ? state.rateEffectiveHistory : [];
+    let best = null;
+    for (let i = 0; i < hist.length; i++) {
+      const h = hist[i];
+      if (!h || !h.fromMonth) continue;
+      if (h.fromMonth <= monthKey && (!best || h.fromMonth >= best.fromMonth)) {
+        best = h;
+      }
+    }
+    if (best) {
+      return {
+        breakfast: Number(best.breakfast) || 0,
+        lunch: Number(best.lunch) || 0,
+        dinner: Number(best.dinner) || 0,
+        source: 'effective_from',
+        fromMonth: best.fromMonth,
+      };
+    }
+
+    const def = state.defaultRate || DEFAULT_RATE;
+    return {
+      breakfast: Number(def.breakfast) || 0,
+      lunch: Number(def.lunch) || 0,
+      dinner: Number(def.dinner) || 0,
+      source: 'default',
+    };
+  }
+
+  function slotKey(dateStr, meal) {
+    return `${dateStr}_${MEAL_INDEX[meal]}`;
+  }
+
+  function tripCoversSlot(trip, dateStr, meal) {
+    if (!trip || !trip.startDate || !trip.endDate) return false;
+    if (trip.startDate === trip.endDate && Array.isArray(trip.singleDayMeals)) {
+      return dateStr === trip.startDate && trip.singleDayMeals.indexOf(meal) !== -1;
+    }
+    const sKey = slotKey(trip.startDate, trip.startMeal || 'breakfast');
+    const eKey = slotKey(trip.endDate, trip.endMeal || 'dinner');
+    const cur = slotKey(dateStr, meal);
+    return sKey <= cur && cur <= eKey;
+  }
+
+  function getReasonLabel(reason) {
+    switch (reason) {
+      case 'default_workday':
+        return 'Lịch thường';
+      case 'default_weekend':
+        return 'Cuối tuần (T7/CN)';
+      case 'default_married_fri':
+        return 'Tối T6 (Có GĐ)';
+      case 'leave':
+        return 'Đi phép';
+      case 'trip':
+        return 'Công tác';
+      case 'holiday':
+        return 'Ngày lễ';
+      case 'duty_day':
+        return 'Trực ngày';
+      case 'duty_night':
+        return 'Trực đêm';
+      case 'manual_cut':
+        return 'Cắt thủ công';
+      case 'manual_eat':
+        return 'Báo ăn thủ công';
+      default:
+        return '';
+    }
+  }
+
+  function resolveAutoMealStatus(state, dateStr, meal) {
+    const mode = getModeForDate(state, dateStr);
+    const dow = getIsoWeekday(dateStr);
+    const duty = (state.duties && state.duties[dateStr]) || { day: false, night: false };
+    const trips = Array.isArray(state.trips) ? state.trips : [];
+
+    let status = 'eat';
+    if (dow >= 6) {
+      status = 'cut';
+    } else if (dow === 5 && meal === 'dinner' && mode === 'married') {
+      status = 'cut';
+    }
+
+    for (let t = 0; t < trips.length; t++) {
+      if (tripCoversSlot(trips[t], dateStr, meal)) {
+        status = 'cut';
+        break;
+      }
+    }
+
+    if (duty.day && (meal === 'breakfast' || meal === 'lunch')) {
+      status = 'eat';
+    }
+    if (duty.night && meal === 'dinner') {
+      status = 'eat';
+    }
+
+    return status;
+  }
+
+  function resolveDay(state, dateStr) {
+    const mode = getModeForDate(state, dateStr);
+    const dow = getIsoWeekday(dateStr);
+    const monthKey = toMonthKey(dateStr);
+    const rate = getRateForMonth(state, monthKey);
+    const duty = (state.duties && state.duties[dateStr]) || { day: false, night: false };
+    const manual = (state.manualOverrides && state.manualOverrides[dateStr]) || {};
+    const note = (state.dayNotes && state.dayNotes[dateStr]) || '';
+    const trips = Array.isArray(state.trips) ? state.trips : [];
+    const transitionEntry = (state.statusHistory || []).find((h) => h && h.effectiveDate === dateStr) || null;
+
+    const meals = {};
+    let totalCash = 0;
+    let totalMilk = 0;
+    let cutCount = 0;
+    let eatCount = 0;
+    let hasManual = false;
+    let hasLeave = false;
+    let hasTrip = false;
+    let hasHoliday = false;
+    let restDutyImpact = {
+      mealsCount: 0,
+      extraMilk: 0,
+      cashReduced: 0,
+      mealNames: [],
+    };
+
+    for (let i = 0; i < MEALS.length; i++) {
+      const m = MEALS[i];
+
+      // 1. Default weekly schedule
+      let baseStatus = 'eat';
+      let baseReason = 'default_workday';
+      if (dow >= 6) {
+        baseStatus = 'cut';
+        baseReason = 'default_weekend';
+      } else if (dow === 5 && m === 'dinner' && mode === 'married') {
+        baseStatus = 'cut';
+        baseReason = 'default_married_fri';
+      }
+
+      let status = baseStatus;
+      let reason = baseReason;
+
+      // 2. Leave / Business trip
+      let coveredByTrip = null;
+      for (let t = 0; t < trips.length; t++) {
+        if (tripCoversSlot(trips[t], dateStr, m)) {
+          coveredByTrip = trips[t];
+          break;
+        }
+      }
+      if (coveredByTrip) {
+        status = 'cut';
+        if (coveredByTrip.type === 'leave') hasLeave = true;
+        else if (coveredByTrip.type === 'holiday') hasHoliday = true;
+        else hasTrip = true;
+        // Preserve rest-day reason if it was already cut by weekend/married-Fri
+        reason = baseStatus === 'eat' ? coveredByTrip.type : baseReason;
+      }
+
+      // 3. Duty overrides (Trực ngày / Trực đêm)
+      if (duty.day && (m === 'breakfast' || m === 'lunch')) {
+        status = 'eat';
+        reason = 'duty_day';
+      }
+      if (duty.night && m === 'dinner') {
+        status = 'eat';
+        reason = 'duty_night';
+      }
+
+      // 4. Manual override (highest precedence)
+      if (manual[m] === 'eat' || manual[m] === 'cut') {
+        status = manual[m];
+        reason = status === 'cut' ? 'manual_cut' : 'manual_eat';
+        hasManual = true;
+      }
+
+      const unitRate = Math.max(0, Math.round(Number(rate[m]) || 0));
+      const cash = status === 'cut' ? unitRate : 0;
+      const milk = status === 'eat' && (m === 'lunch' || m === 'dinner') ? 1 : 0;
+      const isRestDutyOverride =
+        (reason === 'duty_day' || reason === 'duty_night') &&
+        (baseStatus === 'cut' || Boolean(coveredByTrip && coveredByTrip.type === 'holiday'));
+
+      const cleanNote = String(note || '').trim();
+      let displayReason = getReasonLabel(reason);
+      if ((reason === 'manual_cut' || reason === 'manual_eat') && cleanNote) {
+        displayReason = cleanNote;
+      } else if (reason === 'leave' && coveredByTrip && coveredByTrip.title) {
+        displayReason = `Đi phép: ${coveredByTrip.title}`;
+      } else if (reason === 'trip' && coveredByTrip && coveredByTrip.title) {
+        displayReason = `Công tác: ${coveredByTrip.title}`;
+      } else if (reason === 'holiday') {
+        displayReason =
+          coveredByTrip && coveredByTrip.title ? `Ngày lễ: ${coveredByTrip.title}` : 'Ngày lễ';
+      }
+
+      if (isRestDutyOverride) {
+        restDutyImpact.mealsCount += 1;
+        restDutyImpact.extraMilk += milk;
+        restDutyImpact.cashReduced += unitRate;
+        restDutyImpact.mealNames.push(MEAL_LABELS[m]);
+      }
+
+      if (status === 'cut') cutCount += 1;
+      else eatCount += 1;
+
+      totalCash += cash;
+      totalMilk += milk;
+
+      meals[m] = {
+        meal: m,
+        label: MEAL_LABELS[m],
+        status,
+        baseStatus,
+        reason,
+        reasonLabel: getReasonLabel(reason),
+        displayReason,
+        cash,
+        milk,
+        unitRate,
+        isManual: manual[m] === 'eat' || manual[m] === 'cut',
+        isRestDutyOverride,
+        coveredByTrip,
+      };
+    }
+
+    return {
+      dateStr,
+      dow,
+      dowLabel: DOW_LABELS[dow],
+      dowFull: DOW_FULL[dow],
+      mode,
+      rate,
+      duty: { day: Boolean(duty.day), night: Boolean(duty.night) },
+      hasManual,
+      hasLeave,
+      hasTrip,
+      hasHoliday,
+      isTransitionDay: Boolean(transitionEntry),
+      transitionEntry,
+      note,
+      meals,
+      totalCash,
+      totalMilk,
+      cutCount,
+      eatCount,
+      restDutyImpact,
+    };
+  }
+
+  function createEmptyAggregate(rate) {
+    return {
+      daysCount: 0,
+      totalCash: 0,
+      totalMilk: 0,
+      lunchMilk: 0,
+      dinnerMilk: 0,
+      totalCutMeals: 0,
+      totalEatMeals: 0,
+      fullCutDays: 0,
+      partialCutDays: 0,
+      fullEatDays: 0,
+      byMeal: {
+        breakfast: { cutCount: 0, eatCount: 0, cash: 0, milk: 0, unitRate: rate.breakfast },
+        lunch: { cutCount: 0, eatCount: 0, cash: 0, milk: 0, unitRate: rate.lunch },
+        dinner: { cutCount: 0, eatCount: 0, cash: 0, milk: 0, unitRate: rate.dinner },
+      },
+      reasonsBreakdown: {
+        defaultRest: { meals: 0, cash: 0, label: 'Lịch nghỉ (T7, CN, Tối T6)' },
+        holiday: { meals: 0, cash: 0, label: 'Ngày lễ' },
+        leave: { meals: 0, cash: 0, label: 'Đi phép' },
+        trip: { meals: 0, cash: 0, label: 'Công tác' },
+        manual: { meals: 0, cash: 0, label: 'Chỉnh tay' },
+      },
+      dutySummary: {
+        dayCount: 0,
+        nightCount: 0,
+        totalShifts: 0,
+        restOverlapMeals: 0,
+        extraMilkFromRestDuty: 0,
+        cashReducedByRestDuty: 0,
+        entries: [],
+      },
+      cutDaysList: [],
+    };
+  }
+
+  function accumulateDay(agg, dayObj) {
+    agg.daysCount += 1;
+    agg.totalCash += dayObj.totalCash;
+    agg.totalMilk += dayObj.totalMilk;
+    agg.totalCutMeals += dayObj.cutCount;
+    agg.totalEatMeals += dayObj.eatCount;
+
+    if (dayObj.cutCount === 3) agg.fullCutDays += 1;
+    else if (dayObj.cutCount > 0) agg.partialCutDays += 1;
+    else agg.fullEatDays += 1;
+
+    for (let i = 0; i < MEALS.length; i++) {
+      const m = MEALS[i];
+      const info = dayObj.meals[m];
+      const bucket = agg.byMeal[m];
+      if (info.status === 'cut') {
+        bucket.cutCount += 1;
+        bucket.cash += info.cash;
+
+        if (info.reason === 'default_weekend' || info.reason === 'default_married_fri') {
+          agg.reasonsBreakdown.defaultRest.meals += 1;
+          agg.reasonsBreakdown.defaultRest.cash += info.cash;
+        } else if (info.reason === 'holiday') {
+          agg.reasonsBreakdown.holiday.meals += 1;
+          agg.reasonsBreakdown.holiday.cash += info.cash;
+        } else if (info.reason === 'leave') {
+          agg.reasonsBreakdown.leave.meals += 1;
+          agg.reasonsBreakdown.leave.cash += info.cash;
+        } else if (info.reason === 'trip') {
+          agg.reasonsBreakdown.trip.meals += 1;
+          agg.reasonsBreakdown.trip.cash += info.cash;
+        } else if (info.reason === 'manual_cut') {
+          agg.reasonsBreakdown.manual.meals += 1;
+          agg.reasonsBreakdown.manual.cash += info.cash;
+        }
+      } else {
+        bucket.eatCount += 1;
+        bucket.milk += info.milk;
+        if (m === 'lunch') agg.lunchMilk += info.milk;
+        if (m === 'dinner') agg.dinnerMilk += info.milk;
+      }
+    }
+
+    if (dayObj.duty.day || dayObj.duty.night) {
+      if (dayObj.duty.day) agg.dutySummary.dayCount += 1;
+      if (dayObj.duty.night) agg.dutySummary.nightCount += 1;
+      agg.dutySummary.totalShifts += (dayObj.duty.day ? 1 : 0) + (dayObj.duty.night ? 1 : 0);
+      agg.dutySummary.restOverlapMeals += dayObj.restDutyImpact.mealsCount;
+      agg.dutySummary.extraMilkFromRestDuty += dayObj.restDutyImpact.extraMilk;
+      agg.dutySummary.cashReducedByRestDuty += dayObj.restDutyImpact.cashReduced;
+      agg.dutySummary.entries.push({
+        dateStr: dayObj.dateStr,
+        dowLabel: dayObj.dowLabel,
+        day: dayObj.duty.day,
+        night: dayObj.duty.night,
+        note: dayObj.note || '',
+        impactedRestMeals: dayObj.restDutyImpact.mealNames.slice(),
+        extraMilk: dayObj.restDutyImpact.extraMilk,
+        cashReduced: dayObj.restDutyImpact.cashReduced,
+      });
+    }
+
+    if (dayObj.cutCount > 0) {
+      const cutMealLabels = [];
+      const tags = new Set();
+      for (let i = 0; i < MEALS.length; i++) {
+        const m = MEALS[i];
+        const info = dayObj.meals[m];
+        if (info.status === 'cut') {
+          cutMealLabels.push(info.label);
+          tags.add(info.displayReason || info.reasonLabel);
+        }
+      }
+      agg.cutDaysList.push({
+        dateStr: dayObj.dateStr,
+        dowLabel: dayObj.dowLabel,
+        cutCount: dayObj.cutCount,
+        cutMealLabels,
+        totalCash: dayObj.totalCash,
+        tags: Array.from(tags),
+        note: dayObj.note || '',
+        dutyDay: dayObj.duty.day,
+        dutyNight: dayObj.duty.night,
+      });
+    }
+  }
+
+  function getEffectiveClosedInfo(state, monthKey, fullAgg, todayStr) {
+    const refToday = todayStr || getTodayStr();
+    const currentMonthKey = toMonthKey(refToday);
+    if (state.closedMonths && state.closedMonths[monthKey]) {
+      return Object.assign({}, state.closedMonths[monthKey], { auto: false });
+    }
+    if (monthKey < currentMonthKey && !(state.unlockedMonths && state.unlockedMonths[monthKey])) {
+      return {
+        auto: true,
+        closedAt: `${shiftMonth(monthKey, 1)}-01`,
+        note: 'Tự động chốt khi sang ngày 01 tháng sau',
+        receivedCash: false,
+        receivedMilk: false,
+        snapshot: fullAgg
+          ? {
+              totalCash: fullAgg.totalCash,
+              totalMilk: fullAgg.totalMilk,
+              totalCutMeals: fullAgg.totalCutMeals,
+            }
+          : { totalCash: 0, totalMilk: 0, totalCutMeals: 0 },
+      };
+    }
+    return null;
+  }
+
+  function computeMonthSummary(state, monthKey, todayStr) {
+    const refToday = todayStr || getTodayStr();
+    const { year, month } = parseMonthKey(monthKey);
+    const daysInMonth = getDaysInMonth(monthKey);
+    const rate = getRateForMonth(state, monthKey);
+    const currentMonthKey = toMonthKey(refToday);
+    const todayDay = parseDateStr(refToday).day;
+
+    let mtdCutoffDay = daysInMonth;
+    if (monthKey > currentMonthKey) mtdCutoffDay = 0;
+    else if (monthKey === currentMonthKey) mtdCutoffDay = Math.min(Math.max(0, todayDay - 1), daysInMonth);
+
+    const days = [];
+    const full = createEmptyAggregate(rate);
+    const mtd = createEmptyAggregate(rate);
+
+    const tripStatsMap = {};
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = formatDateStr(year, month, d);
+      const dayObj = resolveDay(state, dateStr);
+      days.push(dayObj);
+      accumulateDay(full, dayObj);
+      if (d <= mtdCutoffDay) {
+        accumulateDay(mtd, dayObj);
+      }
+
+      for (let i = 0; i < MEALS.length; i++) {
+        const info = dayObj.meals[MEALS[i]];
+        if (info.coveredByTrip) {
+          const id = info.coveredByTrip.id;
+          if (!tripStatsMap[id]) {
+            tripStatsMap[id] = {
+              trip: info.coveredByTrip,
+              slotsInMonth: 0,
+              effectiveCutMeals: 0,
+              effectiveCutCash: 0,
+            };
+          }
+          tripStatsMap[id].slotsInMonth += 1;
+          if (info.status === 'cut' && info.reason === info.coveredByTrip.type) {
+            tripStatsMap[id].effectiveCutMeals += 1;
+            tripStatsMap[id].effectiveCutCash += info.cash;
+          }
+        }
+      }
+    }
+
+    const modeInfo = getMonthModeSummary(state, monthKey);
+
+    return {
+      monthKey,
+      daysInMonth,
+      mtdCutoffDay,
+      isCurrentMonth: monthKey === currentMonthKey,
+      isPastMonth: monthKey < currentMonthKey,
+      isFutureMonth: monthKey > currentMonthKey,
+      rate,
+      modeInfo,
+      days,
+      full,
+      mtd,
+      tripsInMonth: Object.values(tripStatsMap),
+      nextMonthFirstDay: `${shiftMonth(monthKey, 1)}-01`,
+      closedInfo: getEffectiveClosedInfo(state, monthKey, full, refToday),
+    };
+  }
+
+  function previewTripImpact(state, trip) {
+    if (!trip || !trip.startDate || !trip.endDate) {
+      return { totalSlots: 0, restSlots: 0, extraCutMeals: 0, extraCash: 0, totalDays: 0 };
+    }
+    if (
+      trip.startDate === trip.endDate &&
+      Array.isArray(trip.singleDayMeals) &&
+      trip.singleDayMeals.length === 0
+    ) {
+      return { invalidRange: false, totalDays: 1, totalSlots: 0, restSlots: 0, extraCutMeals: 0, extraCash: 0 };
+    }
+    const sKey = slotKey(trip.startDate, trip.startMeal || 'breakfast');
+    const eKey = slotKey(trip.endDate, trip.endMeal || 'dinner');
+    if (sKey > eKey) {
+      return { invalidRange: true, totalSlots: 0, restSlots: 0, extraCutMeals: 0, extraCash: 0, totalDays: 0 };
+    }
+
+    const start = parseDateStr(trip.startDate);
+    const end = parseDateStr(trip.endDate);
+    const startObj = new Date(start.year, start.month - 1, start.day);
+    const endObj = new Date(end.year, end.month - 1, end.day);
+
+    // Guard against huge accidental ranges (> 365 days)
+    const diffDays = Math.round((endObj - startObj) / 86400000) + 1;
+    if (diffDays > 365) {
+      return { tooLong: true, totalSlots: 0, restSlots: 0, extraCutMeals: 0, extraCash: 0, totalDays: diffDays };
+    }
+
+    let totalSlots = 0;
+    let restSlots = 0;
+    let extraCutMeals = 0;
+    let extraCash = 0;
+
+    for (let i = 0; i < diffDays; i++) {
+      const cur = new Date(startObj.getFullYear(), startObj.getMonth(), startObj.getDate() + i);
+      const dateStr = formatDateStr(cur.getFullYear(), cur.getMonth() + 1, cur.getDate());
+      const mode = getModeForDate(state, dateStr);
+      const dow = getIsoWeekday(dateStr);
+      const rate = getRateForMonth(state, toMonthKey(dateStr));
+      const duty = (state.duties && state.duties[dateStr]) || { day: false, night: false };
+
+      for (let mIdx = 0; mIdx < MEALS.length; mIdx++) {
+        const m = MEALS[mIdx];
+        if (!tripCoversSlot(trip, dateStr, m)) continue;
+        totalSlots += 1;
+
+        let baseEat = true;
+        if (dow >= 6) baseEat = false;
+        else if (dow === 5 && m === 'dinner' && mode === 'married') baseEat = false;
+
+        const hasDuty = (duty.day && (m === 'breakfast' || m === 'lunch')) || (duty.night && m === 'dinner');
+        if (baseEat && !hasDuty) {
+          extraCutMeals += 1;
+          extraCash += rate[m] || 0;
+        } else {
+          restSlots += 1;
+        }
+      }
+    }
+
+    return {
+      invalidRange: false,
+      totalDays: diffDays,
+      totalSlots,
+      restSlots,
+      extraCutMeals,
+      extraCash,
+    };
+  }
+
+  function formatMilkBoxes(boxes, packSize) {
+    const pack = Math.max(1, Math.round(Number(packSize) || 48));
+    const num = Math.round(Number(boxes) || 0);
+    if (num === 0) return '0 hộp';
+    const sign = num < 0 ? '-' : '';
+    const abs = Math.abs(num);
+    const cartons = Math.floor(abs / pack);
+    const rem = abs % pack;
+    if (cartons > 0 && rem > 0) {
+      return `${sign}${cartons} thùng ${rem} hộp`;
+    }
+    if (cartons > 0) {
+      return `${sign}${cartons} thùng (${abs} hộp)`;
+    }
+    return `${sign}${abs} hộp`;
+  }
+
+  function formatMilkShort(boxes, packSize) {
+    const pack = Math.max(1, Math.round(Number(packSize) || 48));
+    const abs = Math.abs(Math.round(Number(boxes) || 0));
+    if (abs === 0) return '0h';
+    const cartons = Math.floor(abs / pack);
+    const rem = abs % pack;
+    if (cartons > 0 && rem > 0) return `${cartons} thùng ${rem}h`;
+    if (cartons > 0) return `${cartons} thùng`;
+    return `${abs} hộp`;
+  }
+
+  function computeMilkLedger(state, todayStr) {
+    const refToday = todayStr || getTodayStr();
+    const currentMonthKey = toMonthKey(refToday);
+    const packSize = Math.max(1, Math.round(Number(state.milkPackSize) || 48));
+    const allWithdrawals = Array.isArray(state.milkWithdrawals) ? state.milkWithdrawals : [];
+
+    let startMonth = currentMonthKey;
+    if (state.milkStartMonth && state.milkStartMonth <= currentMonthKey) {
+      startMonth = state.milkStartMonth;
+    } else {
+      Object.keys(state.closedMonths || {}).forEach((mk) => {
+        if (mk <= currentMonthKey && mk < startMonth) startMonth = mk;
+      });
+      allWithdrawals.forEach((w) => {
+        if (!w || !w.date) return;
+        const wMk = toMonthKey(w.date);
+        if (wMk <= currentMonthKey && wMk < startMonth) startMonth = wMk;
+      });
+    }
+
+    const byMonth = {};
+    let totalEarned = 0;
+    let totalWithdrawn = 0;
+    let balance = 0;
+
+    // Account for any withdrawal dated before startMonth
+    allWithdrawals.forEach((w) => {
+      if (!w || !w.date) return;
+      const wMk = toMonthKey(w.date);
+      const boxes = Math.max(0, Math.round(Number(w.boxes) || 0));
+      if (wMk < startMonth) {
+        totalWithdrawn += boxes;
+        balance -= boxes;
+      }
+    });
+
+    let cursor = startMonth;
+    for (let guard = 0; guard < 120 && cursor <= currentMonthKey; guard++) {
+      const s = computeMonthSummary(state, cursor, refToday);
+      const earned = s.mtd.totalMilk;
+      const monthWithdrawals = allWithdrawals
+        .filter((w) => w && w.date && toMonthKey(w.date) === cursor)
+        .slice()
+        .sort((a, b) => a.date.localeCompare(b.date));
+      const withdrawn = monthWithdrawals.reduce(
+        (acc, w) => acc + Math.max(0, Math.round(Number(w.boxes) || 0)),
+        0
+      );
+
+      totalEarned += earned;
+      totalWithdrawn += withdrawn;
+      balance += earned - withdrawn;
+
+      byMonth[cursor] = {
+        monthKey: cursor,
+        earned,
+        withdrawn,
+        withdrawals: monthWithdrawals,
+        endBalance: balance,
+      };
+      cursor = shiftMonth(cursor, 1);
+    }
+
+    // Account for any withdrawal dated in future months so totalWithdrawn reflects all entries
+    allWithdrawals.forEach((w) => {
+      if (!w || !w.date) return;
+      const wMk = toMonthKey(w.date);
+      if (wMk > currentMonthKey) {
+        totalWithdrawn += Math.max(0, Math.round(Number(w.boxes) || 0));
+      }
+    });
+
+    const sortedDesc = allWithdrawals
+      .slice()
+      .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+    return {
+      startMonth,
+      currentMonthKey,
+      packSize,
+      totalEarned,
+      totalWithdrawn,
+      remainingBoxes: totalEarned - totalWithdrawn,
+      byMonth,
+      withdrawals: sortedDesc,
+    };
+  }
+
+  function formatMonthReportText(state, monthKey, todayStr) {
+    const summary = computeMonthSummary(state, monthKey, todayStr);
+    const agg = summary.mtd;
+    const { rate, modeInfo } = summary;
+    const lines = [];
+
+    const mStr = pad2(parseMonthKey(monthKey).month);
+    const rangeTag = summary.isCurrentMonth
+      ? summary.mtdCutoffDay > 0
+        ? ` (01/${mStr} – ${pad2(summary.mtdCutoffDay)}/${mStr})`
+        : ' (Chưa phát sinh)'
+      : '';
+
+    lines.push(`=== BÁO CÁO TIỀN ĂN & SỮA - ${formatMonthLabel(monthKey).toUpperCase()}${rangeTag} ===`);
+    const modeLabel = modeInfo.hasTransition
+      ? `Chuyển đổi (${modeInfo.startMode === 'single' ? 'Độc thân' : 'Có GĐ'} → ${modeInfo.endMode === 'single' ? 'Độc thân' : 'Có GĐ'})`
+      : modeInfo.startMode === 'single'
+      ? 'Độc thân'
+      : 'Có gia đình';
+    lines.push(`Chế độ: ${modeLabel}`);
+    lines.push(
+      `Định mức: Sáng ${formatCompactVnd(rate.breakfast)} / Trưa ${formatCompactVnd(rate.lunch)} / Tối ${formatCompactVnd(rate.dinner)} (${formatVnd(rate.breakfast + rate.lunch + rate.dinner)}/ngày)`
+    );
+    lines.push('');
+    lines.push(`TỔNG TIỀN ĂN NHẬN VỀ: ${formatVnd(agg.totalCash)}`);
+    lines.push(`TỔNG HỘP SỮA NHẬN CUỐI THÁNG: ${agg.totalMilk} hộp (Trưa: ${agg.lunchMilk}, Tối: ${agg.dinnerMilk})`);
+    lines.push('');
+    lines.push(`Thống kê cắt cơm (${agg.totalCutMeals} bữa):`);
+    lines.push(`- Cắt trọn ngày (3 bữa): ${agg.fullCutDays} ngày`);
+    lines.push(`- Cắt lẻ (1-2 bữa): ${agg.partialCutDays} ngày`);
+    lines.push(`- Sáng: ${agg.byMeal.breakfast.cutCount} bữa = ${formatVnd(agg.byMeal.breakfast.cash)}`);
+    lines.push(`- Trưa: ${agg.byMeal.lunch.cutCount} bữa = ${formatVnd(agg.byMeal.lunch.cash)}`);
+    lines.push(`- Tối: ${agg.byMeal.dinner.cutCount} bữa = ${formatVnd(agg.byMeal.dinner.cash)}`);
+    lines.push('');
+    lines.push('Phân loại nguyên nhân cắt cơm:');
+    Object.values(agg.reasonsBreakdown).forEach((r) => {
+      if (r.meals > 0) {
+        lines.push(`- ${r.label}: ${r.meals} bữa (${formatVnd(r.cash)})`);
+      }
+    });
+
+    if (agg.dutySummary.entries.length > 0) {
+      lines.push('');
+      lines.push(`Lịch trực trong tháng (${agg.dutySummary.dayCount} trực ngày, ${agg.dutySummary.nightCount} trực đêm):`);
+      agg.dutySummary.entries.forEach((e) => {
+        const shiftText = [e.day ? 'Trực ngày' : '', e.night ? 'Trực đêm' : ''].filter(Boolean).join(' + ');
+        const overlapText =
+          e.impactedRestMeals.length > 0
+            ? ` [Trùng ngày nghỉ: ăn ${e.impactedRestMeals.join(', ')} → -${formatVnd(e.cashReduced)}, +${e.extraMilk} sữa]`
+            : '';
+        const noteText = e.note ? ` (${e.note})` : '';
+        lines.push(`- ${e.dowLabel} ${formatShortDate(e.dateStr)}: ${shiftText}${overlapText}${noteText}`);
+      });
+    }
+
+    if (agg.cutDaysList.length > 0) {
+      lines.push('');
+      lines.push('Chi tiết các ngày có cắt cơm:');
+      agg.cutDaysList.forEach((c) => {
+        const dutyParts = [];
+        if (c.dutyDay) dutyParts.push('Trực ngày');
+        if (c.dutyNight) dutyParts.push('Trực đêm');
+        const tagList = dutyParts.concat(c.tags);
+        lines.push(`- ${c.dowLabel} ${formatShortDate(c.dateStr)}: ${c.cutMealLabels.join(', ')} (${formatVnd(c.totalCash)}) [${tagList.join(', ')}]`);
+      });
+    }
+
+    if (summary.closedInfo) {
+      lines.push('');
+      lines.push(`Trạng thái: ĐÃ CHỐT SỔ (${summary.closedInfo.closedAt.slice(0, 10)})`);
+    }
+
+    return lines.join('\n');
+  }
+
+  function verifyMonthSummary(summary) {
+    const errors = [];
+    if (!summary || !summary.full || !Array.isArray(summary.days)) {
+      return { ok: false, errors: ['Missing summary object'] };
+    }
+    const agg = summary.full;
+    const sumDaysCash = summary.days.reduce((acc, d) => acc + d.totalCash, 0);
+    const sumDaysMilk = summary.days.reduce((acc, d) => acc + d.totalMilk, 0);
+    if (sumDaysCash !== agg.totalCash) errors.push(`Day cash sum ${sumDaysCash} !== ${agg.totalCash}`);
+    if (sumDaysMilk !== agg.totalMilk) errors.push(`Day milk sum ${sumDaysMilk} !== ${agg.totalMilk}`);
+
+    const mealCashSum =
+      agg.byMeal.breakfast.cash + agg.byMeal.lunch.cash + agg.byMeal.dinner.cash;
+    if (mealCashSum !== agg.totalCash) errors.push(`By-meal cash ${mealCashSum} !== ${agg.totalCash}`);
+
+    for (let i = 0; i < MEALS.length; i++) {
+      const m = MEALS[i];
+      const b = agg.byMeal[m];
+      if (b.cutCount * b.unitRate !== b.cash) {
+        errors.push(`${m}: ${b.cutCount} * ${b.unitRate} !== ${b.cash}`);
+      }
+    }
+
+    if (agg.byMeal.lunch.eatCount !== agg.lunchMilk) errors.push('lunchMilk !== lunch.eatCount');
+    if (agg.byMeal.dinner.eatCount !== agg.dinnerMilk) errors.push('dinnerMilk !== dinner.eatCount');
+    if (agg.lunchMilk + agg.dinnerMilk !== agg.totalMilk) errors.push('lunchMilk + dinnerMilk !== totalMilk');
+
+    const reasonsMeals = Object.values(agg.reasonsBreakdown).reduce((a, r) => a + r.meals, 0);
+    const reasonsCash = Object.values(agg.reasonsBreakdown).reduce((a, r) => a + r.cash, 0);
+    if (reasonsMeals !== agg.totalCutMeals) errors.push(`reasonsMeals ${reasonsMeals} !== ${agg.totalCutMeals}`);
+    if (reasonsCash !== agg.totalCash) errors.push(`reasonsCash ${reasonsCash} !== ${agg.totalCash}`);
+
+    if (agg.fullCutDays + agg.partialCutDays + agg.fullEatDays !== summary.daysInMonth) {
+      errors.push('Day counts do not sum to daysInMonth');
+    }
+    if (agg.totalCutMeals + agg.totalEatMeals !== summary.daysInMonth * 3) {
+      errors.push('Meal counts do not sum to daysInMonth * 3');
+    }
+
+    return { ok: errors.length === 0, errors };
+  }
+
+  root.MealEngine = {
+    MEALS,
+    MEAL_LABELS,
+    MEAL_INDEX,
+    DOW_LABELS,
+    DOW_FULL,
+    DEFAULT_RATE,
+    pad2,
+    parseDateStr,
+    formatDateStr,
+    formatDisplayDate,
+    formatShortDate,
+    toMonthKey,
+    parseMonthKey,
+    formatMonthLabel,
+    getTodayStr,
+    getCurrentMonthKey,
+    getDaysInMonth,
+    getIsoWeekday,
+    shiftMonth,
+    formatVnd,
+    formatCompactVnd,
+    getModeForDate,
+    getMonthModeSummary,
+    getRateForMonth,
+    slotKey,
+    tripCoversSlot,
+    getReasonLabel,
+    resolveAutoMealStatus,
+    resolveDay,
+    getEffectiveClosedInfo,
+    computeMonthSummary,
+    previewTripImpact,
+    formatMilkBoxes,
+    formatMilkShort,
+    computeMilkLedger,
+    formatMonthReportText,
+    verifyMonthSummary,
+  };
+})(window);
+
+
+(function (root) {
+  'use strict';
+
+  const STORAGE_KEY = 'tinh_tien_an_v1';
+
+  function createDefaultState() {
+    return {
+      version: 1,
+      baseMode: 'single',
+      statusHistory: [],
+      defaultRate: { breakfast: 66000, lunch: 92000, dinner: 92000 },
+      rateEffectiveHistory: [],
+      monthlyRates: {},
+      duties: {},
+      trips: [],
+      manualOverrides: {},
+      dayNotes: {},
+      closedMonths: {},
+      unlockedMonths: {},
+      milkStartMonth: null,
+      milkPackSize: 48,
+      milkWithdrawals: [],
+    };
+  }
+
+  function normalizeState(raw) {
+    const def = createDefaultState();
+    if (!raw || typeof raw !== 'object') return def;
+
+    return {
+      version: 1,
+      baseMode: raw.baseMode === 'married' ? 'married' : 'single',
+      statusHistory: Array.isArray(raw.statusHistory) ? raw.statusHistory : [],
+      defaultRate:
+        raw.defaultRate && typeof raw.defaultRate === 'object'
+          ? {
+              breakfast: Number(raw.defaultRate.breakfast) || 66000,
+              lunch: Number(raw.defaultRate.lunch) || 92000,
+              dinner: Number(raw.defaultRate.dinner) || 92000,
+            }
+          : def.defaultRate,
+      rateEffectiveHistory: Array.isArray(raw.rateEffectiveHistory) ? raw.rateEffectiveHistory : [],
+      monthlyRates: raw.monthlyRates && typeof raw.monthlyRates === 'object' ? raw.monthlyRates : {},
+      duties: raw.duties && typeof raw.duties === 'object' ? raw.duties : {},
+      trips: Array.isArray(raw.trips) ? raw.trips : [],
+      manualOverrides: raw.manualOverrides && typeof raw.manualOverrides === 'object' ? raw.manualOverrides : {},
+      dayNotes: raw.dayNotes && typeof raw.dayNotes === 'object' ? raw.dayNotes : {},
+      closedMonths: raw.closedMonths && typeof raw.closedMonths === 'object' ? raw.closedMonths : {},
+      unlockedMonths: raw.unlockedMonths && typeof raw.unlockedMonths === 'object' ? raw.unlockedMonths : {},
+      milkStartMonth: typeof raw.milkStartMonth === 'string' && /^\d{4}-\d{2}$/.test(raw.milkStartMonth) ? raw.milkStartMonth : null,
+      milkPackSize: Math.max(1, Math.round(Number(raw.milkPackSize) || 48)),
+      milkWithdrawals: Array.isArray(raw.milkWithdrawals) ? raw.milkWithdrawals : [],
+    };
+  }
+
+  function loadState() {
+    try {
+      const json = localStorage.getItem(STORAGE_KEY);
+      if (!json) return createDefaultState();
+      return normalizeState(JSON.parse(json));
+    } catch (e) {
+      console.warn('Cannot read localStorage, using defaults:', e);
+      return createDefaultState();
+    }
+  }
+
+  function saveState(state) {
+    try {
+      const normalized = normalizeState(state);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+      return true;
+    } catch (e) {
+      console.warn('Cannot save localStorage:', e);
+      return false;
+    }
+  }
+
+  function clearState() {
+    const def = createDefaultState();
+    saveState(def);
+    return def;
+  }
+
+  function createDemoState(monthKey) {
+    const Engine = root.MealEngine;
+    const mk = monthKey || Engine.getCurrentMonthKey();
+    const { year, month } = Engine.parseMonthKey(mk);
+    const daysInMonth = Engine.getDaysInMonth(mk);
+
+    const state = createDefaultState();
+    state.baseMode = 'single';
+
+    // Find a Saturday, a Friday, and a mid-month Wednesday for realistic demo events
+    let firstSat = null;
+    let secondFri = null;
+    let wedStart = null;
+    let friCount = 0;
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const ds = Engine.formatDateStr(year, month, d);
+      const dow = Engine.getIsoWeekday(ds);
+      if (dow === 6 && !firstSat && d <= 14) firstSat = ds;
+      if (dow === 5) {
+        friCount += 1;
+        if (friCount === 3) secondFri = ds;
+      }
+      if (dow === 3 && !wedStart && d >= 8 && d <= 16) wedStart = ds;
+    }
+
+    // Mid-month marriage transition on the 15th
+    const transitionDate = Engine.formatDateStr(year, month, Math.min(15, daysInMonth));
+    state.statusHistory.push({
+      id: 'demo_marriage',
+      effectiveDate: transitionDate,
+      mode: 'married',
+      note: 'Chuyển sang chế độ Có gia đình',
+    });
+
+    if (firstSat) {
+      state.duties[firstSat] = { day: true, night: false };
+      state.dayNotes[firstSat] = 'Trực ngày cuối tuần (ăn Sáng + Trưa tại bếp)';
+    }
+    if (secondFri) {
+      state.duties[secondFri] = { day: false, night: true };
+      state.dayNotes[secondFri] = 'Trực đêm tối thứ 6';
+    }
+
+    if (wedStart) {
+      const wParsed = Engine.parseDateStr(wedStart);
+      const endD = Math.min(wParsed.day + 2, daysInMonth);
+      const friEnd = Engine.formatDateStr(year, month, endD);
+      state.trips.push({
+        id: 'demo_trip_1',
+        type: 'trip',
+        title: 'Công tác cơ sở (đi từ tối T4)',
+        startDate: wedStart,
+        startMeal: 'dinner',
+        endDate: friEnd,
+        endMeal: 'lunch',
+      });
+    }
+
+    saveState(state);
+    return state;
+  }
+
+  function exportJson(state) {
+    return JSON.stringify(normalizeState(state), null, 2);
+  }
+
+  function importJson(jsonString) {
+    const parsed = JSON.parse(jsonString);
+    if (!parsed || typeof parsed !== 'object') {
+      throw new Error('File JSON không hợp lệ');
+    }
+    const normalized = normalizeState(parsed);
+    saveState(normalized);
+    return normalized;
+  }
+
+  function generateId(prefix) {
+    return `${prefix || 'id'}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+  }
+
+  root.MealStorage = {
+    STORAGE_KEY,
+    createDefaultState,
+    normalizeState,
+    loadState,
+    saveState,
+    clearState,
+    createDemoState,
+    exportJson,
+    importJson,
+    generateId,
+  };
+})(window);
+
+
+(function (root) {
+  'use strict';
+
+  const Engine = root.MealEngine;
+  const Storage = root.MealStorage;
+
+  const ui = {
+    state: Storage.loadState(),
+    selectedMonth: Engine.getCurrentMonthKey(),
+    activeTab: 'calendar',
+    heroScope: 'mtd', // 'mtd' | 'full'
+    modalDateStr: null,
+    tripFormType: 'trip',
+    tripDraft: {
+      startMeal: 'breakfast',
+      endMeal: 'dinner',
+      singleDayMeals: ['breakfast', 'lunch', 'dinner'],
+    },
+    toastTimer: null,
+  };
+
+  const THEME_KEY = 'tinh_tien_an_theme';
+  const QUICK_NOTES = ['Về nhà', 'Ăn ngoài', 'Công việc', 'Nghỉ ốm'];
+
+  function svgIcon(body, size) {
+    const sz = size || 13;
+    return `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  }
+
+  const ICONS = {
+    sun: (s) =>
+      svgIcon(
+        '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+        s
+      ),
+    moon: (s) => svgIcon('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>', s),
+    lock: (s) => svgIcon('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', s),
+    ring: (s) => svgIcon('<circle cx="9" cy="14" r="5"/><circle cx="15" cy="10" r="5"/>', s),
+    briefcase: (s) =>
+      svgIcon(
+        '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+        s
+      ),
+    palm: (s) =>
+      svgIcon('<path d="M12 22v-7"/><path d="M12 15a7 7 0 0 0 7-7c-3 0-5.5 1-7 3-1.5-2-4-3-7-3a7 7 0 0 0 7 7Z"/>', s),
+    sparkle: (s) =>
+      svgIcon(
+        '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+        s
+      ),
+    calendar: (s) =>
+      svgIcon(
+        '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+        s
+      ),
+    check: (s) => svgIcon('<polyline points="20 6 9 17 4 12"/>', s),
+    box: (s) =>
+      svgIcon(
+        '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+        s
+      ),
+  };
+
+  function getCurrentTheme() {
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    if (isDark) {
+      document.documentElement.dataset.theme = 'dark';
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+    try {
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    } catch (_) {}
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0B101B' : '#0F5E59');
+
+    const headBtn = $('btnThemeToggle');
+    if (headBtn) {
+      headBtn.innerHTML = isDark ? ICONS.sun(16) : ICONS.moon(16);
+      headBtn.title = isDark ? 'Chuyển giao diện Sáng' : 'Chuyển giao diện Tối';
+    }
+    const switchBtn = $('themeSwitchBtn');
+    if (switchBtn) {
+      switchBtn.classList.toggle('is-on', isDark);
+      switchBtn.setAttribute('aria-checked', String(isDark));
+    }
+    const switchSub = $('themeSwitchSub');
+    if (switchSub) {
+      switchSub.textContent = isDark ? 'Đang dùng giao diện Tối' : 'Đang dùng giao diện Sáng';
+    }
+  }
+
+  function toggleTheme() {
+    applyTheme(getCurrentTheme() === 'dark' ? 'light' : 'dark');
+  }
+
+  function initTheme() {
+    let saved = 'light';
+    try {
+      if (localStorage.getItem(THEME_KEY) === 'dark') saved = 'dark';
+    } catch (_) {}
+    applyTheme(saved);
+  }
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function showToast(msg) {
+    const el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (ui.toastTimer) clearTimeout(ui.toastTimer);
+    ui.toastTimer = setTimeout(() => {
+      el.classList.remove('show');
+    }, 2400);
+  }
+
+  function isMonthClosed(monthKey) {
+    return Boolean(
+      Engine.getEffectiveClosedInfo(ui.state, monthKey, {
+        totalCash: 0,
+        totalMilk: 0,
+        totalCutMeals: 0,
+      })
+    );
+  }
+
+  function guardMonthUnlocked(dateOrMonthKey) {
+    const mk = dateOrMonthKey.length === 7 ? dateOrMonthKey : Engine.toMonthKey(dateOrMonthKey);
+    if (isMonthClosed(mk)) {
+      showToast(`Tháng ${mk.slice(5)}/${mk.slice(0, 4)} đã chốt sổ. Vào Tổng kết để mở khóa.`);
+      return false;
+    }
+    return true;
+  }
+
+  function commitState(toastMsg) {
+    Storage.saveState(ui.state);
+    renderAll();
+    if (ui.modalDateStr) {
+      renderDayModal(ui.modalDateStr);
+    }
+    if (toastMsg) showToast(toastMsg);
+  }
+
+  /* ======================== HEADER & NAVIGATION ======================== */
+  function renderHeader(summary) {
+    const { rate, modeInfo, closedInfo } = summary;
+    const dailyTotal = rate.breakfast + rate.lunch + rate.dinner;
+    const currentMonth = Engine.getCurrentMonthKey();
+
+    $('monthLabelText').textContent = Engine.formatMonthLabel(ui.selectedMonth);
+    $('pillCurrentMonth').hidden = ui.selectedMonth !== currentMonth;
+
+    let modeShort = modeInfo.startMode === 'single' ? 'Độc thân' : 'Có gia đình';
+    if (modeInfo.hasTransition) {
+      modeShort = `${modeInfo.startMode === 'single' ? 'Độc thân' : 'Có GĐ'} → ${
+        modeInfo.endMode === 'single' ? 'Độc thân' : 'Có GĐ'
+      }`;
+    }
+    $('headerModeSub').textContent = `${modeShort} • ${Engine.formatCompactVnd(dailyTotal)}/ngày`;
+
+    const badges = [];
+    if (modeInfo.hasTransition) {
+      badges.push(`<span class="badge badge-transition">${ICONS.ring(11)} Đổi chế độ</span>`);
+    } else if (modeInfo.startMode === 'married') {
+      badges.push('<span class="badge badge-married">Có gia đình</span>');
+    } else {
+      badges.push('<span class="badge badge-single">Độc thân</span>');
+    }
+    if (closedInfo) {
+      badges.push(`<span class="badge badge-locked">${ICONS.lock(11)} Đã chốt</span>`);
+    }
+    $('headerBadges').innerHTML = badges.join('');
+  }
+
+  function switchTab(tabName) {
+    ui.activeTab = tabName;
+    document.querySelectorAll('.tab-panel').forEach((panel) => {
+      const active = panel.id === `tab-${tabName}`;
+      panel.hidden = !active;
+      panel.classList.toggle('active', active);
+    });
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      const active = btn.dataset.tab === tabName;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    renderAll();
+  }
+
+  /* ======================== TAB 1: CALENDAR & HERO ======================== */
+  function renderHero(summary) {
+    const scope = summary.isPastMonth ? 'full' : ui.heroScope;
+    const agg = scope === 'mtd' ? summary.mtd : summary.full;
+
+    $('btnScopeMtd').classList.toggle('active', scope === 'mtd');
+    $('btnScopeFull').classList.toggle('active', scope === 'full');
+    $('btnScopeMtd').disabled = summary.isPastMonth;
+
+    const mStr = Engine.pad2(Engine.parseMonthKey(summary.monthKey).month);
+    if (summary.isPastMonth) {
+      $('heroCaption').textContent = `Tổng kết ${Engine.formatMonthLabel(ui.selectedMonth)}`;
+    } else if (summary.isFutureMonth) {
+      $('heroCaption').textContent =
+        scope === 'mtd'
+          ? 'Tháng chưa tới (chưa phát sinh)'
+          : `Dự tính sơ bộ ${Engine.formatMonthLabel(ui.selectedMonth)}`;
+    } else if (scope === 'mtd') {
+      if (summary.mtdCutoffDay === 0) {
+        $('heroCaption').textContent = `Đầu tháng (tính từ ngày 02/${mStr})`;
+      } else {
+        $('heroCaption').textContent = `Tính trước hôm nay (01/${mStr} – ${Engine.pad2(
+          summary.mtdCutoffDay
+        )}/${mStr})`;
+      }
+    } else {
+      $('heroCaption').textContent = `Dự tính sơ bộ ${Engine.formatMonthLabel(ui.selectedMonth)}`;
+    }
+
+    $('heroCashValue').textContent = Engine.formatVnd(agg.totalCash);
+    $('heroCashSub').textContent = `${agg.totalCutMeals} bữa cắt (${agg.fullCutDays} ngày trọn)`;
+
+    $('heroMilkValue').textContent = `${agg.totalMilk} hộp`;
+    $('heroMilkSub').textContent = `Trưa ${agg.lunchMilk} • Tối ${agg.dinnerMilk}`;
+
+    const pills = [
+      `<span class="hero-pill inline-icon-lbl">${ICONS.sun(12)} ${agg.dutySummary.dayCount} trực ngày</span>`,
+      `<span class="hero-pill inline-icon-lbl">${ICONS.moon(12)} ${agg.dutySummary.nightCount} trực đêm</span>`,
+    ];
+    if (agg.dutySummary.extraMilkFromRestDuty > 0) {
+      pills.push(
+        `<span class="hero-pill">+${agg.dutySummary.extraMilkFromRestDuty} sữa trực ngày nghỉ</span>`
+      );
+    }
+    const ledger = Engine.computeMilkLedger(ui.state);
+    if (ledger.totalWithdrawn > 0 || ledger.startMonth < Engine.getCurrentMonthKey()) {
+      pills.push(
+        `<span class="hero-pill inline-icon-lbl">${ICONS.box(12)} Tồn sữa: ${ledger.remainingBoxes} hộp</span>`
+      );
+    }
+    const { rate } = summary;
+    pills.push(
+      `<span class="hero-pill">S ${Engine.formatCompactVnd(rate.breakfast)} / T ${Engine.formatCompactVnd(
+        rate.lunch
+      )} / C ${Engine.formatCompactVnd(rate.dinner)}</span>`
+    );
+    $('heroPills').innerHTML = pills.join('');
+
+    $('calendarLockBanner').hidden = !summary.closedInfo;
+  }
+
+  function renderQuickToday(summary) {
+    const card = $('quickTodayCard');
+    const todayStr = Engine.getTodayStr();
+    if (!summary.isCurrentMonth) {
+      card.hidden = true;
+      return;
+    }
+    const dayObj = summary.days.find((d) => d.dateStr === todayStr);
+    if (!dayObj) {
+      card.hidden = true;
+      return;
+    }
+
+    card.hidden = false;
+    $('quickTodayTitle').textContent = `Hôm nay (${dayObj.dowLabel} ${Engine.formatShortDate(todayStr)})`;
+    $('quickTodaySub').textContent = `${Engine.formatVnd(dayObj.totalCash)} • ${dayObj.totalMilk} sữa`;
+
+    const html = [
+      ...Engine.MEALS.map((m) => {
+        const info = dayObj.meals[m];
+        const cls = info.status === 'cut' ? 'is-cut' : 'is-eat';
+        const sub = info.status === 'cut' ? 'Cắt' : info.milk ? '+1 sữa' : 'Ăn';
+        return `<button type="button" class="quick-pill ${cls}" data-quick-meal="${m}">
+          <span>${info.label}</span>
+          <small>${sub}</small>
+        </button>`;
+      }),
+      `<button type="button" class="quick-pill ${dayObj.duty.day ? 'is-duty-day' : ''}" data-quick-duty="day">
+        <span class="inline-icon-lbl">${ICONS.sun(12)} Ngày</span>
+        <small>${dayObj.duty.day ? 'Đang trực' : 'Không'}</small>
+      </button>`,
+      `<button type="button" class="quick-pill ${dayObj.duty.night ? 'is-duty-night' : ''}" data-quick-duty="night">
+        <span class="inline-icon-lbl">${ICONS.moon(12)} Đêm</span>
+        <small>${dayObj.duty.night ? 'Đang trực' : 'Không'}</small>
+      </button>`,
+    ].join('');
+
+    $('quickTodayActions').innerHTML = html;
+  }
+
+  function renderCalendarGrid(summary) {
+    const grid = $('calendarGrid');
+    const todayStr = Engine.getTodayStr();
+    const firstDateStr = `${summary.monthKey}-01`;
+    const firstDow = Engine.getIsoWeekday(firstDateStr); // 1..7
+    const leadingEmpty = firstDow - 1;
+
+    const cells = [];
+    for (let i = 0; i < leadingEmpty; i++) {
+      cells.push('<div class="cal-cell empty" aria-hidden="true"></div>');
+    }
+
+    summary.days.forEach((dayObj) => {
+      const dayNum = Engine.parseDateStr(dayObj.dateStr).day;
+      const classes = ['cal-cell'];
+      if (dayObj.dateStr < todayStr) classes.push('is-past');
+      else if (dayObj.dateStr === todayStr) classes.push('is-today');
+      else classes.push('is-future');
+
+      if (dayObj.dow >= 6) classes.push('is-weekend');
+      if (dayObj.cutCount === 3) classes.push('has-full-cut');
+      if (dayObj.hasHoliday) classes.push('has-holiday');
+      else if (dayObj.hasLeave) classes.push('has-leave');
+      else if (dayObj.hasTrip) classes.push('has-trip');
+
+      const flags = [];
+      if (dayObj.duty.day) flags.push(`<span class="flag-day" title="Trực ngày">${ICONS.sun(10)}</span>`);
+      if (dayObj.duty.night) flags.push(`<span class="flag-night" title="Trực đêm">${ICONS.moon(10)}</span>`);
+      if (dayObj.isTransitionDay) flags.push(`<span class="flag-wedding" title="Ngày đổi chế độ">${ICONS.ring(10)}</span>`);
+
+      const dots = Engine.MEALS.map((m) => {
+        const info = dayObj.meals[m];
+        if (info.status === 'cut') return '<i class="dot dot-cut"></i>';
+        return info.milk ? '<i class="dot dot-eat-milk"></i>' : '<i class="dot dot-eat"></i>';
+      }).join('');
+
+      let cashText = '';
+      if (dayObj.totalCash > 0 && dayObj.totalMilk > 0) {
+        cashText = `<span class="cal-cash tabular">${Engine.formatCompactVnd(
+          dayObj.totalCash
+        )}<span class="cal-milk-inline">·${dayObj.totalMilk}s</span></span>`;
+      } else if (dayObj.totalCash > 0) {
+        cashText = `<span class="cal-cash tabular">${Engine.formatCompactVnd(dayObj.totalCash)}</span>`;
+      } else {
+        cashText = `<span class="cal-cash zero">${dayObj.totalMilk}s</span>`;
+      }
+
+      cells.push(`
+        <button type="button" class="${classes.join(' ')}" data-date="${dayObj.dateStr}">
+          <div class="cal-top">
+            <span class="cal-day-num">${dayNum}</span>
+            <span class="cal-flags">${flags.join('')}</span>
+          </div>
+          <div class="cal-dots">${dots}</div>
+          ${cashText}
+        </button>
+      `);
+    });
+
+    grid.innerHTML = cells.join('');
+  }
+
+  /* ======================== DAY DETAIL MODAL ======================== */
+  function openDayModal(dateStr) {
+    ui.modalDateStr = dateStr;
+    $('dayModalBackdrop').hidden = false;
+    renderDayModal(dateStr);
+  }
+
+  function closeDayModal() {
+    ui.modalDateStr = null;
+    $('dayModalBackdrop').hidden = true;
+    renderAll();
+  }
+
+  function formatMealSubText(info) {
+    const label = info.displayReason || info.reasonLabel;
+    if (info.status === 'cut') {
+      return `Nhận +${Engine.formatVnd(info.cash)} • ${label}`;
+    }
+    return `${info.milk ? '+1 hộp sữa • ' : ''}${label}`;
+  }
+
+  function renderDayModal(dateStr) {
+    const dayObj = Engine.resolveDay(ui.state, dateStr);
+    const closed = isMonthClosed(Engine.toMonthKey(dateStr));
+    const modeLabel = dayObj.mode === 'single' ? 'Độc thân' : 'Có gia đình';
+
+    $('dayModalTitle').textContent = `${dayObj.dowFull}, ${Engine.formatDisplayDate(dateStr)}`;
+    $('dayModalSubtitle').textContent = `Chế độ: ${modeLabel}${closed ? ' • 🔒 Đã chốt sổ' : ''}`;
+
+    const impactNoteHtml =
+      dayObj.restDutyImpact.mealsCount > 0
+        ? `<div class="duty-impact-note">
+            ⚡ <strong>Trực trùng lịch nghỉ:</strong> Bạn phải báo ăn ${dayObj.restDutyImpact.mealNames.join(
+              ' + '
+            )} → tiền ăn giảm <strong>${Engine.formatVnd(
+            dayObj.restDutyImpact.cashReduced
+          )}</strong> và nhận thêm <strong>+${dayObj.restDutyImpact.extraMilk} hộp sữa</strong> cuối tháng.
+          </div>`
+        : '';
+
+    const mealsHtml = Engine.MEALS.map((m) => {
+      const info = dayObj.meals[m];
+      const isCut = info.status === 'cut';
+      const rightLabel = isCut ? 'Cắt cơm' : 'Ăn tại bếp';
+      const subText = formatMealSubText(info);
+
+      return `
+        <div class="meal-card ${isCut ? 'is-cut' : 'is-eat'}">
+          <div>
+            <div class="meal-info-title">
+              <span>Bữa ${info.label}</span>
+              <span class="tag ${isCut ? 'tag-cash' : 'tag-milk'}">${Engine.formatCompactVnd(info.unitRate)}</span>
+            </div>
+            <div class="meal-info-sub" data-meal-sub="${m}">${escapeHtml(subText)}</div>
+          </div>
+          <button type="button" class="meal-switch-btn ${isCut ? 'btn-cut' : 'btn-eat'}" data-modal-meal="${m}" ${
+        closed ? 'disabled' : ''
+      }>
+            ${rightLabel} ⇄
+          </button>
+        </div>
+      `;
+    }).join('');
+
+    const chipsHtml = !closed
+      ? `<div class="note-chips">${QUICK_NOTES.map(
+          (lbl) =>
+            `<button type="button" class="note-chip ${
+              dayObj.note.trim() === lbl ? 'active' : ''
+            }" data-note-chip="${escapeHtml(lbl)}">${escapeHtml(lbl)}</button>`
+        ).join('')}</div>`
+      : '';
+
+    $('dayModalBody').innerHTML = `
+      <div class="sheet-summary-strip">
+        <div class="sheet-stat sheet-stat-cash">
+          <div>Tiền ăn ngày này</div>
+          <strong class="tabular">${Engine.formatVnd(dayObj.totalCash)}</strong>
+        </div>
+        <div class="sheet-stat sheet-stat-milk">
+          <div>Sữa tích lũy</div>
+          <strong class="tabular">${dayObj.totalMilk} hộp</strong>
+        </div>
+      </div>
+
+      <div>
+        <div class="sub-heading" style="margin-top:0">Trạng thái trực</div>
+        <div class="duty-toggle-grid">
+          <button type="button" class="duty-toggle-btn ${dayObj.duty.day ? 'active-day' : ''}" data-modal-duty="day" ${
+      closed ? 'disabled' : ''
+    }>
+            <div class="inline-icon-lbl"><strong>${ICONS.sun(13)} Trực ngày</strong></div>
+            <div style="font-size:11.5px;opacity:.85">Ăn Sáng + Trưa</div>
+          </button>
+          <button type="button" class="duty-toggle-btn ${dayObj.duty.night ? 'active-night' : ''}" data-modal-duty="night" ${
+      closed ? 'disabled' : ''
+    }>
+            <div class="inline-icon-lbl"><strong>${ICONS.moon(13)} Trực đêm</strong></div>
+            <div style="font-size:11.5px;opacity:.85">Ăn Bữa Tối</div>
+          </button>
+        </div>
+      </div>
+
+      ${impactNoteHtml}
+
+      <div>
+        <div class="sub-heading" style="margin-top:0">Chấm cơm từng bữa (chạm để đổi)</div>
+        <div class="stack-list">${mealsHtml}</div>
+      </div>
+
+      <div class="field">
+        <span>Ghi chú / Lý do (thay cho nhãn "Cắt thủ công")</span>
+        <input type="text" id="modalDayNoteInput" value="${escapeHtml(
+          dayObj.note
+        )}" placeholder="Ví dụ: Về nhà, ăn ngoài, trực thay ca..." maxlength="100" ${closed ? 'disabled' : ''} />
+        ${chipsHtml}
+      </div>
+
+      ${
+        dayObj.hasManual && !closed
+          ? `<button type="button" class="secondary-btn btn-full" id="btnResetDayManual">Khôi phục 3 bữa theo lịch tự động</button>`
+          : ''
+      }
+    `;
+
+    function syncNoteInPlace(val) {
+      const trimmed = val.trim();
+      if (trimmed) ui.state.dayNotes[dateStr] = trimmed;
+      else delete ui.state.dayNotes[dateStr];
+      Storage.saveState(ui.state);
+
+      const updatedDay = Engine.resolveDay(ui.state, dateStr);
+      Engine.MEALS.forEach((m) => {
+        const subEl = $('dayModalBody').querySelector(`[data-meal-sub="${m}"]`);
+        if (subEl) subEl.textContent = formatMealSubText(updatedDay.meals[m]);
+      });
+      $('dayModalBody')
+        .querySelectorAll('[data-note-chip]')
+        .forEach((chip) => {
+          chip.classList.toggle('active', chip.dataset.noteChip === trimmed);
+        });
+    }
+
+    const noteInput = $('modalDayNoteInput');
+    if (noteInput) {
+      noteInput.addEventListener('input', () => {
+        if (isMonthClosed(Engine.toMonthKey(dateStr))) return;
+        syncNoteInPlace(noteInput.value);
+      });
+    }
+
+    $('dayModalBody')
+      .querySelectorAll('[data-note-chip]')
+      .forEach((chip) => {
+        chip.addEventListener('click', () => {
+          if (!guardMonthUnlocked(dateStr)) return;
+          const lbl = chip.dataset.noteChip;
+          const nextVal = noteInput && noteInput.value.trim() === lbl ? '' : lbl;
+          if (noteInput) noteInput.value = nextVal;
+          syncNoteInPlace(nextVal);
+        });
+      });
+
+    const resetBtn = $('btnResetDayManual');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        if (!guardMonthUnlocked(dateStr)) return;
+        delete ui.state.manualOverrides[dateStr];
+        commitState('Đã khôi phục lịch mặc định cho ngày');
+      });
+    }
+  }
+
+  function toggleMealStatus(dateStr, meal) {
+    if (!guardMonthUnlocked(dateStr)) return;
+    const dayObj = Engine.resolveDay(ui.state, dateStr);
+    const current = dayObj.meals[meal].status;
+    const next = current === 'cut' ? 'eat' : 'cut';
+    const autoStatus = Engine.resolveAutoMealStatus(ui.state, dateStr, meal);
+
+    if (next === autoStatus) {
+      if (ui.state.manualOverrides[dateStr]) {
+        delete ui.state.manualOverrides[dateStr][meal];
+        if (Object.keys(ui.state.manualOverrides[dateStr]).length === 0) {
+          delete ui.state.manualOverrides[dateStr];
+        }
+      }
+    } else {
+      if (!ui.state.manualOverrides[dateStr]) ui.state.manualOverrides[dateStr] = {};
+      ui.state.manualOverrides[dateStr][meal] = next;
+    }
+    commitState(`${Engine.MEAL_LABELS[meal]} ${Engine.formatShortDate(dateStr)}: ${next === 'cut' ? 'Cắt cơm' : 'Ăn bếp'}`);
+  }
+
+  function applyDayDuty(dateStr, day, night, toastMsg) {
+    if (!guardMonthUnlocked(dateStr)) return;
+    if (!day && !night) {
+      delete ui.state.duties[dateStr];
+    } else {
+      ui.state.duties[dateStr] = { day: Boolean(day), night: Boolean(night) };
+    }
+
+    if (ui.state.manualOverrides[dateStr]) {
+      if (day) {
+        delete ui.state.manualOverrides[dateStr].breakfast;
+        delete ui.state.manualOverrides[dateStr].lunch;
+      }
+      if (night) {
+        delete ui.state.manualOverrides[dateStr].dinner;
+      }
+      if (Object.keys(ui.state.manualOverrides[dateStr]).length === 0) {
+        delete ui.state.manualOverrides[dateStr];
+      }
+    }
+    commitState(toastMsg);
+  }
+
+  function toggleDutyStatus(dateStr, type) {
+    const cur = (ui.state.duties && ui.state.duties[dateStr]) || { day: false, night: false };
+    const nextDay = type === 'day' ? !cur.day : Boolean(cur.day);
+    const nextNight = type === 'night' ? !cur.night : Boolean(cur.night);
+    const enabled = type === 'day' ? nextDay : nextNight;
+    applyDayDuty(
+      dateStr,
+      nextDay,
+      nextNight,
+      `${type === 'day' ? 'Trực ngày' : 'Trực đêm'} ${Engine.formatShortDate(dateStr)}: ${
+        enabled ? 'Đã bật' : 'Đã tắt'
+      }`
+    );
+  }
+
+  /* ======================== TAB 2: TRIPS & DUTIES ======================== */
+  function renderTripsTab(summary) {
+    const container = $('tripsListContainer');
+    const trips = (ui.state.trips || []).slice().sort((a, b) => b.startDate.localeCompare(a.startDate));
+
+    if (trips.length === 0) {
+      container.innerHTML =
+        '<div class="empty-state">Chưa có lịch đi phép, công tác hoặc ngày lễ nào.<br/>Nhấn <strong>+ Thêm mới</strong> để tích đến từng bữa.</div>';
+    } else {
+      container.innerHTML = trips
+        .map((t) => {
+          const impact = Engine.previewTripImpact(ui.state, t);
+          let badge = `<span class="tag tag-trip inline-icon-lbl">${ICONS.briefcase(11)} Công tác</span>`;
+          let fallbackTitle = 'Đi công tác';
+          if (t.type === 'leave') {
+            badge = `<span class="tag tag-leave inline-icon-lbl">${ICONS.palm(11)} Đi phép</span>`;
+            fallbackTitle = 'Nghỉ phép';
+          } else if (t.type === 'holiday') {
+            badge = `<span class="tag tag-holiday inline-icon-lbl">${ICONS.sparkle(11)} Ngày lễ</span>`;
+            fallbackTitle = 'Ngày lễ';
+          }
+          let rangeText = '';
+          if (t.startDate === t.endDate) {
+            const dowLabel = Engine.DOW_LABELS[Engine.getIsoWeekday(t.startDate)];
+            const mealsArr = Array.isArray(t.singleDayMeals)
+              ? t.singleDayMeals
+              : Engine.MEALS.slice(Engine.MEAL_INDEX[t.startMeal || 'breakfast'], Engine.MEAL_INDEX[t.endMeal || 'dinner'] + 1);
+            const mealText =
+              mealsArr.length === 3
+                ? 'Cắt trọn 3 bữa'
+                : `Cắt: ${mealsArr.map((m) => Engine.MEAL_LABELS[m]).join(', ')}`;
+            rangeText = `${dowLabel} ${Engine.formatDisplayDate(t.startDate)} • ${mealText}`;
+          } else if ((t.startMeal || 'breakfast') === 'breakfast' && (t.endMeal || 'dinner') === 'dinner') {
+            rangeText = `${Engine.formatShortDate(t.startDate)} → ${Engine.formatDisplayDate(
+              t.endDate
+            )} • Cắt trọn 3 bữa/ngày`;
+          } else {
+            rangeText = `${Engine.formatShortDate(t.startDate)} → ${Engine.formatDisplayDate(
+              t.endDate
+            )} • Đi: cắt từ ${Engine.MEAL_LABELS[t.startMeal]} • Về: cắt hết ${Engine.MEAL_LABELS[t.endMeal]}`;
+          }
+          const impactText = `Cắt thêm ${impact.extraCutMeals} bữa ngày thường (+${Engine.formatVnd(
+            impact.extraCash
+          )})`;
+
+          return `
+            <div class="item-card">
+              <div class="item-main">
+                <div class="item-title">
+                  ${badge}
+                  <span>${escapeHtml(t.title || fallbackTitle)}</span>
+                </div>
+                <div class="item-meta">${rangeText}</div>
+                <div class="item-meta" style="color:var(--cash-ink);font-weight:600">${impactText}</div>
+              </div>
+              <div class="item-actions">
+                <button type="button" class="mini-btn" data-edit-trip="${escapeHtml(t.id)}">Sửa</button>
+                <button type="button" class="mini-btn danger" data-delete-trip="${escapeHtml(t.id)}">Xóa</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // Duty manager for selectedMonth
+    $('dutyMonthName').textContent = Engine.formatMonthLabel(ui.selectedMonth);
+    const defaultDutyDate =
+      Engine.toMonthKey(Engine.getTodayStr()) === ui.selectedMonth
+        ? Engine.getTodayStr()
+        : `${ui.selectedMonth}-01`;
+    if (!$('quickDutyDate').value || Engine.toMonthKey($('quickDutyDate').value) !== ui.selectedMonth) {
+      $('quickDutyDate').value = defaultDutyDate;
+    }
+
+    const dutyEntries = summary.full.dutySummary.entries;
+    const dutyContainer = $('dutyListContainer');
+    if (dutyEntries.length === 0) {
+      dutyContainer.innerHTML = '<div class="empty-state">Chưa có ngày trực nào trong tháng này.</div>';
+    } else {
+      dutyContainer.innerHTML = dutyEntries
+        .map((e) => {
+          const tags = [];
+          if (e.day) tags.push(`<span class="tag tag-day inline-icon-lbl">${ICONS.sun(11)} Trực ngày</span>`);
+          if (e.night) tags.push(`<span class="tag tag-night inline-icon-lbl">${ICONS.moon(11)} Trực đêm</span>`);
+          const overlapNote =
+            e.impactedRestMeals.length > 0
+              ? `<div class="item-meta" style="color:var(--amber-ink)">Trùng lịch nghỉ (${e.impactedRestMeals.join(
+                  ', '
+                )}): -${Engine.formatVnd(e.cashReduced)}, +${e.extraMilk} hộp sữa</div>`
+              : `<div class="item-meta">Ngày làm việc bình thường</div>`;
+
+          return `
+            <div class="item-card-alt">
+              <div class="item-main">
+                <div class="item-title">${e.dowLabel} ${Engine.formatDisplayDate(e.dateStr)} ${tags.join(' ')}</div>
+                ${overlapNote}
+              </div>
+              <button type="button" class="mini-btn danger" data-delete-duty="${e.dateStr}">Xóa</button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+  }
+
+  function openTripModal(editId) {
+    const form = $('tripForm');
+    form.reset();
+    $('tripEditId').value = editId || '';
+
+    if (editId) {
+      const existing = (ui.state.trips || []).find((t) => t.id === editId);
+      if (existing) {
+        $('tripModalTitle').textContent = 'Cập nhật Phép / Công tác / Ngày lễ';
+        ui.tripFormType = existing.type;
+        $('tripTitle').value = existing.title || '';
+        $('tripStartDate').value = existing.startDate;
+        $('tripEndDate').value = existing.endDate;
+        const sMeal = existing.startMeal || 'breakfast';
+        const eMeal = existing.endMeal || 'dinner';
+        ui.tripDraft = {
+          startMeal: sMeal,
+          endMeal: eMeal,
+          singleDayMeals:
+            existing.startDate === existing.endDate && Array.isArray(existing.singleDayMeals)
+              ? existing.singleDayMeals.slice()
+              : Engine.MEALS.slice(Engine.MEAL_INDEX[sMeal], Engine.MEAL_INDEX[eMeal] + 1),
+        };
+      }
+    } else {
+      $('tripModalTitle').textContent = 'Thêm Phép / Công tác / Ngày lễ';
+      ui.tripFormType = 'trip';
+      const defaultDate =
+        Engine.toMonthKey(Engine.getTodayStr()) === ui.selectedMonth
+          ? Engine.getTodayStr()
+          : `${ui.selectedMonth}-01`;
+      $('tripStartDate').value = defaultDate;
+      $('tripEndDate').value = defaultDate;
+      ui.tripDraft = {
+        startMeal: 'breakfast',
+        endMeal: 'dinner',
+        singleDayMeals: ['breakfast', 'lunch', 'dinner'],
+      };
+    }
+
+    syncTripTypeButtons();
+    renderTripVisualPicker();
+    updateTripPreview();
+    $('tripModalBackdrop').hidden = false;
+  }
+
+  function closeTripModal() {
+    $('tripModalBackdrop').hidden = true;
+  }
+
+  function syncTripTypeButtons() {
+    $('btnTypeTrip').classList.toggle('active', ui.tripFormType === 'trip');
+    $('btnTypeLeave').classList.toggle('active', ui.tripFormType === 'leave');
+    $('btnTypeHoliday').classList.toggle('active', ui.tripFormType === 'holiday');
+    const titleInput = $('tripTitle');
+    if (titleInput) {
+      if (ui.tripFormType === 'holiday') {
+        titleInput.placeholder = 'Ví dụ: Nghỉ lễ 30/4 - 1/5, Giỗ Tổ, Tết...';
+      } else if (ui.tripFormType === 'leave') {
+        titleInput.placeholder = 'Ví dụ: Nghỉ phép năm, về quê...';
+      } else {
+        titleInput.placeholder = 'Ví dụ: Công tác Hà Nội, tập huấn...';
+      }
+    }
+  }
+
+  function getTripDraftPayload() {
+    const startDate = $('tripStartDate').value;
+    const endDate = $('tripEndDate').value;
+    const isSingle = Boolean(startDate && endDate && startDate === endDate);
+    if (isSingle) {
+      const sorted = Engine.MEALS.filter((m) => ui.tripDraft.singleDayMeals.indexOf(m) !== -1);
+      return {
+        type: ui.tripFormType,
+        startDate,
+        endDate,
+        startMeal: sorted[0] || 'breakfast',
+        endMeal: sorted[sorted.length - 1] || 'dinner',
+        singleDayMeals: sorted,
+      };
+    }
+    return {
+      type: ui.tripFormType,
+      startDate,
+      endDate,
+      startMeal: ui.tripDraft.startMeal,
+      endMeal: ui.tripDraft.endMeal,
+    };
+  }
+
+  function renderTripVisualPicker() {
+    const container = $('tripVisualPicker');
+    const startDate = $('tripStartDate').value;
+    const endDate = $('tripEndDate').value;
+
+    if (!startDate || !endDate) {
+      container.innerHTML = '';
+      return;
+    }
+
+    if (startDate > endDate) {
+      container.innerHTML =
+        '<div class="trip-day-block" style="color:#DC2626;font-size:13px">⚠ Ngày về phải sau hoặc bằng ngày đi.</div>';
+      return;
+    }
+
+    if (startDate === endDate) {
+      const dow = Engine.DOW_LABELS[Engine.getIsoWeekday(startDate)];
+      const selected = Engine.MEALS.filter((m) => ui.tripDraft.singleDayMeals.indexOf(m) !== -1);
+      const cutLabels = selected.map((m) => Engine.MEAL_LABELS[m]);
+      const eatLabels = Engine.MEALS.filter((m) => selected.indexOf(m) === -1).map((m) => Engine.MEAL_LABELS[m]);
+
+      let caption = '';
+      if (selected.length === 3) caption = '→ Cắt trọn cả 3 bữa trong ngày';
+      else if (selected.length === 0) caption = '→ Hãy chọn ít nhất 1 bữa muốn cắt cơm';
+      else caption = `→ Cắt cơm: ${cutLabels.join(', ')} • Vẫn ăn: ${eatLabels.join(', ')}`;
+
+      const pillsHtml = Engine.MEALS.map((m) => {
+        const isCut = selected.indexOf(m) !== -1;
+        return `
+          <button type="button" class="trip-meal-pill ${isCut ? 'is-cut' : 'is-eat'}" data-trip-single-meal="${m}">
+            <span>${Engine.MEAL_LABELS[m]}</span>
+            <small>${isCut ? '✓ Cắt cơm' : 'Ăn bếp'}</small>
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="trip-day-block">
+          <div class="trip-day-head">
+            <span class="trip-day-title">Ngày ${dow} ${Engine.formatDisplayDate(startDate)}</span>
+            <span class="trip-day-hint">Chạm để chọn bữa cắt</span>
+          </div>
+          <div class="trip-meal-pills">${pillsHtml}</div>
+          <div class="trip-day-caption">${caption}</div>
+        </div>
+      `;
+      return;
+    }
+
+    // Multi-day mode
+    const sParsed = Engine.parseDateStr(startDate);
+    const eParsed = Engine.parseDateStr(endDate);
+    const sObj = new Date(sParsed.year, sParsed.month - 1, sParsed.day);
+    const eObj = new Date(eParsed.year, eParsed.month - 1, eParsed.day);
+    const diffDays = Math.round((eObj - sObj) / 86400000) + 1;
+
+    const sDow = Engine.DOW_LABELS[Engine.getIsoWeekday(startDate)];
+    const eDow = Engine.DOW_LABELS[Engine.getIsoWeekday(endDate)];
+    const startIdx = Engine.MEAL_INDEX[ui.tripDraft.startMeal];
+    const endIdx = Engine.MEAL_INDEX[ui.tripDraft.endMeal];
+
+    const startPills = Engine.MEALS.map((m, idx) => {
+      const isCut = idx >= startIdx;
+      return `
+        <button type="button" class="trip-meal-pill ${isCut ? 'is-cut' : 'is-eat'}" data-trip-start-meal="${m}">
+          <span>${Engine.MEAL_LABELS[m]}</span>
+          <small>${isCut ? '✓ Cắt cơm' : 'Ăn bếp'}</small>
+        </button>
+      `;
+    }).join('');
+
+    const startEatLabels = Engine.MEALS.slice(0, startIdx).map((m) => Engine.MEAL_LABELS[m]);
+    const startCaption =
+      startIdx === 0
+        ? '→ Hôm đi cắt trọn cả 3 bữa'
+        : `→ Hôm đi vẫn ăn ${startEatLabels.join(', ')} • Cắt cơm từ bữa ${Engine.MEAL_LABELS[ui.tripDraft.startMeal]}`;
+
+    let middleHtml = '';
+    if (diffDays >= 3) {
+      const nextObj = new Date(sObj.getFullYear(), sObj.getMonth(), sObj.getDate() + 1);
+      const prevObj = new Date(eObj.getFullYear(), eObj.getMonth(), eObj.getDate() - 1);
+      const nextStr = Engine.formatShortDate(
+        Engine.formatDateStr(nextObj.getFullYear(), nextObj.getMonth() + 1, nextObj.getDate())
+      );
+      const prevStr = Engine.formatShortDate(
+        Engine.formatDateStr(prevObj.getFullYear(), prevObj.getMonth() + 1, prevObj.getDate())
+      );
+      const midCount = diffDays - 2;
+      const rangeSpan = midCount === 1 ? nextStr : `${nextStr} – ${prevStr}`;
+      middleHtml = `<div class="trip-middle-pill inline-icon-lbl" style="width:100%">${ICONS.calendar(13)} ${midCount} ngày ở giữa (${rangeSpan}): cắt trọn 3 bữa/ngày</div>`;
+    }
+
+    const endPills = Engine.MEALS.map((m, idx) => {
+      const isCut = idx <= endIdx;
+      return `
+        <button type="button" class="trip-meal-pill ${isCut ? 'is-cut' : 'is-eat'}" data-trip-end-meal="${m}">
+          <span>${Engine.MEAL_LABELS[m]}</span>
+          <small>${isCut ? '✓ Cắt cơm' : 'Ăn bếp'}</small>
+        </button>
+      `;
+    }).join('');
+
+    const endCutLabels = Engine.MEALS.slice(0, endIdx + 1).map((m) => Engine.MEAL_LABELS[m]);
+    const endEatLabels = Engine.MEALS.slice(endIdx + 1).map((m) => Engine.MEAL_LABELS[m]);
+    const endCaption =
+      endIdx === 2
+        ? '→ Hôm về cắt trọn cả 3 bữa'
+        : `→ Hôm về cắt ${endCutLabels.join(', ')} • ${endEatLabels.join(', ')} về ăn tại bếp`;
+
+    container.innerHTML = `
+      <div class="trip-day-block">
+        <div class="trip-day-head">
+          <span class="trip-day-title">Ngày đi (${sDow} ${Engine.formatShortDate(startDate)})</span>
+          <span class="trip-day-hint">Nghỉ từ bữa nào?</span>
+        </div>
+        <div class="trip-meal-pills">${startPills}</div>
+        <div class="trip-day-caption">${startCaption}</div>
+      </div>
+      ${middleHtml}
+      <div class="trip-day-block">
+        <div class="trip-day-head">
+          <span class="trip-day-title">Ngày về (${eDow} ${Engine.formatShortDate(endDate)})</span>
+          <span class="trip-day-hint">Nghỉ hết bữa nào?</span>
+        </div>
+        <div class="trip-meal-pills">${endPills}</div>
+        <div class="trip-day-caption">${endCaption}</div>
+      </div>
+    `;
+  }
+
+  function updateTripPreview() {
+    const draft = getTripDraftPayload();
+    const preview = Engine.previewTripImpact(ui.state, draft);
+    const box = $('tripPreviewBox');
+    if (preview.invalidRange) {
+      box.innerHTML = '<span style="color:#DC2626">⚠ Ngày về phải sau hoặc bằng ngày đi.</span>';
+    } else if (preview.tooLong) {
+      box.innerHTML = '<span style="color:#DC2626">⚠ Khoảng thời gian tối đa 365 ngày.</span>';
+    } else {
+      const restNote =
+        preview.restSlots > 0 ? ` (trong đó ${preview.restSlots} bữa trùng lịch nghỉ cuối tuần/trực)` : '';
+      box.innerHTML = `Tổng chọn <strong>${preview.totalSlots}</strong> bữa (${preview.totalDays} ngày)${restNote} • Cắt thêm <strong>${preview.extraCutMeals}</strong> bữa ngày thường (<strong>+${Engine.formatVnd(
+        preview.extraCash
+      )}</strong>)`;
+    }
+  }
+
+  /* ======================== TAB 3: SUMMARY & CLOSE MONTH ======================== */
+  function renderMilkLedger(ledger) {
+    const curMk = Engine.getCurrentMonthKey();
+    const startOptions = [];
+    for (let offset = 0; offset >= -6; offset--) {
+      const m = Engine.shiftMonth(curMk, offset);
+      startOptions.push(
+        `<option value="${m}" ${m === ledger.startMonth ? 'selected' : ''}>${Engine.formatMonthLabel(m)}</option>`
+      );
+    }
+    const packOptions = [24, 30, 40, 48]
+      .map((p) => `<option value="${p}" ${p === ledger.packSize ? 'selected' : ''}>${p} hộp/thùng</option>`)
+      .join('');
+
+    const withdrawalsHtml =
+      ledger.withdrawals.length === 0
+        ? '<div class="empty-state">Chưa có lần lấy sữa nào được ghi lại.</div>'
+        : ledger.withdrawals
+            .map((w) => {
+              const label = Engine.formatMilkBoxes(w.boxes, w.packSize || ledger.packSize);
+              return `
+                <div class="item-card-alt">
+                  <div class="item-main">
+                    <div class="item-title">
+                      <span class="tag tag-milk inline-icon-lbl">${ICONS.box(11)} Đã lấy ${label}</span>
+                      <span>${Engine.formatDisplayDate(w.date)}</span>
+                    </div>
+                    ${w.note ? `<div class="item-meta">${escapeHtml(w.note)}</div>` : ''}
+                  </div>
+                  <button type="button" class="mini-btn danger" data-delete-milk="${escapeHtml(w.id)}">Xóa</button>
+                </div>
+              `;
+            })
+            .join('');
+
+    $('milkLedgerCard').innerHTML = `
+      <div class="card-head-row">
+        <div>
+          <h3 class="card-title inline-icon-lbl">${ICONS.box(16)} Sổ sữa cộng dồn</h3>
+          <p class="card-sub">Tính từ ${Engine.formatMonthLabel(ledger.startMonth)} đến trước hôm nay</p>
+        </div>
+        <button type="button" class="primary-btn btn-sm" id="btnAddMilkWithdrawal">+ Ghi nhận lấy sữa</button>
+      </div>
+
+      <div class="milk-kpi-grid">
+        <div class="milk-kpi-cell">
+          <div class="milk-kpi-num tabular">${ledger.totalEarned} hộp</div>
+          <div class="milk-kpi-sub">Đã tích lũy</div>
+        </div>
+        <div class="milk-kpi-cell">
+          <div class="milk-kpi-num tabular">${ledger.totalWithdrawn} hộp</div>
+          <div class="milk-kpi-sub">Đã lấy về</div>
+        </div>
+        <div class="milk-kpi-cell is-balance">
+          <div class="milk-kpi-num tabular">${ledger.remainingBoxes} hộp</div>
+          <div class="milk-kpi-sub">${Engine.formatMilkShort(ledger.remainingBoxes, ledger.packSize)} còn tồn</div>
+        </div>
+      </div>
+
+      <div class="milk-controls-row">
+        <label class="field">
+          <span>Cộng dồn từ tháng</span>
+          <select id="milkStartMonthSelect">${startOptions.join('')}</select>
+        </label>
+        <label class="field">
+          <span>Quy cách thùng</span>
+          <select id="milkPackSizeSelect">${packOptions}</select>
+        </label>
+      </div>
+
+      <div class="stack-list">${withdrawalsHtml}</div>
+    `;
+  }
+
+  function openMilkModal() {
+    $('milkForm').reset();
+    $('milkDate').value = Engine.getTodayStr();
+    const ledger = Engine.computeMilkLedger(ui.state);
+    $('milkPackLabel').textContent = String(ledger.packSize);
+    $('milkCartons').value = '1';
+    $('milkExtraBoxes').value = '0';
+    updateMilkPreview();
+    $('milkModalBackdrop').hidden = false;
+  }
+
+  function closeMilkModal() {
+    $('milkModalBackdrop').hidden = true;
+  }
+
+  function updateMilkPreview() {
+    const ledger = Engine.computeMilkLedger(ui.state);
+    const cartons = Math.max(0, Math.round(Number($('milkCartons').value) || 0));
+    const extra = Math.max(0, Math.round(Number($('milkExtraBoxes').value) || 0));
+    const total = cartons * ledger.packSize + extra;
+    const after = ledger.remainingBoxes - total;
+    $('milkPreviewBox').innerHTML = `Số lượng lấy: <strong>${Engine.formatMilkBoxes(
+      total,
+      ledger.packSize
+    )}</strong> (${total} hộp) • Còn lại sau khi lấy: <strong>${after} hộp</strong> (${Engine.formatMilkShort(
+      after,
+      ledger.packSize
+    )})`;
+  }
+
+  function renderSummaryTab(summary) {
+    const agg = summary.mtd;
+    const mk = summary.monthKey;
+    const ledger = Engine.computeMilkLedger(ui.state);
+
+    // Close month card
+    const closed = summary.closedInfo;
+    if (closed) {
+      const titleText = closed.auto
+        ? `<span class="inline-icon-lbl">${ICONS.lock(15)} Tự động chốt sổ ${Engine.formatMonthLabel(mk)}</span>`
+        : `<span class="inline-icon-lbl">${ICONS.lock(15)} Đã chốt sổ ${Engine.formatMonthLabel(mk)}</span>`;
+      const dateText = closed.auto
+        ? `Chốt từ ${Engine.formatDisplayDate(closed.closedAt)}`
+        : `Chốt lúc ${closed.closedAt.slice(0, 10)}`;
+      $('closeMonthCard').innerHTML = `
+        <div class="close-month-box">
+          <div class="card-head-row" style="margin-bottom:0">
+            <div>
+              <h2 class="card-title">${titleText}</h2>
+              <p class="card-sub">${dateText} • Tiền: ${Engine.formatVnd(
+        closed.snapshot.totalCash
+      )} • ${closed.snapshot.totalMilk} sữa</p>
+            </div>
+            <button type="button" class="secondary-btn btn-sm" id="btnReopenMonth">Mở khóa</button>
+          </div>
+          <div class="close-check-row">
+            <label><input type="checkbox" id="chkReceivedCash" ${
+              closed.receivedCash ? 'checked' : ''
+            }/> Đã nhận tiền ăn</label>
+            <label><input type="checkbox" id="chkReceivedMilk" ${
+              closed.receivedMilk ? 'checked' : ''
+            }/> Đã nhận đủ sữa</label>
+          </div>
+          ${closed.note ? `<div class="item-meta">Ghi chú: ${escapeHtml(closed.note)}</div>` : ''}
+        </div>
+      `;
+    } else {
+      const autoHint = summary.isCurrentMonth
+        ? `Tự động chốt khi sang ngày ${Engine.formatDisplayDate(summary.nextMonthFirstDay)}`
+        : 'Khóa số liệu cuối tháng để đối chiếu với nhà bếp';
+      $('closeMonthCard').innerHTML = `
+        <div class="close-month-box">
+          <div class="card-head-row" style="margin-bottom:0">
+            <div>
+              <h2 class="card-title">Chốt sổ ${Engine.formatMonthLabel(mk)}</h2>
+              <p class="card-sub">${autoHint}</p>
+            </div>
+          </div>
+          <input type="text" id="closeMonthNote" class="field-inline" placeholder="Ghi chú chốt sổ (tùy chọn)..." maxlength="100" style="min-height:40px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-family:inherit;font-size:14px;" />
+          <button type="button" class="primary-btn btn-full" id="btnCloseMonth">Chốt sổ ${Engine.formatMonthLabel(
+            mk
+          )}</button>
+        </div>
+      `;
+    }
+
+    $('summaryMonthTitle').textContent = Engine.formatMonthLabel(mk);
+    const { modeInfo } = summary;
+    const baseModeDesc = modeInfo.hasTransition
+      ? `Có chuyển chế độ trong tháng (${modeInfo.startMode === 'single' ? 'Độc thân' : 'Có GĐ'} → ${
+          modeInfo.endMode === 'single' ? 'Độc thân' : 'Có GĐ'
+        })`
+      : `Chế độ: ${modeInfo.startMode === 'single' ? 'Độc thân' : 'Có gia đình'}`;
+    if (summary.isFutureMonth) {
+      $('summaryModeSub').textContent = 'Tháng chưa tới — chưa có số liệu phát sinh';
+    } else if (summary.isCurrentMonth) {
+      const mStr = Engine.pad2(Engine.parseMonthKey(mk).month);
+      $('summaryModeSub').textContent =
+        summary.mtdCutoffDay > 0
+          ? `${baseModeDesc} • Tính trước hôm nay (01/${mStr} – ${Engine.pad2(summary.mtdCutoffDay)}/${mStr})`
+          : `${baseModeDesc} • Đầu tháng (chưa phát sinh)`;
+    } else {
+      $('summaryModeSub').textContent = baseModeDesc;
+    }
+
+    $('summaryKpiStrip').innerHTML = `
+      <div class="kpi-cell">
+        <div class="kpi-num tabular">${agg.fullCutDays}</div>
+        <div class="kpi-lbl">Ngày cắt trọn</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-num tabular">${agg.partialCutDays}</div>
+        <div class="kpi-lbl">Ngày cắt lẻ</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-num tabular">${agg.totalCutMeals}</div>
+        <div class="kpi-lbl">Tổng bữa cắt</div>
+      </div>
+    `;
+
+    // Meal breakdown table
+    const tbody = $('summaryMealTable').querySelector('tbody');
+    tbody.innerHTML = Engine.MEALS.map((m) => {
+      const b = agg.byMeal[m];
+      return `
+        <tr>
+          <td><strong>${Engine.MEAL_LABELS[m]}</strong></td>
+          <td class="num">${b.cutCount}</td>
+          <td class="num">${Engine.formatCompactVnd(b.unitRate)}</td>
+          <td class="num">${Engine.formatVnd(b.cash)}</td>
+          <td class="num">${b.milk} hộp</td>
+        </tr>
+      `;
+    }).join('');
+
+    $('summaryMealTable').querySelector('tfoot').innerHTML = `
+      <tr>
+        <td>Tổng</td>
+        <td class="num">${agg.totalCutMeals}</td>
+        <td class="num">-</td>
+        <td class="num">${Engine.formatVnd(agg.totalCash)}</td>
+        <td class="num">${agg.totalMilk} hộp</td>
+      </tr>
+    `;
+
+    // Reasons breakdown
+    const reasonsHtml = Object.values(agg.reasonsBreakdown)
+      .map(
+        (r) => `
+      <div class="reason-row">
+        <span>${r.label}</span>
+        <strong class="tabular">${r.meals} bữa • ${Engine.formatVnd(r.cash)}</strong>
+      </div>
+    `
+      )
+      .join('');
+    $('summaryReasonsList').innerHTML = reasonsHtml;
+
+    // Duty summary
+    $('summaryDutySub').textContent = `${agg.dutySummary.dayCount} trực ngày • ${agg.dutySummary.nightCount} trực đêm${
+      agg.dutySummary.extraMilkFromRestDuty > 0
+        ? ` • +${agg.dutySummary.extraMilkFromRestDuty} sữa trực ngày nghỉ`
+        : ''
+    }`;
+
+    const dutyListEl = $('summaryDutyList');
+    if (agg.dutySummary.entries.length === 0) {
+      dutyListEl.innerHTML = '<div class="empty-state">Không có ca trực nào trong tháng này.</div>';
+    } else {
+      dutyListEl.innerHTML = agg.dutySummary.entries
+        .map((e) => {
+          const shiftText = [e.day ? 'Trực ngày' : '', e.night ? 'Trực đêm' : ''].filter(Boolean).join(' + ');
+          const overlapText =
+            e.impactedRestMeals.length > 0
+              ? `<div class="item-meta" style="color:var(--amber-ink)">Trùng ngày nghỉ: ăn ${e.impactedRestMeals.join(
+                  ', '
+                )} → giảm ${Engine.formatVnd(e.cashReduced)}, +${e.extraMilk} hộp sữa</div>`
+              : '<div class="item-meta">Trực vào ngày làm việc bình thường</div>';
+          const noteHtml = e.note ? `<div class="item-meta">Ghi chú: ${escapeHtml(e.note)}</div>` : '';
+          return `
+            <div class="item-card-alt">
+              <div class="item-main">
+                <div class="item-title">${e.dowLabel} ${Engine.formatDisplayDate(e.dateStr)} • ${shiftText}</div>
+                ${overlapText}
+                ${noteHtml}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // Cut days list
+    $('summaryCutDaysSub').textContent = `${agg.cutDaysList.length} ngày có cắt ít nhất 1 bữa`;
+    const cutListEl = $('summaryCutDaysList');
+    if (agg.cutDaysList.length === 0) {
+      cutListEl.innerHTML = '<div class="empty-state">Chưa có ngày nào cắt cơm.</div>';
+    } else {
+      cutListEl.innerHTML = agg.cutDaysList
+        .map((c) => {
+          const dutyTags = [];
+          if (c.dutyDay) dutyTags.push('Trực ngày');
+          if (c.dutyNight) dutyTags.push('Trực đêm');
+          const detailTags = dutyTags.concat(c.tags);
+          return `
+        <div class="cut-day-row">
+          <div>
+            <strong>${c.dowLabel} ${Engine.formatShortDate(c.dateStr)}</strong>: ${c.cutMealLabels.join(', ')}
+            <div style="font-size:11.5px;color:var(--text-muted)">${escapeHtml(detailTags.join(' • '))}</div>
+          </div>
+          <strong class="tabular" style="color:var(--cash-ink)">${Engine.formatVnd(c.totalCash)}</strong>
+        </div>
+      `;
+        })
+        .join('');
+    }
+
+    renderMilkLedger(ledger);
+
+    // Recent months history strip (only current & past months, never future months)
+    const curMk = Engine.getCurrentMonthKey();
+    const monthSet = new Set();
+    if (ui.selectedMonth <= curMk) monthSet.add(ui.selectedMonth);
+    for (let offset = -4; offset <= 0; offset++) {
+      monthSet.add(Engine.shiftMonth(curMk, offset));
+    }
+    Object.keys(ui.state.closedMonths || {}).forEach((k) => {
+      if (k <= curMk) monthSet.add(k);
+    });
+    (ui.state.milkWithdrawals || []).forEach((w) => {
+      if (w && w.date) {
+        const wMk = Engine.toMonthKey(w.date);
+        if (wMk <= curMk) monthSet.add(wMk);
+      }
+    });
+    const monthsSorted = Array.from(monthSet).sort((a, b) => b.localeCompare(a));
+
+    $('monthHistoryList').innerHTML = monthsSorted
+      .map((mKey) => {
+        const s = mKey === mk ? summary : Engine.computeMonthSummary(ui.state, mKey);
+        const isClosed = Boolean(s.closedInfo);
+        const mAgg = s.mtd;
+        const mLedger = ledger.byMonth[mKey];
+        const withdrawBadge =
+          mLedger && mLedger.withdrawn > 0
+            ? `<span class="milk-withdrawal-badge">${ICONS.box(11)} Lấy ${Engine.formatMilkShort(
+                mLedger.withdrawn,
+                ledger.packSize
+              )}</span>`
+            : '';
+        const balanceLine = mLedger
+          ? `<div class="history-milk-balance tabular">Tồn sữa: ${mLedger.endBalance} hộp</div>`
+          : '';
+        return `
+          <button type="button" class="history-card ${mKey === mk ? 'active' : ''}" data-jump-month="${mKey}">
+            <div class="inline-icon-lbl" style="font-weight:700;font-size:13px">${Engine.formatMonthLabel(mKey)} ${isClosed ? ICONS.lock(12) : ''}</div>
+            <div class="tabular" style="font-size:13.5px;font-weight:800;color:var(--primary);margin-top:2px">${Engine.formatVnd(
+              mAgg.totalCash
+            )}</div>
+            <div style="font-size:11.5px;color:var(--text-muted)">${mAgg.totalMilk} sữa • ${
+          mAgg.totalCutMeals
+        } bữa cắt</div>
+            ${withdrawBadge}
+            ${balanceLine}
+          </button>
+        `;
+      })
+      .join('');
+  }
+
+  /* ======================== TAB 4: SETTINGS ======================== */
+  function renderSettingsTab(summary) {
+    // Compact mode switch
+    const isMarried = ui.state.baseMode === 'married';
+    const modeSwitch = $('modeSwitchBtn');
+    if (modeSwitch) {
+      modeSwitch.classList.toggle('is-on', isMarried);
+      modeSwitch.setAttribute('aria-checked', String(isMarried));
+    }
+
+    const hist = (ui.state.statusHistory || []).slice().sort((a, b) => b.effectiveDate.localeCompare(a.effectiveDate));
+    const modeSub = $('modeCompactSub');
+    if (modeSub) {
+      let text = isMarried ? 'Có gia đình: cắt Tối T6, T7 & CN' : 'Độc thân: cắt T7 & CN';
+      if (hist.length > 0) {
+        const latest = hist[0];
+        text += ` • Đổi từ ${Engine.formatShortDate(latest.effectiveDate)}`;
+      }
+      modeSub.textContent = text;
+    }
+
+    const themeIsDark = getCurrentTheme() === 'dark';
+    const themeSwitch = $('themeSwitchBtn');
+    if (themeSwitch) {
+      themeSwitch.classList.toggle('is-on', themeIsDark);
+      themeSwitch.setAttribute('aria-checked', String(themeIsDark));
+    }
+    const themeSub = $('themeSwitchSub');
+    if (themeSub) {
+      themeSub.textContent = themeIsDark ? 'Đang dùng giao diện Tối' : 'Đang dùng giao diện Sáng';
+    }
+
+    if (!$('transDate').value) {
+      $('transDate').value = Engine.getTodayStr();
+    }
+
+    // Status transition history
+    const histEl = $('statusHistoryList');
+    if (hist.length === 0) {
+      histEl.innerHTML =
+        '<div class="empty-state">Chưa có mốc chuyển chế độ nào.</div>';
+    } else {
+      histEl.innerHTML = hist
+        .map(
+          (h) => `
+        <div class="item-card-alt">
+          <div class="item-main">
+            <div class="item-title">
+              Từ ${Engine.formatDisplayDate(h.effectiveDate)} →
+              <span class="badge ${h.mode === 'married' ? 'badge-married' : 'badge-single'}">${
+            h.mode === 'married' ? 'Có gia đình' : 'Độc thân'
+          }</span>
+            </div>
+            ${h.note ? `<div class="item-meta">${escapeHtml(h.note)}</div>` : ''}
+          </div>
+          <button type="button" class="mini-btn danger" data-delete-status="${escapeHtml(h.id)}">Xóa</button>
+        </div>
+      `
+        )
+        .join('');
+    }
+
+    // Rates form
+    $('rateMonthTitle').textContent = Engine.formatMonthLabel(ui.selectedMonth);
+    const rate = summary.rate;
+    $('rateBreakfast').value = rate.breakfast;
+    $('rateLunch').value = rate.lunch;
+    $('rateDinner').value = rate.dinner;
+    updateRateTotalDisplay();
+
+    // Active rate rules list
+    const rules = [];
+    Object.entries(ui.state.monthlyRates || {})
+      .sort((a, b) => b[0].localeCompare(a[0]))
+      .forEach(([mk, r]) => {
+        rules.push(`
+          <div class="item-card-alt">
+            <div class="item-main">
+              <div class="item-title">Riêng ${Engine.formatMonthLabel(mk)}</div>
+              <div class="item-meta">Sáng ${Engine.formatCompactVnd(r.breakfast)} / Trưa ${Engine.formatCompactVnd(
+          r.lunch
+        )} / Tối ${Engine.formatCompactVnd(r.dinner)} (${Engine.formatVnd(r.breakfast + r.lunch + r.dinner)})</div>
+            </div>
+            <button type="button" class="mini-btn danger" data-delete-month-rate="${mk}">Xóa</button>
+          </div>
+        `);
+      });
+
+    (ui.state.rateEffectiveHistory || [])
+      .slice()
+      .sort((a, b) => b.fromMonth.localeCompare(a.fromMonth))
+      .forEach((h) => {
+        rules.push(`
+          <div class="item-card-alt">
+            <div class="item-main">
+              <div class="item-title">Từ ${Engine.formatMonthLabel(h.fromMonth)} trở đi</div>
+              <div class="item-meta">Sáng ${Engine.formatCompactVnd(h.breakfast)} / Trưa ${Engine.formatCompactVnd(
+          h.lunch
+        )} / Tối ${Engine.formatCompactVnd(h.dinner)} (${Engine.formatVnd(h.breakfast + h.lunch + h.dinner)})</div>
+            </div>
+            <button type="button" class="mini-btn danger" data-delete-forward-rate="${h.fromMonth}">Xóa</button>
+          </div>
+        `);
+      });
+
+    $('rateRulesList').innerHTML = rules.join('');
+  }
+
+  function updateRateTotalDisplay() {
+    const b = Number($('rateBreakfast').value) || 0;
+    const l = Number($('rateLunch').value) || 0;
+    const d = Number($('rateDinner').value) || 0;
+    $('rateTotalDisplay').textContent = Engine.formatVnd(b + l + d);
+  }
+
+  function readRateInputs() {
+    return {
+      breakfast: Math.max(0, Math.round(Number($('rateBreakfast').value) || 0)),
+      lunch: Math.max(0, Math.round(Number($('rateLunch').value) || 0)),
+      dinner: Math.max(0, Math.round(Number($('rateDinner').value) || 0)),
+    };
+  }
+
+  /* ======================== RENDER ALL ======================== */
+  function renderAll() {
+    const summary = Engine.computeMonthSummary(ui.state, ui.selectedMonth);
+    renderHeader(summary);
+
+    if (ui.activeTab === 'calendar') {
+      renderHero(summary);
+      renderQuickToday(summary);
+      renderCalendarGrid(summary);
+    } else if (ui.activeTab === 'trips') {
+      renderTripsTab(summary);
+    } else if (ui.activeTab === 'summary') {
+      renderSummaryTab(summary);
+    } else if (ui.activeTab === 'settings') {
+      renderSettingsTab(summary);
+    }
+  }
+
+  /* ======================== EVENT BINDINGS ======================== */
+  function bindEvents() {
+    // Month navigation
+    $('btnPrevMonth').addEventListener('click', () => {
+      ui.selectedMonth = Engine.shiftMonth(ui.selectedMonth, -1);
+      renderAll();
+    });
+    $('btnNextMonth').addEventListener('click', () => {
+      ui.selectedMonth = Engine.shiftMonth(ui.selectedMonth, 1);
+      renderAll();
+    });
+    $('btnTodayMonth').addEventListener('click', () => {
+      ui.selectedMonth = Engine.getCurrentMonthKey();
+      renderAll();
+    });
+
+    // Bottom Nav
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Hero scope toggle
+    $('btnScopeMtd').addEventListener('click', () => {
+      ui.heroScope = 'mtd';
+      renderAll();
+    });
+    $('btnScopeFull').addEventListener('click', () => {
+      ui.heroScope = 'full';
+      renderAll();
+    });
+
+    $('btnJumpToSummary').addEventListener('click', () => switchTab('summary'));
+
+    // Quick today actions
+    $('btnOpenTodayDetail').addEventListener('click', () => openDayModal(Engine.getTodayStr()));
+    $('quickTodayActions').addEventListener('click', (e) => {
+      const mealBtn = e.target.closest('[data-quick-meal]');
+      if (mealBtn) {
+        toggleMealStatus(Engine.getTodayStr(), mealBtn.dataset.quickMeal);
+        return;
+      }
+      const dutyBtn = e.target.closest('[data-quick-duty]');
+      if (dutyBtn) {
+        toggleDutyStatus(Engine.getTodayStr(), dutyBtn.dataset.quickDuty);
+      }
+    });
+
+    // Calendar cell click
+    $('calendarGrid').addEventListener('click', (e) => {
+      const cell = e.target.closest('.cal-cell[data-date]');
+      if (!cell) return;
+      openDayModal(cell.dataset.date);
+    });
+
+    // Day Modal actions
+    $('btnCloseDayModal').addEventListener('click', closeDayModal);
+    $('dayModalBackdrop').addEventListener('click', (e) => {
+      if (e.target === $('dayModalBackdrop')) closeDayModal();
+    });
+    $('dayModalBody').addEventListener('click', (e) => {
+      if (!ui.modalDateStr) return;
+      const mealBtn = e.target.closest('[data-modal-meal]');
+      if (mealBtn) {
+        toggleMealStatus(ui.modalDateStr, mealBtn.dataset.modalMeal);
+        return;
+      }
+      const dutyBtn = e.target.closest('[data-modal-duty]');
+      if (dutyBtn) {
+        toggleDutyStatus(ui.modalDateStr, dutyBtn.dataset.modalDuty);
+      }
+    });
+
+    // Trips & Duties Tab
+    $('btnAddTrip').addEventListener('click', () => openTripModal(null));
+    $('tripsListContainer').addEventListener('click', (e) => {
+      const editBtn = e.target.closest('[data-edit-trip]');
+      if (editBtn) {
+        openTripModal(editBtn.dataset.editTrip);
+        return;
+      }
+      const delBtn = e.target.closest('[data-delete-trip]');
+      if (delBtn) {
+        const id = delBtn.dataset.deleteTrip;
+        const target = ui.state.trips.find((t) => t.id === id);
+        if (target && !guardMonthUnlocked(target.startDate)) return;
+        ui.state.trips = ui.state.trips.filter((t) => t.id !== id);
+        commitState('Đã xóa lịch phép/công tác');
+      }
+    });
+
+    $('quickDutyForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const dateStr = $('quickDutyDate').value;
+      if (!dateStr) return;
+      const day = $('quickDutyDay').checked;
+      const night = $('quickDutyNight').checked;
+      applyDayDuty(
+        dateStr,
+        day,
+        night,
+        !day && !night
+          ? `Đã xóa trực ngày ${Engine.formatShortDate(dateStr)}`
+          : `Đã lưu lịch trực ${Engine.formatShortDate(dateStr)}`
+      );
+    });
+
+    $('dutyListContainer').addEventListener('click', (e) => {
+      const delBtn = e.target.closest('[data-delete-duty]');
+      if (!delBtn) return;
+      const dateStr = delBtn.dataset.deleteDuty;
+      if (!guardMonthUnlocked(dateStr)) return;
+      delete ui.state.duties[dateStr];
+      commitState(`Đã xóa trực ngày ${Engine.formatShortDate(dateStr)}`);
+    });
+
+    // Trip Modal
+    $('btnCloseTripModal').addEventListener('click', closeTripModal);
+    $('btnCancelTripModal').addEventListener('click', closeTripModal);
+    $('tripModalBackdrop').addEventListener('click', (e) => {
+      if (e.target === $('tripModalBackdrop')) closeTripModal();
+    });
+    $('btnTypeTrip').addEventListener('click', () => {
+      ui.tripFormType = 'trip';
+      syncTripTypeButtons();
+      updateTripPreview();
+    });
+    $('btnTypeLeave').addEventListener('click', () => {
+      ui.tripFormType = 'leave';
+      syncTripTypeButtons();
+      updateTripPreview();
+    });
+    $('btnTypeHoliday').addEventListener('click', () => {
+      ui.tripFormType = 'holiday';
+      syncTripTypeButtons();
+      updateTripPreview();
+    });
+    $('tripStartDate').addEventListener('change', () => {
+      const s = $('tripStartDate').value;
+      const e = $('tripEndDate').value;
+      if (s && (!e || s > e)) {
+        $('tripEndDate').value = s;
+      }
+      renderTripVisualPicker();
+      updateTripPreview();
+    });
+    $('tripEndDate').addEventListener('change', () => {
+      renderTripVisualPicker();
+      updateTripPreview();
+    });
+    $('tripVisualPicker').addEventListener('click', (e) => {
+      const singleBtn = e.target.closest('[data-trip-single-meal]');
+      if (singleBtn) {
+        const m = singleBtn.dataset.tripSingleMeal;
+        const cur = ui.tripDraft.singleDayMeals;
+        const idx = cur.indexOf(m);
+        if (idx !== -1) {
+          if (cur.length <= 1) {
+            showToast('Cần chọn ít nhất 1 bữa muốn cắt cơm');
+            return;
+          }
+          cur.splice(idx, 1);
+        } else {
+          cur.push(m);
+        }
+        ui.tripDraft.singleDayMeals = Engine.MEALS.filter((x) => cur.indexOf(x) !== -1);
+        renderTripVisualPicker();
+        updateTripPreview();
+        return;
+      }
+
+      const startBtn = e.target.closest('[data-trip-start-meal]');
+      if (startBtn) {
+        ui.tripDraft.startMeal = startBtn.dataset.tripStartMeal;
+        renderTripVisualPicker();
+        updateTripPreview();
+        return;
+      }
+
+      const endBtn = e.target.closest('[data-trip-end-meal]');
+      if (endBtn) {
+        ui.tripDraft.endMeal = endBtn.dataset.tripEndMeal;
+        renderTripVisualPicker();
+        updateTripPreview();
+      }
+    });
+    $('tripForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const draft = getTripDraftPayload();
+      const { startDate, endDate, startMeal, endMeal } = draft;
+
+      if (!startDate || !endDate || startDate > endDate) {
+        showToast('Ngày về phải sau hoặc bằng ngày đi');
+        return;
+      }
+      if (draft.singleDayMeals && draft.singleDayMeals.length === 0) {
+        showToast('Cần chọn ít nhất 1 bữa muốn cắt cơm');
+        return;
+      }
+      if (!guardMonthUnlocked(startDate) || !guardMonthUnlocked(endDate)) return;
+
+      const editId = $('tripEditId').value;
+      const payload = {
+        id: editId || Storage.generateId('trip'),
+        type: ui.tripFormType,
+        title: $('tripTitle').value.trim(),
+        startDate,
+        startMeal,
+        endDate,
+        endMeal,
+      };
+      if (draft.singleDayMeals) {
+        payload.singleDayMeals = draft.singleDayMeals.slice();
+      }
+
+      if (editId) {
+        ui.state.trips = ui.state.trips.map((t) => (t.id === editId ? payload : t));
+      } else {
+        ui.state.trips.push(payload);
+      }
+
+      // Clear stale manual overrides on slots covered by this trip
+      const sP = Engine.parseDateStr(startDate);
+      const eP = Engine.parseDateStr(endDate);
+      const sObj = new Date(sP.year, sP.month - 1, sP.day);
+      const eObj = new Date(eP.year, eP.month - 1, eP.day);
+      const span = Math.round((eObj - sObj) / 86400000) + 1;
+      for (let i = 0; i < span && i <= 365; i++) {
+        const cur = new Date(sObj.getFullYear(), sObj.getMonth(), sObj.getDate() + i);
+        const dStr = Engine.formatDateStr(cur.getFullYear(), cur.getMonth() + 1, cur.getDate());
+        if (!ui.state.manualOverrides[dStr]) continue;
+        Engine.MEALS.forEach((m) => {
+          if (Engine.tripCoversSlot(payload, dStr, m)) {
+            delete ui.state.manualOverrides[dStr][m];
+          }
+        });
+        if (Object.keys(ui.state.manualOverrides[dStr]).length === 0) {
+          delete ui.state.manualOverrides[dStr];
+        }
+      }
+
+      closeTripModal();
+      commitState('Đã lưu lịch đi phép / công tác');
+    });
+
+    // Summary Tab
+    $('btnCopyReport').addEventListener('click', async () => {
+      const text = Engine.formatMonthReportText(ui.state, ui.selectedMonth);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast('Đã sao chép báo cáo chi tiết tháng');
+          return;
+        }
+      } catch (_) {}
+      // Fallback copy
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Đã sao chép báo cáo chi tiết tháng');
+    });
+
+    $('closeMonthCard').addEventListener('click', (e) => {
+      const mk = ui.selectedMonth;
+      if (e.target.id === 'btnCloseMonth') {
+        const s = Engine.computeMonthSummary(ui.state, mk);
+        const noteEl = $('closeMonthNote');
+        if (ui.state.unlockedMonths) delete ui.state.unlockedMonths[mk];
+        ui.state.closedMonths[mk] = {
+          closedAt: new Date().toISOString(),
+          note: noteEl ? noteEl.value.trim() : '',
+          receivedCash: false,
+          receivedMilk: false,
+          snapshot: {
+            totalCash: s.full.totalCash,
+            totalMilk: s.full.totalMilk,
+            totalCutMeals: s.full.totalCutMeals,
+          },
+        };
+        commitState(`Đã chốt sổ ${Engine.formatMonthLabel(mk)}`);
+      } else if (e.target.id === 'btnReopenMonth') {
+        delete ui.state.closedMonths[mk];
+        if (!ui.state.unlockedMonths) ui.state.unlockedMonths = {};
+        ui.state.unlockedMonths[mk] = true;
+        commitState(`Đã mở khóa ${Engine.formatMonthLabel(mk)}`);
+      }
+    });
+
+    $('closeMonthCard').addEventListener('change', (e) => {
+      const mk = ui.selectedMonth;
+      if (!ui.state.closedMonths[mk]) {
+        const s = Engine.computeMonthSummary(ui.state, mk);
+        if (!s.closedInfo) return;
+        ui.state.closedMonths[mk] = {
+          closedAt: s.closedInfo.closedAt,
+          note: s.closedInfo.note || '',
+          receivedCash: false,
+          receivedMilk: false,
+          snapshot: s.closedInfo.snapshot,
+        };
+      }
+      const closed = ui.state.closedMonths[mk];
+      if (e.target.id === 'chkReceivedCash') {
+        closed.receivedCash = e.target.checked;
+        commitState(closed.receivedCash ? 'Đã đánh dấu nhận tiền ăn' : 'Đã bỏ đánh dấu nhận tiền');
+      } else if (e.target.id === 'chkReceivedMilk') {
+        closed.receivedMilk = e.target.checked;
+        commitState(closed.receivedMilk ? 'Đã đánh dấu nhận sữa' : 'Đã bỏ đánh dấu nhận sữa');
+      }
+    });
+
+    $('monthHistoryList').addEventListener('click', (e) => {
+      const card = e.target.closest('[data-jump-month]');
+      if (!card) return;
+      ui.selectedMonth = card.dataset.jumpMonth;
+      renderAll();
+    });
+
+    // Milk Ledger & Modal
+    $('milkLedgerCard').addEventListener('click', (e) => {
+      if (e.target.closest('#btnAddMilkWithdrawal')) {
+        openMilkModal();
+        return;
+      }
+      const delBtn = e.target.closest('[data-delete-milk]');
+      if (delBtn) {
+        const id = delBtn.dataset.deleteMilk;
+        ui.state.milkWithdrawals = (ui.state.milkWithdrawals || []).filter((w) => w.id !== id);
+        commitState('Đã xóa lần lấy sữa');
+      }
+    });
+
+    $('milkLedgerCard').addEventListener('change', (e) => {
+      if (e.target.id === 'milkStartMonthSelect') {
+        ui.state.milkStartMonth = e.target.value;
+        commitState(`Tính cộng dồn sữa từ ${Engine.formatMonthLabel(e.target.value)}`);
+      } else if (e.target.id === 'milkPackSizeSelect') {
+        ui.state.milkPackSize = Math.max(1, Math.round(Number(e.target.value) || 48));
+        commitState(`Đã đặt 1 thùng = ${ui.state.milkPackSize} hộp`);
+      }
+    });
+
+    $('btnCloseMilkModal').addEventListener('click', closeMilkModal);
+    $('btnCancelMilkModal').addEventListener('click', closeMilkModal);
+    $('milkModalBackdrop').addEventListener('click', (e) => {
+      if (e.target === $('milkModalBackdrop')) closeMilkModal();
+    });
+
+    document.querySelectorAll('[data-milk-cartons]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $('milkCartons').value = btn.dataset.milkCartons;
+        $('milkExtraBoxes').value = '0';
+        updateMilkPreview();
+      });
+    });
+    ['milkCartons', 'milkExtraBoxes'].forEach((id) => {
+      $(id).addEventListener('input', updateMilkPreview);
+    });
+
+    $('milkForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const dateStr = $('milkDate').value;
+      if (!dateStr) return;
+      const ledger = Engine.computeMilkLedger(ui.state);
+      const cartons = Math.max(0, Math.round(Number($('milkCartons').value) || 0));
+      const extraBoxes = Math.max(0, Math.round(Number($('milkExtraBoxes').value) || 0));
+      const boxes = cartons * ledger.packSize + extraBoxes;
+      if (boxes <= 0) {
+        showToast('Số lượng lấy sữa phải lớn hơn 0 hộp');
+        return;
+      }
+      ui.state.milkWithdrawals.push({
+        id: Storage.generateId('milk'),
+        date: dateStr,
+        boxes,
+        cartons,
+        extraBoxes,
+        packSize: ledger.packSize,
+        note: $('milkNote').value.trim(),
+      });
+      closeMilkModal();
+      commitState(`Đã ghi nhận lấy ${Engine.formatMilkBoxes(boxes, ledger.packSize)}`);
+    });
+
+    // Theme & Compact Mode Switch
+    $('btnThemeToggle').addEventListener('click', toggleTheme);
+    $('themeSwitchBtn').addEventListener('click', toggleTheme);
+
+    $('modeSwitchBtn').addEventListener('click', () => {
+      ui.state.baseMode = ui.state.baseMode === 'married' ? 'single' : 'married';
+      commitState(`Chế độ mặc định: ${ui.state.baseMode === 'single' ? 'Độc thân' : 'Có gia đình'}`);
+    });
+
+    $('btnToggleModeDetail').addEventListener('click', () => {
+      const panel = $('modeDetailPanel');
+      panel.hidden = !panel.hidden;
+      $('btnToggleModeDetail').textContent = panel.hidden
+        ? 'Chuyển theo ngày (vd: ngày cưới) ▾'
+        : 'Chuyển theo ngày (vd: ngày cưới) ▴';
+    });
+
+    $('statusTransitionForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const effectiveDate = $('transDate').value;
+      const mode = $('transMode').value;
+      const note = $('transNote').value.trim();
+      if (!effectiveDate) return;
+
+      // Replace if same date already exists
+      ui.state.statusHistory = (ui.state.statusHistory || []).filter((h) => h.effectiveDate !== effectiveDate);
+      ui.state.statusHistory.push({
+        id: Storage.generateId('st'),
+        effectiveDate,
+        mode,
+        note,
+      });
+      ui.state.statusHistory.sort((a, b) => a.effectiveDate.localeCompare(b.effectiveDate));
+      $('transNote').value = '';
+      commitState(`Đã đặt mốc chuyển chế độ từ ${Engine.formatDisplayDate(effectiveDate)}`);
+    });
+
+    $('statusHistoryList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-delete-status]');
+      if (!btn) return;
+      const id = btn.dataset.deleteStatus;
+      ui.state.statusHistory = (ui.state.statusHistory || []).filter((h) => h.id !== id);
+      commitState('Đã xóa mốc chuyển chế độ');
+    });
+
+    // Rate presets & inputs
+    document.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const [b, l, d] = btn.dataset.preset.split(',').map(Number);
+        $('rateBreakfast').value = b;
+        $('rateLunch').value = l;
+        $('rateDinner').value = d;
+        updateRateTotalDisplay();
+      });
+    });
+    ['rateBreakfast', 'rateLunch', 'rateDinner'].forEach((id) => {
+      $(id).addEventListener('input', updateRateTotalDisplay);
+    });
+
+    $('btnSaveRateMonth').addEventListener('click', () => {
+      const mk = ui.selectedMonth;
+      if (!guardMonthUnlocked(mk)) return;
+      ui.state.monthlyRates[mk] = readRateInputs();
+      commitState(`Đã lưu định mức riêng cho ${Engine.formatMonthLabel(mk)}`);
+    });
+
+    $('btnSaveRateForward').addEventListener('click', () => {
+      const mk = ui.selectedMonth;
+      if (!guardMonthUnlocked(mk)) return;
+      const r = readRateInputs();
+      delete ui.state.monthlyRates[mk];
+      ui.state.rateEffectiveHistory = (ui.state.rateEffectiveHistory || []).filter((h) => h.fromMonth !== mk);
+      ui.state.rateEffectiveHistory.push({ fromMonth: mk, ...r });
+      ui.state.rateEffectiveHistory.sort((a, b) => a.fromMonth.localeCompare(b.fromMonth));
+      commitState(`Đã áp dụng định mức mới từ ${Engine.formatMonthLabel(mk)} trở đi`);
+    });
+
+    $('rateRulesList').addEventListener('click', (e) => {
+      const mBtn = e.target.closest('[data-delete-month-rate]');
+      if (mBtn) {
+        const mk = mBtn.dataset.deleteMonthRate;
+        delete ui.state.monthlyRates[mk];
+        commitState(`Đã xóa định mức riêng ${Engine.formatMonthLabel(mk)}`);
+        return;
+      }
+      const fBtn = e.target.closest('[data-delete-forward-rate]');
+      if (fBtn) {
+        const mk = fBtn.dataset.deleteForwardRate;
+        ui.state.rateEffectiveHistory = (ui.state.rateEffectiveHistory || []).filter((h) => h.fromMonth !== mk);
+        commitState(`Đã xóa định mức từ ${Engine.formatMonthLabel(mk)}`);
+      }
+    });
+
+    // Data backup & demo
+    $('btnExportData').addEventListener('click', () => {
+      const json = Storage.exportJson(ui.state);
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `so-tien-an-${Engine.getTodayStr()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã tải xuống file sao lưu JSON');
+    });
+
+    $('inputImportData').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          ui.state = Storage.importJson(String(reader.result));
+          renderAll();
+          showToast('Đã khôi phục dữ liệu thành công');
+        } catch (err) {
+          showToast('File sao lưu không hợp lệ');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    $('btnLoadDemo').addEventListener('click', () => {
+      ui.state = Storage.createDemoState(ui.selectedMonth);
+      renderAll();
+      showToast('Đã nạp dữ liệu mẫu cho tháng đang xem');
+      switchTab('calendar');
+    });
+
+    $('btnResetData').addEventListener('click', () => {
+      if (!root.confirm('Bạn có chắc muốn xóa toàn bộ dữ liệu hiện tại?')) return;
+      ui.state = Storage.clearState();
+      renderAll();
+      showToast('Đã đặt lại toàn bộ dữ liệu');
+    });
+  }
+
+  function registerServiceWorker() {
+    if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  }
+
+  function init() {
+    initTheme();
+    bindEvents();
+    renderAll();
+    registerServiceWorker();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})(window);
+
+  </script>
 </body>
 </html>
