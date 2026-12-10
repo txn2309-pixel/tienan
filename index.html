@@ -74,6 +74,8 @@
   --future-bg: #EAEFF5;
   --future-border: #CBD5E1;
   --future-overlay: rgba(15, 23, 42, 0.14);
+  --dot-eat-filled: #0284C7;
+  --dot-cut-outline: #94A3B8;
   --dot-eat: #CBD5E1;
   --cut-border: #6EE7B7;
   --eat-border: #CBD5E1;
@@ -140,6 +142,8 @@
   --future-bg: #0D1320;
   --future-border: #25324A;
   --future-overlay: rgba(2, 6, 23, 0.48);
+  --dot-eat-filled: #38BDF8;
+  --dot-cut-outline: #64748B;
   --dot-eat: #475569;
   --cut-border: rgba(16, 185, 129, 0.5);
   --eat-border: #334155;
@@ -795,23 +799,20 @@ html, body {
 }
 
 .dot {
-  width: 9px;
+  width: 10px;
   height: 5px;
   border-radius: 99px;
   display: inline-block;
 }
 
 .dot-cut {
-  background: var(--emerald);
+  background: transparent;
+  border: 1.5px solid var(--dot-cut-outline);
 }
 
 .dot-eat {
-  background: var(--dot-eat);
-}
-
-.dot-eat-milk {
-  background: var(--sky);
-  opacity: 0.75;
+  background: var(--dot-eat-filled);
+  border: 1px solid transparent;
 }
 
 .cal-cash {
@@ -1954,8 +1955,8 @@ html, body {
               <span class="legend-item"><i class="legend-swatch swatch-future"></i> Sau hôm nay (dự kiến)</span>
             </div>
             <div class="legend-group">
-              <span class="legend-item"><i class="dot dot-cut"></i> Cắt cơm</span>
-              <span class="legend-item"><i class="dot dot-eat"></i> Ăn bếp</span>
+              <span class="legend-item"><i class="dot dot-eat"></i> Ăn bếp (S/T/C)</span>
+              <span class="legend-item"><i class="dot dot-cut"></i> Không ăn (cắt cơm)</span>
               <span class="legend-item"><i class="legend-swatch swatch-weekend"></i> T7 / CN</span>
               <span class="legend-item"><i class="legend-swatch swatch-trip"></i> Công tác</span>
               <span class="legend-item"><i class="legend-swatch swatch-leave"></i> Đi phép</span>
@@ -3838,8 +3839,10 @@ html, body {
 
       const dots = Engine.MEALS.map((m) => {
         const info = dayObj.meals[m];
-        if (info.status === 'cut') return '<i class="dot dot-cut"></i>';
-        return info.milk ? '<i class="dot dot-eat-milk"></i>' : '<i class="dot dot-eat"></i>';
+        if (info.status === 'cut') {
+          return `<i class="dot dot-cut" title="Không ăn ${info.label}"></i>`;
+        }
+        return `<i class="dot dot-eat" title="Ăn ${info.label}"></i>`;
       }).join('');
 
       let cashText = '';
