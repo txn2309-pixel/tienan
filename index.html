@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0F5E59" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Sổ Tiền Ăn & Sữa</title>
+  <title>Sổ Tiền Ăn & Quân Trang</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -203,7 +203,7 @@ html, body {
   background: var(--header-bg);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
-  padding: 10px 14px 10px;
+  padding: 9px 12px 9px;
 }
 
 .header-top {
@@ -211,7 +211,11 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
+}
+
+.header-top-compact {
+  margin-bottom: 7px;
 }
 
 .brand {
@@ -308,6 +312,48 @@ html, body {
   padding: 4px;
 }
 
+.month-bar[hidden] {
+  display: none;
+}
+
+/* Top Module Switcher (Compact Pill in Row 1) */
+.module-switcher {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 3px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.mod-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-height: 32px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+  white-space: nowrap;
+}
+
+.mod-btn.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
 .month-label-btn {
   flex: 1;
   border: none;
@@ -347,6 +393,11 @@ html, body {
 
 .icon-btn:active {
   background: var(--border);
+}
+
+.icon-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
 }
 
 /* Main Content */
@@ -1499,6 +1550,14 @@ html, body {
   z-index: 40;
 }
 
+.bottom-nav[hidden] {
+  display: none;
+}
+
+.bottom-nav-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .nav-btn {
   border: none;
   background: transparent;
@@ -1853,22 +1912,876 @@ html, body {
 .mb-10 { margin-bottom: 10px; }
 .mb-12 { margin-bottom: 12px; }
 
+/* ======================== SỔ QUÂN TRANG MODULE (V2 REDESIGN) ======================== */
+.gear-hero {
+  background: linear-gradient(142deg, #0A192F 0%, #133251 54%, #1A4B69 100%);
+  padding: 15px 15px 14px;
+}
+
+:root[data-theme="dark"] .gear-hero {
+  background: linear-gradient(142deg, #071120 0%, #0E253D 55%, #153B55 100%);
+}
+
+.gear-hero-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.gear-ring-wrap {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.gear-ring-svg {
+  width: 58px;
+  height: 58px;
+  transform: rotate(-90deg);
+}
+
+.gear-ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 5.5;
+}
+
+.gear-ring-fill {
+  fill: none;
+  stroke: #34D399;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.28s ease;
+}
+
+.gear-ring-text {
+  position: absolute;
+  font-size: 13px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.gear-hero-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.gear-hero-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gear-hero-headline {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+.gear-hero-subline {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.82);
+  margin-top: 3px;
+}
+
+.gear-hero-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.gear-kpi-tile {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border-radius: 11px;
+  padding: 8px 6px;
+  text-align: center;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.gear-kpi-tile:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.gear-kpi-tile.is-alert {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(251, 191, 36, 0.55);
+}
+
+.gear-kpi-tile.is-ok {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(52, 211, 153, 0.52);
+}
+
+.gear-kpi-num {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.gear-kpi-lbl {
+  font-size: 11px;
+  opacity: 0.88;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.gear-hero-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.gear-hero-note {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.84);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hero-action-btn {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hero-action-btn:active {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.gear-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 4-Column Zero-Clip View Switcher */
+.gear-view-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+.gear-view-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 9px;
+  padding: 7px 4px;
+  min-height: 46px;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.gear-view-btn .gv-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gear-view-btn .gv-count {
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.gear-view-btn.active {
+  background: var(--btn-primary-bg);
+  color: #FFFFFF;
+}
+
+.gear-view-btn.is-missing-tab:not(.active) {
+  color: var(--amber-ink);
+  background: var(--amber-soft);
+}
+
+.gear-search-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.gear-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.gear-search-ico {
+  position: absolute;
+  left: 11px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.gear-search-wrap input {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-md);
+  padding: 8px 10px 8px 33px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.gear-search-wrap input:focus {
+  outline: 2px solid rgba(15, 118, 110, 0.22);
+  border-color: var(--primary);
+}
+
+.gear-add-inline-btn {
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.gear-context-tip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--indigo);
+  border-radius: var(--radius-md);
+  padding: 9px 12px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.gear-context-tip strong {
+  color: var(--text);
+}
+
+.gear-group-card {
+  padding: 12px 12px 10px;
+}
+
+.gear-group-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gear-group-summary::-webkit-details-marker {
+  display: none;
+}
+
+.gear-group-head {
+  min-width: 0;
+  flex: 1;
+}
+
+.gear-group-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.gear-group-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.gear-group-badge {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.gear-group-badge.has-missing {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  color: var(--amber-ink);
+}
+
+.gear-group-badge.all-done {
+  background: var(--primary-soft);
+  border-color: var(--cut-border);
+  color: var(--primary-ink);
+}
+
+.gear-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* Gear Item Card with Semantic Left Accent */
+.gear-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 10px 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.gear-row.st-missing {
+  border-left-color: #F59E0B;
+}
+
+.gear-row.st-done {
+  background: var(--cal-full-cut);
+  border-color: var(--cut-border);
+  border-left-color: var(--emerald);
+}
+
+.gear-row.st-partial {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  border-left-color: #D97706;
+}
+
+.gear-row.st-overdue {
+  background: var(--rose-soft);
+  border-color: var(--danger-border);
+  border-left-color: var(--danger);
+}
+
+.gear-row.st-untracked {
+  border-left-color: var(--indigo);
+}
+
+.gear-row.st-not_due {
+  border-left-color: var(--sky);
+  opacity: 0.84;
+}
+
+.gear-row-main {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+}
+
+.gear-row-title-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.gear-row-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.gear-size-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.gear-shared-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--indigo-soft);
+  color: var(--indigo-ink);
+}
+
+.gear-season-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.gear-row-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.gear-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gear-status-pill.st-done { background: var(--primary-soft); color: var(--primary-ink); }
+.gear-status-pill.st-missing { background: var(--amber-soft); color: var(--amber-ink); }
+.gear-status-pill.st-overdue { background: var(--rose-soft); color: var(--rose); }
+.gear-status-pill.st-partial { background: var(--amber-soft); color: var(--amber-ink); }
+.gear-status-pill.st-untracked { background: var(--indigo-soft); color: var(--indigo-ink); }
+.gear-status-pill.st-not_due { background: var(--sky-soft); color: var(--sky-ink); }
+.gear-status-pill.st-on_demand { background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
+
+.gear-quick-btn {
+  flex-shrink: 0;
+  min-width: 72px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--primary);
+  background: var(--surface);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.gear-quick-btn:active {
+  transform: scale(0.97);
+}
+
+.gear-quick-btn.is-done {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.gear-quick-btn.is-partial {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: #FFFFFF;
+}
+
+.gear-quick-btn.is-muted {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+/* Dual Variant Quick Buttons (Hè / Đông for Flight Suit) */
+.gear-variant-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.gear-var-btn {
+  min-height: 36px;
+  padding: 5px 8px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.gear-var-btn.is-suggested {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-ink);
+}
+
+.gear-var-btn:active {
+  transform: scale(0.96);
+}
+
+/* Incremental Multi-Quantity Stepper (+1 / Đủ / −) */
+.gear-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.gear-step-btn {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 5px 8px;
+  border-radius: 9px;
+  border: 1px solid var(--primary);
+  background: var(--surface);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.gear-step-btn:active {
+  transform: scale(0.95);
+}
+
+.gear-step-btn.is-full {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: #FFFFFF;
+  padding: 5px 9px;
+}
+
+.gear-step-btn.is-minus {
+  min-width: 30px;
+  padding: 5px 6px;
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.gear-undo-btn {
+  flex-shrink: 0;
+  min-height: 34px;
+  padding: 5px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.gear-undo-btn:active {
+  background: var(--rose-soft);
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+/* Visual Qty Slots (e.g. ● ○ ○ for 1/3) */
+.gear-qty-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.gear-qdot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--dot-cut-outline);
+  display: inline-block;
+}
+
+.gear-qdot.filled {
+  background: var(--emerald);
+  border-color: var(--emerald);
+}
+
+/* Inline Past-Year Anchor Chip on Untracked Multi-Year Rows */
+.gear-anchor-link {
+  border: 1px dashed var(--indigo-border);
+  background: var(--indigo-soft);
+  color: var(--indigo-ink);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.gear-anchor-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.gear-anchor-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gear-anchor-chip.active {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: #FFFFFF;
+}
+
+.switch-toggle-sm {
+  width: 40px;
+  height: 24px;
+}
+
+.switch-toggle-sm::after {
+  width: 18px;
+  height: 18px;
+}
+
+.switch-toggle-sm.is-on::after {
+  transform: translateX(16px);
+}
+
+.segmented-inline {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.segmented-inline .seg-btn {
+  color: var(--text-muted);
+  padding: 5px 10px;
+}
+
+.segmented-inline .seg-btn.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.gear-date-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.gear-date-heading {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 2px 4px;
+}
+
+.gear-detail-banner {
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.gear-detail-banner.st-done {
+  background: var(--primary-soft);
+  border-color: var(--cut-border);
+  color: var(--primary-ink);
+}
+
+.gear-detail-banner.st-missing,
+.gear-detail-banner.st-partial {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  color: var(--amber-ink);
+}
+
+.gear-detail-banner.st-untracked {
+  background: var(--indigo-soft);
+  border-color: var(--indigo-border);
+  color: var(--indigo-ink);
+}
+
+.gear-detail-banner.st-not_due {
+  background: var(--sky-soft);
+  border-color: var(--sky-border);
+  color: var(--sky-ink);
+}
+
+.gear-edit-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  background: var(--surface-alt);
+}
+
+.gear-edit-details summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.gear-edit-details[open] summary {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.legal-details {
+  padding: 14px;
+}
+
+.legal-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.legal-summary::-webkit-details-marker {
+  display: none;
+}
+
+.legal-chevron {
+  color: var(--text-muted);
+  font-size: 14px;
+  transition: transform 0.16s ease;
+}
+
+.legal-details[open] .legal-chevron {
+  transform: rotate(180deg);
+}
+
+.legal-body {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legal-body p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.legal-body strong {
+  color: var(--text);
+}
+
+.sizes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.size-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.size-summary-pill strong {
+  color: var(--primary);
+}
+
+@media (min-width: 768px) {
+  .app-shell,
+  .bottom-nav,
+  .bottom-sheet {
+    max-width: 560px;
+  }
+}
+
 </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Sticky Header -->
+    <!-- Sticky Header (Compact 2-Row Executive Design) -->
     <header class="app-header">
-      <div class="header-top">
-        <div class="brand">
-          <div class="brand-icon" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
-          </div>
-          <div>
-            <h1 class="brand-title">Sổ Tiền Ăn</h1>
-            <p class="brand-sub" id="headerModeSub">Độc thân • 250k/ngày</p>
-          </div>
+      <div class="header-top header-top-compact">
+        <div class="module-switcher" role="tablist" aria-label="Chuyển đổi sổ theo dõi">
+          <button type="button" class="mod-btn active" id="btnModMeal" data-module="meal" role="tab" aria-selected="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            <span>Tiền ăn</span>
+          </button>
+          <button type="button" class="mod-btn" id="btnModGear" data-module="gear" role="tab" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Quân trang</span>
+          </button>
         </div>
+
         <div class="header-right">
           <div class="header-badges" id="headerBadges"></div>
           <button type="button" class="theme-icon-btn" id="btnThemeToggle" aria-label="Đổi giao diện Sáng/Tối" title="Đổi giao diện Sáng/Tối">
@@ -1877,7 +2790,7 @@ html, body {
         </div>
       </div>
 
-      <div class="month-bar">
+      <div class="month-bar" id="mealMonthBar">
         <button type="button" class="icon-btn" id="btnPrevMonth" aria-label="Tháng trước">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
@@ -1886,6 +2799,19 @@ html, body {
           <span class="month-pill-today" id="pillCurrentMonth" hidden>Hôm nay</span>
         </button>
         <button type="button" class="icon-btn" id="btnNextMonth" aria-label="Tháng sau">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <div class="month-bar" id="gearYearBar" hidden>
+        <button type="button" class="icon-btn" id="btnPrevYear" aria-label="Năm trước">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button type="button" class="month-label-btn" id="btnCurrentYear" title="Về năm bắt đầu / năm nay">
+          <span id="yearLabelText">Năm 2027</span>
+          <span class="month-pill-today" id="pillCurrentYear" hidden>Năm bắt đầu</span>
+        </button>
+        <button type="button" class="icon-btn" id="btnNextYear" aria-label="Năm sau">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
         </button>
       </div>
@@ -2181,7 +3107,7 @@ html, body {
         <!-- Backup & Data -->
         <div class="card">
           <h2 class="card-title">Dữ liệu & Sao lưu</h2>
-          <p class="card-sub mb-12">Dữ liệu được lưu trực tiếp trên thiết bị của bạn</p>
+          <p class="card-sub mb-12">Lưu chung cả Sổ Tiền Ăn & Sổ Quân Trang trên thiết bị của bạn</p>
           <div class="stack-actions">
             <button type="button" class="secondary-btn btn-full" id="btnExportData">Xuất file sao lưu (JSON)</button>
             <label class="secondary-btn btn-full file-btn">
@@ -2193,10 +3119,111 @@ html, body {
           </div>
         </div>
       </section>
+
+      <!-- ======================== SỔ QUÂN TRANG PANELS ======================== -->
+      <!-- GEAR TAB 1: SỔ THEO NĂM -->
+      <section class="tab-panel" id="tab-gear-year" role="tabpanel" hidden>
+        <div class="hero-card gear-hero" id="gearHeroCard"></div>
+
+        <!-- 4-Way Logic View Switcher + Compact Search/Add -->
+        <div class="gear-toolbar">
+          <div class="gear-view-tabs" id="gearFilterRow" role="tablist" aria-label="Phân loại sổ quân trang"></div>
+          <div class="gear-search-row">
+            <div class="gear-search-wrap">
+              <svg class="gear-search-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="gearSearchInput" placeholder="Tìm nhanh toàn sổ: mũ kê pi, tất, giày bay..." autocomplete="off" />
+            </div>
+            <button type="button" class="secondary-btn gear-add-inline-btn" id="btnAddGearQuick">+ Thêm</button>
+          </div>
+        </div>
+
+        <!-- Grouped Gear Checklist -->
+        <div id="gearChecklistContainer" class="stack-list"></div>
+      </section>
+
+      <!-- GEAR TAB 2: LỊCH SỬ NHẬN -->
+      <section class="tab-panel" id="tab-gear-history" role="tabpanel" hidden>
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Nhật ký nhận quân trang</h2>
+            <p class="section-desc">Lưu rõ ngày nhận, số lượng và ghi chú từng đợt phát</p>
+          </div>
+          <div class="segmented segmented-inline" role="group" aria-label="Phạm vi lịch sử">
+            <button type="button" class="seg-btn active" id="btnGearHistYear" data-hist-scope="year">Năm này</button>
+            <button type="button" class="seg-btn" id="btnGearHistAll" data-hist-scope="all">Tất cả</button>
+          </div>
+        </div>
+
+        <div class="kpi-strip" id="gearHistoryKpi"></div>
+        <div id="gearHistoryList" class="stack-list"></div>
+      </section>
+
+      <!-- GEAR TAB 3: DANH MỤC & TÙY CHỈNH THỦ CÔNG -->
+      <section class="tab-panel" id="tab-gear-catalog" role="tabpanel" hidden>
+        <div class="card">
+          <div class="card-head-row">
+            <div>
+              <h2 class="card-title">Quản lý danh mục & Năm bắt đầu</h2>
+              <p class="card-sub">Tự thêm, bật/tắt hoặc sửa chu kỳ nhận của từng mặt hàng</p>
+            </div>
+            <button type="button" class="primary-btn btn-sm" id="btnAddGearItem">+ Thêm món</button>
+          </div>
+
+          <div class="form-row-2" style="align-items:end">
+            <label class="field">
+              <span>Năm bắt đầu theo dõi</span>
+              <select id="gearStartYearSelect">
+                <option value="2025">Từ năm 2025</option>
+                <option value="2026">Từ năm 2026</option>
+                <option value="2027" selected>Từ năm 2027</option>
+                <option value="2028">Từ năm 2028</option>
+              </select>
+            </label>
+            <button type="button" class="secondary-btn" id="btnRestoreDefaultGear" style="height:42px;min-height:42px;padding:0 10px;font-size:13px;white-space:nowrap">Khôi phục chuẩn</button>
+          </div>
+        </div>
+
+        <div class="card" id="gearSizesCard"></div>
+
+        <div class="card">
+          <div class="card-head-row">
+            <div>
+              <h3 class="card-title">Thêm / Bớt mặt hàng theo dõi</h3>
+              <p class="card-sub">Gạt công tắc để bật/tắt khỏi sổ năm, hoặc bấm Sửa đổi chu kỳ</p>
+            </div>
+          </div>
+
+          <div class="segmented segmented-full mb-10" id="gearCatalogFilterBar" role="group" aria-label="Lọc danh mục">
+            <button type="button" class="seg-btn active" data-cat-filter="active">Đang theo dõi</button>
+            <button type="button" class="seg-btn" data-cat-filter="hidden">Đã bỏ bớt</button>
+            <button type="button" class="seg-btn" data-cat-filter="all">Tất cả</button>
+          </div>
+
+          <div id="gearCatalogList" class="stack-list"></div>
+        </div>
+
+        <!-- Collapsed Legal Reference (Progressive Disclosure, privacy-safe) -->
+        <details class="card legal-details">
+          <summary class="legal-summary">
+            <div>
+              <strong>Căn cứ quy định quân trang & phân biệt quân phục</strong>
+              <div class="card-sub">NĐ 02/2026 • TT 47/2026 • TT 48/2026 • NĐ 82/2016</div>
+            </div>
+            <span class="legal-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="legal-body">
+            <p><strong>1. Quần, áo bay Hè bộ rời / Đông liền quần — Phụ lục II TT 48/2026/TT-BQP:</strong> Bộ bay mùa đông là <em>bộ liền quần</em> (vải dày giữ ấm); bộ bay mùa hè là <em>bộ rời</em> (vải mỏng thoáng mát). Nguyên văn ghi chú: <em>"Cấp lần đầu: 02 bộ quần, áo bay đông và 02 bộ quần, áo bay hè, niên hạn 02 năm; từ năm thứ ba, cấp 01 bộ quần áo bay/năm."</em> Vì vậy từ năm thứ 3, <strong>trong 1 năm phát bộ này thì thôi bộ kia</strong> (luân phiên hoặc theo đăng ký thực tế).</p>
+            <p><strong>2. Giày da bay cho phi công trực thăng (Phụ lục II TT 48/2026):</strong> Phi công lái máy bay vận tải/trực thăng <strong>được cấp đồng thời cả 2 loại</strong>: <em>Giày da bay cao cổ</em> (01 đôi / 3 năm) và <em>Giày da bay thấp cổ</em> (03 đôi / 2 năm theo cột vận tải/trực thăng; phản lực là 02 đôi / 2 năm).</p>
+            <p><strong>3. Phân biệt 4 loại áo thường dùng & nguyên tắc KHÔNG trừ nhau:</strong> (a) <em>Quân phục mùa hè</em> (áo ngắn tay xanh hòa bình + quần âu); (b) <em>Áo mặc giao thời</em> (áo dài tay xanh hòa bình mặc rời khi chuyển mùa) là <strong>2 mã độc lập, nhận giao thời KHÔNG bị trừ suất ngắn tay</strong>; (c) <em>Quân phục thu đông</em> (áo vest ngoài xanh đậm + quần âu — vùng không rét có thể giãn niên hạn hoặc không cấp thường xuyên); (d) <em>Áo sơ mi trắng dài tay</em> mặc bên trong áo vest thu đông / lễ phục.</p>
+            <p><strong>4. Thời điểm cấp phát & đối chiếu sổ quân nhu:</strong> Thường chia theo 2 đợt chuyển mùa: <strong>Xuân–Hè (T3–T5)</strong> và <strong>Thu–Đông (T9–T11)</strong>. Lưu ý: Phụ lục II TT 48/2026 (14 món đồ bay) đã đối chiếu chuẩn văn bản; riêng bảng chi tiết từng vùng khí hậu của TT 47/2026 (quân trang thường xuyên sĩ quan) là tài liệu nội bộ ngành nên cần đối chiếu 1 lần theo phiếu/sổ quân nhu đơn vị rồi gạt bật/tắt hoặc sửa niên hạn ngay trong tab Danh mục.</p>
+            <p><strong>5. Quy định không cấp trùng & Lưu ý khí hậu:</strong> Phi công hưởng Phụ lục II TT 48/2026 <strong>không cấp trùng 3 món thường xuyên</strong>: <em>Màn cá nhân, Đệm nằm, Ga bọc đệm nằm</em>. Khu vực khí hậu không rét đậm không cấp áo bông, mũ bông, ruột chăn bông dày nhưng vẫn bảo đảm quân phục thu đông, áo khoác blouson, áo da bay và áo len dài tay bay. Trang bị kỹ thuật bay (mũ bảo hộ bay, kính bay, áo phao...) thuộc quản lý ngành Kỹ thuật/Cứu sinh.</p>
+          </div>
+        </details>
+      </section>
     </main>
 
-    <!-- Bottom Tab Navigation -->
-    <nav class="bottom-nav" role="tablist" aria-label="Điều hướng chính">
+    <!-- Bottom Tab Navigation: Tiền ăn -->
+    <nav class="bottom-nav" id="mealBottomNav" role="tablist" aria-label="Điều hướng Sổ Tiền Ăn">
       <button type="button" class="nav-btn active" data-tab="calendar" role="tab" aria-selected="true">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <span>Chấm công</span>
@@ -2212,6 +3239,22 @@ html, body {
       <button type="button" class="nav-btn" data-tab="settings" role="tab" aria-selected="false">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Cài đặt</span>
+      </button>
+    </nav>
+
+    <!-- Bottom Tab Navigation: Quân trang -->
+    <nav class="bottom-nav bottom-nav-3" id="gearBottomNav" role="tablist" aria-label="Điều hướng Sổ Quân Trang" hidden>
+      <button type="button" class="nav-btn active" data-gear-tab="gear-year" role="tab" aria-selected="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Sổ năm</span>
+      </button>
+      <button type="button" class="nav-btn" data-gear-tab="gear-history" role="tab" aria-selected="false">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Lịch sử nhận</span>
+      </button>
+      <button type="button" class="nav-btn" data-gear-tab="gear-catalog" role="tab" aria-selected="false">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>Danh mục</span>
       </button>
     </nav>
   </div>
@@ -2330,6 +3373,94 @@ html, body {
         <div class="form-row-2">
           <button type="button" class="secondary-btn" id="btnCancelMilkModal">Hủy</button>
           <button type="submit" class="primary-btn">Lưu lần lấy sữa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Gear Item Detail & Receipt Bottom Sheet Modal -->
+  <div class="modal-backdrop" id="gearDetailBackdrop" hidden>
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="gearDetailTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 id="gearDetailTitle" class="sheet-title">Chi tiết quân trang</h2>
+          <p id="gearDetailSub" class="sheet-sub"></p>
+        </div>
+        <button type="button" class="icon-btn" id="btnCloseGearDetail" aria-label="Đóng">✕</button>
+      </div>
+      <div class="sheet-body" id="gearDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- Add New Gear Item Bottom Sheet Modal -->
+  <div class="modal-backdrop" id="gearAddBackdrop" hidden>
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="gearAddTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h2 id="gearAddTitle" class="sheet-title">Thêm mặt hàng quân trang</h2>
+          <p class="sheet-sub">Bổ sung vật tư, trang bị riêng theo phiếu Ban Quân nhu</p>
+        </div>
+        <button type="button" class="icon-btn" id="btnCloseGearAdd" aria-label="Đóng">✕</button>
+      </div>
+      <form id="gearAddForm" class="sheet-body stack-form">
+        <label class="field">
+          <span>Tên mặt hàng</span>
+          <input type="text" id="gearAddName" required maxlength="90" placeholder="Ví dụ: Kính bay, Túi đựng mũ bay, Găng tay trắng..." />
+        </label>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Nhóm quân trang</span>
+            <select id="gearAddCategory">
+              <option value="flight">Nghiệp vụ bay</option>
+              <option value="uniform">Quân phục PK-KQ</option>
+              <option value="personal">Giày, tất & cá nhân</option>
+              <option value="barracks">Doanh trại</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Đơn vị tính</span>
+            <input type="text" id="gearAddUnit" required maxlength="16" value="cái" placeholder="cái, bộ, đôi..." />
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Số lượng / đợt cấp</span>
+            <input type="number" id="gearAddQty" min="1" max="50" step="1" value="1" required />
+          </label>
+          <label class="field">
+            <span>Niên hạn (năm • 0 = Theo đợt)</span>
+            <input type="number" id="gearAddLifespan" min="0" max="15" step="1" value="1" required />
+          </label>
+        </div>
+
+        <div class="preset-row" style="margin-bottom:2px">
+          <span class="preset-label">Chọn nhanh chu kỳ:</span>
+          <button type="button" class="chip-btn" data-add-cycle="1">1 năm</button>
+          <button type="button" class="chip-btn" data-add-cycle="2">2 năm</button>
+          <button type="button" class="chip-btn" data-add-cycle="3">3 năm</button>
+          <button type="button" class="chip-btn" data-add-cycle="4">4 năm</button>
+          <button type="button" class="chip-btn" data-add-cycle="5">5 năm</button>
+          <button type="button" class="chip-btn" data-add-cycle="0">Theo đợt</button>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Cỡ số (tùy chọn)</span>
+            <input type="text" id="gearAddSize" maxlength="24" placeholder="Vd: 42, 57, 4B..." />
+          </label>
+          <label class="field">
+            <span>Ghi chú (tùy chọn)</span>
+            <input type="text" id="gearAddNote" maxlength="120" placeholder="Ví dụ: Cấp dùng chung..." />
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <button type="button" class="secondary-btn" id="btnCancelGearAdd">Hủy</button>
+          <button type="submit" class="primary-btn">Thêm vào sổ</button>
         </div>
       </form>
     </div>
@@ -3323,11 +4454,942 @@ html, body {
 (function (root) {
   'use strict';
 
+  const DEFAULT_START_YEAR = 2027;
+
+  const CATEGORIES = [
+    {
+      id: 'flight',
+      label: 'Quân trang nghiệp vụ bay',
+      shortLabel: 'Nghiệp vụ bay',
+      subtitle: 'TT 48/2026/TT-BQP (Phụ lục II • Phi công trực thăng / vận tải)',
+    },
+    {
+      id: 'uniform',
+      label: 'Quân phục thường xuyên & lễ phục PK-KQ',
+      shortLabel: 'Quân phục PK-KQ',
+      subtitle: 'NĐ 02/2026 & TT 47/2026 (Thu đông xanh đậm • Hè xanh hòa bình)',
+    },
+    {
+      id: 'personal',
+      label: 'Giày, bít tất, đồ lót & phụ kiện',
+      shortLabel: 'Giày, tất & cá nhân',
+      subtitle: 'Tiêu chuẩn cá nhân sĩ quan nam (cấp riêng ngoài đồ bay)',
+    },
+    {
+      id: 'barracks',
+      label: 'Sinh hoạt doanh trại',
+      shortLabel: 'Doanh trại',
+      subtitle: 'Vùng khí hậu không rét đậm • Đã trừ 3 món cấp theo đồ bay',
+    },
+  ];
+
+  const CATEGORY_MAP = {};
+  CATEGORIES.forEach((c) => {
+    CATEGORY_MAP[c.id] = c;
+  });
+
+  const SEASON_META = {
+    spring_summer: { id: 'spring_summer', label: 'Đợt Xuân-Hè (T3–T5)', short: 'Xuân-Hè' },
+    autumn_winter: { id: 'autumn_winter', label: 'Đợt Thu-Đông (T9–T11)', short: 'Thu-Đông' },
+    year_round: { id: 'year_round', label: 'Theo kế hoạch năm', short: 'Trong năm' },
+    on_demand: { id: 'on_demand', label: 'Theo đợt / thay đổi', short: 'Theo đợt' },
+  };
+
+  function createDefaultCatalog() {
+    return [
+      // 1. Quân trang nghiệp vụ bay — Phụ lục II Thông tư 48/2026/TT-BQP (14 món)
+      {
+        id: 'flt_flight_suit',
+        name: 'Quần, áo bay (Hè bộ rời / Đông liền quần)',
+        category: 'flight',
+        unit: 'bộ',
+        qtyPerCycle: 1,
+        lifespanYears: 1,
+        season: 'year_round',
+        variants: ['Hè (bộ rời)', 'Đông (liền quần)'],
+        shared: false,
+        basis: 'TT 48/2026 (PL II)',
+        note: 'Lần đầu cấp 02 bộ bay đông (liền quần) + 02 bộ bay hè (bộ rời)/2 năm. Từ năm thứ 3 cấp 01 bộ/năm (phát bộ này thì thôi bộ kia, luân phiên hoặc theo đăng ký thực tế).',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'flt_helmet_liner',
+        name: 'Lót mũ bay',
+        category: 'flight',
+        unit: 'cái',
+        qtyPerCycle: 2,
+        lifespanYears: 1,
+        season: 'spring_summer',
+        shared: false,
+        basis: 'TT 48/2026 (PL II)',
+        note: 'Tiêu chuẩn hằng năm của phi công và thành viên tổ bay.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'flt_underwear',
+        name: 'Quần, áo lót bay',
+        category: 'flight',
+        unit: 'bộ',
+        qtyPerCycle: 2,
+        lifespanYears: 1,
+        season: 'spring_summer',
+        shared: false,
+        basis: 'TT 48/2026 (PL II)',
+        note: 'Bộ quần áo lót chuyên dụng khi bay, cấp hằng năm (riêng ngoài đồ lót thường xuyên).',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'flt_pt_suit',
+        name: 'Quần, áo rèn luyện thể lực',
+        category: 'flight',
+        unit: 'bộ',
+        qtyPerCycle: 2,
+        lifespanYears: 1,
+        season: 'spring_summer',
+        shared: false,
+        basis: 'TT 48/2026 (PL II)',
+        note: 'Bộ thể dục thể thao phi công (có thể sửa niên hạn 1 hoặc 2 năm khớp phiếu quân nhu).',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'flt_leather_jacket',
+        name: 'Áo da bay',
+        category: 'flight',
+        unit: 'cái',
+        qtyPerCycle: 1,
+        lifespanYears: 4,
+        season: 'autumn_winter',
+        shared: true,
+        basis: 'TT 48/2026 (PL II)',
+        note: 'Cấp dùng chung theo niên hạn 04 năm.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'flt_sweater',
+        name: 'Áo len dài tay bay',
+        category: 'flight',
+        unit: 'cái',
+        qtyPerCycle: 1,
+        lifespanYears: 3,
+        season: 'autumn_winter',
+        shared: false,
+        basis: 'TT 48/2026 (PL II)',
+        note: 'Áo len dài tay giữ ấm khi bay ở độ cao hoặc mùa mưa lạnh.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'flt_leather_gloves',
+        name: 'Găng tay da bay',
+        category: 'flight',
+        unit: 'đôi',
+        qtyPerCycle: 1,
+        lifespanYears: 1,
+        season: 'autumn_winter',
+        shared: false,
+        basis: 'TT 48/2026 (PL II)',
+        note: 'Găng tay da mềm thao tác buồng lái trực thăng.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'flt_cotton_gloves',
+        name: 'Găng tay sợi',
+        category: 'flight',
+        unit: 'đôi',
+        qtyPerCycle: 2,
+        lifespanYears: 1,
+        season: 'spring_summer',
+        shared: false,
+        basis: 'TT 48/2026 (PL II)',
+        note: 'Có thể điều chỉnh niên hạn 1 hoặc 2 năm theo sổ quân nhu.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'flt_high_boots',
+        name: 'Giày da bay cao cổ',
+        category: 'flight',
+        unit: 'đôi',
+        qtyPerCycle: 1,
+        lifespanYears: 3,
+        season: 'autumn_winter',
+        shared: false,
+        basis: 'TT 48/2026 (PL II)',
+        note: 'Phi công trực thăng/vận tải được cấp đồng thời cả giày cao cổ (01 đôi/3 năm; phản lực là 02 đôi/2 năm).',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'flt_low_boots',
+        name: 'Giày da bay thấp cổ',
+        category: 'flight',
+        unit: 'đôi',
+        qtyPerCycle: 3,
+        lifespanYears: 2,
+        season: 'spring_summer',
+        shared: false,
+        basis: 'TT 48/2026 (PL II)',
+        note: 'Cột vận tải/trực thăng PL II TT 48/2026: 03 đôi/02 năm (có thể tích nhận lẻ từng đôi hoặc chỉnh khớp phiếu quân nhu).',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'flt_socks',
+        name: 'Bít tất nghiệp vụ bay',
+        category: 'flight',
+        unit: 'đôi',
+        qtyPerCycle: 2,
+        lifespanYears: 1,
+        season: 'spring_summer',
+        shared: false,
+        basis: 'TT 48/2026 (PL II)',
+        note: 'Cấp riêng theo tiêu chuẩn bay (ngoài bít tất sĩ quan thường xuyên).',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'flt_mattress',
+        name: 'Đệm nằm (tiêu chuẩn bay)',
+        category: 'flight',
+        unit: 'cái',
+        qtyPerCycle: 1,
+        lifespanYears: 4,
+        season: 'year_round',
+        shared: true,
+        basis: 'TT 48/2026 (PL II)',
+        note: 'Cấp dùng chung chất lượng cao; thay thế đệm nằm thường xuyên.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'flt_sheet',
+        name: 'Ga bọc đệm (tiêu chuẩn bay)',
+        category: 'flight',
+        unit: 'cái',
+        qtyPerCycle: 1,
+        lifespanYears: 2,
+        season: 'year_round',
+        shared: false,
+        basis: 'TT 48/2026 (PL II)',
+        note: 'Thay thế ga bọc đệm thường xuyên theo quy định không cấp trùng.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'flt_net',
+        name: 'Màn tuyn (tiêu chuẩn bay)',
+        category: 'flight',
+        unit: 'cái',
+        qtyPerCycle: 1,
+        lifespanYears: 3,
+        season: 'year_round',
+        shared: false,
+        basis: 'TT 48/2026 (PL II)',
+        note: 'Thay thế màn cá nhân thường xuyên theo quy định không cấp trùng.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+
+      // 2. Quân phục thường xuyên & lễ phục PK-KQ — NĐ 02/2026, TT 47/2026 (11 món)
+      {
+        id: 'uni_kepi',
+        name: 'Mũ kê pi sĩ quan PK-KQ',
+        category: 'uniform',
+        unit: 'cái',
+        qtyPerCycle: 1,
+        lifespanYears: 3,
+        season: 'year_round',
+        shared: false,
+        basis: 'TT 47/2026 (Tham chiếu)',
+        note: 'Màu xanh đậm PK-KQ, gắn quân hiệu & dây coóc đông theo cấp bậc.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'uni_soft_cap',
+        name: 'Mũ mềm dã chiến / huấn luyện',
+        category: 'uniform',
+        unit: 'cái',
+        qtyPerCycle: 1,
+        lifespanYears: 2,
+        season: 'spring_summer',
+        shared: false,
+        basis: 'TT 47/2026 (Tham chiếu)',
+        note: 'Mũ mềm kèm quân hiệu dùng trong huấn luyện, công tác.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'uni_summer',
+        name: 'Quân phục thường dùng mùa hè (ngắn tay)',
+        category: 'uniform',
+        unit: 'bộ',
+        qtyPerCycle: 2,
+        lifespanYears: 1,
+        season: 'spring_summer',
+        shared: false,
+        basis: 'TT 47/2026 • Khớp sổ QN',
+        note: 'Áo ngắn tay xanh hòa bình + quần âu xanh đậm. ĐỘC LẬP với Áo giao thời (không bị trừ lẫn nhau). Vùng không rét mặc quanh năm — đối chiếu số bộ/năm (1 hay 2 bộ) theo sổ quân nhu đơn vị.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'uni_transition',
+        name: 'Áo mặc giao thời (dài tay xanh hòa bình)',
+        category: 'uniform',
+        unit: 'cái',
+        qtyPerCycle: 1,
+        lifespanYears: 2,
+        season: 'autumn_winter',
+        shared: false,
+        basis: 'TT 47/2026 • Khớp sổ QN',
+        note: 'Mã hàng ĐỘC LẬP với áo hè ngắn tay (nhận áo giao thời KHÔNG bị trừ suất áo ngắn tay). Niên hạn tham chiếu 01 cái / 02 năm — kiểm tra lại trên phiếu quân nhu nếu vùng không rét có điều chỉnh riêng.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'uni_winter',
+        name: 'Quân phục thường dùng thu đông (áo vest + quần)',
+        category: 'uniform',
+        unit: 'bộ',
+        qtyPerCycle: 1,
+        lifespanYears: 2,
+        season: 'autumn_winter',
+        shared: false,
+        basis: 'TT 47/2026 • Khớp sổ QN',
+        note: 'Áo khoác vest ngoài (4 túi ốp nổi, xanh đậm) + quần âu xanh đậm. Vùng không rét có thể giãn niên hạn dài hơn hoặc không cấp thường xuyên — đối chiếu sổ quân nhu đơn vị (có thể tắt ở tab Danh mục nếu không thuộc diện cấp).',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'uni_blouson',
+        name: 'Áo khoác sĩ quan (Áo blouson PK-KQ)',
+        category: 'uniform',
+        unit: 'cái',
+        qtyPerCycle: 1,
+        lifespanYears: 4,
+        season: 'autumn_winter',
+        shared: false,
+        basis: 'TT 47/2026 (Tham chiếu)',
+        note: 'Áo khoác thường dùng mặc khi trời se lạnh (khác với áo bông chống rét đậm).',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'uni_shirt',
+        name: 'Áo sơ mi trắng dài tay (mặc trong thu đông)',
+        category: 'uniform',
+        unit: 'cái',
+        qtyPerCycle: 2,
+        lifespanYears: 2,
+        season: 'autumn_winter',
+        shared: false,
+        basis: 'TT 47/2026 (Tham chiếu)',
+        note: 'Sơ mi trắng dài tay có dây vai cấp hiệu, mặc bên trong áo vest thu đông / lễ phục hoặc mặc rời ngày mát (cấp riêng với bộ thu đông).',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'uni_tie',
+        name: 'Cà vạt & kẹp cà vạt sĩ quan',
+        category: 'uniform',
+        unit: 'bộ',
+        qtyPerCycle: 1,
+        lifespanYears: 3,
+        season: 'autumn_winter',
+        shared: false,
+        basis: 'TT 47/2026 (Tham chiếu)',
+        note: 'Cà vạt xanh đậm PK-KQ đồng bộ lễ phục & thu đông.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'uni_ceremonial',
+        name: 'Quân phục lễ phục sĩ quan',
+        category: 'uniform',
+        unit: 'bộ',
+        qtyPerCycle: 1,
+        lifespanYears: 5,
+        season: 'year_round',
+        shared: false,
+        basis: 'TT 47/2026 (Tham chiếu)',
+        note: 'Lễ phục hè/đông PK-KQ dùng các ngày lễ lớn (02/9, 22/12, đại hội).',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'uni_ceremonial_gloves',
+        name: 'Găng tay trắng lễ phục',
+        category: 'uniform',
+        unit: 'đôi',
+        qtyPerCycle: 1,
+        lifespanYears: 0,
+        season: 'on_demand',
+        shared: false,
+        basis: 'TT 47/2026 (Tham chiếu)',
+        note: 'Cấp kèm theo đợt trang bị lễ phục hoặc khi làm nhiệm vụ nghi lễ.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'uni_field',
+        name: 'Quân phục dã chiến (K20)',
+        category: 'uniform',
+        unit: 'bộ',
+        qtyPerCycle: 1,
+        lifespanYears: 2,
+        season: 'spring_summer',
+        shared: false,
+        basis: 'TT 47/2026 (Tham chiếu)',
+        note: 'Dùng cho diễn tập, trực chiến, cơ động (chỉnh định mức nếu được cấp 2 bộ/đợt).',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'uni_raincoat',
+        name: 'Bộ áo mưa sĩ quan',
+        category: 'uniform',
+        unit: 'bộ',
+        qtyPerCycle: 1,
+        lifespanYears: 3,
+        season: 'autumn_winter',
+        shared: false,
+        basis: 'TT 47/2026 (Tham chiếu)',
+        note: 'Trang bị chống mưa cá nhân dùng trong mùa mưa.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+
+      // 3. Giày, bít tất, đồ lót & phụ kiện cá nhân (9 món)
+      {
+        id: 'per_leather_shoes',
+        name: 'Giày da sĩ quan',
+        category: 'personal',
+        unit: 'đôi',
+        qtyPerCycle: 1,
+        lifespanYears: 2,
+        season: 'autumn_winter',
+        shared: false,
+        basis: 'TT 47/2026 • Khớp sổ QN',
+        note: 'Giày da màu đen mặc thường dùng & lễ phục (chỉnh 1 hoặc 2 năm theo sổ quân nhu đơn vị).',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'per_sandals',
+        name: 'Dép nhựa quân đội',
+        category: 'personal',
+        unit: 'đôi',
+        qtyPerCycle: 1,
+        lifespanYears: 1,
+        season: 'spring_summer',
+        shared: false,
+        basis: 'TT 47/2026 • Khớp sổ QN',
+        note: 'Dép nhựa sinh hoạt hằng ngày (tham chiếu 01 đôi / 01 năm; chỉnh niên hạn nếu đơn vị áp chu kỳ khác).',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'per_socks',
+        name: 'Bít tất sĩ quan (thường xuyên)',
+        category: 'personal',
+        unit: 'đôi',
+        qtyPerCycle: 3,
+        lifespanYears: 1,
+        season: 'spring_summer',
+        shared: false,
+        basis: 'TT 47/2026 (Tham chiếu)',
+        note: 'Cấp hằng năm (riêng biệt với 02 đôi bít tất bay; sửa 3–4 đôi tùy tiêu chuẩn thực tế).',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'per_underwear',
+        name: 'Quần, áo lót thường xuyên',
+        category: 'personal',
+        unit: 'bộ',
+        qtyPerCycle: 3,
+        lifespanYears: 1,
+        season: 'spring_summer',
+        shared: false,
+        basis: 'TT 47/2026 (Tham chiếu)',
+        note: 'Áo may ô + quần đùi sĩ quan (ngoài 02 bộ quần áo lót bay).',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'per_towel',
+        name: 'Khăn mặt',
+        category: 'personal',
+        unit: 'cái',
+        qtyPerCycle: 2,
+        lifespanYears: 1,
+        season: 'spring_summer',
+        shared: false,
+        basis: 'TT 47/2026 (Tham chiếu)',
+        note: 'Tiêu chuẩn nhu yếu phẩm cá nhân hằng năm.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'per_belt_dress',
+        name: 'Dây lưng da sĩ quan',
+        category: 'personal',
+        unit: 'cái',
+        qtyPerCycle: 1,
+        lifespanYears: 3,
+        season: 'year_round',
+        shared: false,
+        basis: 'TT 47/2026 (Tham chiếu)',
+        note: 'Dây lưng mặt khóa sao sĩ quan (chỉnh 2 hoặc 3 năm tùy sổ quân nhu).',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'per_belt_field',
+        name: 'Dây lưng dã chiến',
+        category: 'personal',
+        unit: 'cái',
+        qtyPerCycle: 1,
+        lifespanYears: 3,
+        season: 'spring_summer',
+        shared: false,
+        basis: 'TT 47/2026 (Tham chiếu)',
+        note: 'Dây lưng to / dã chiến đồng bộ quân phục K20.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'per_insignia',
+        name: 'Quân hiệu, cấp hiệu, phù hiệu, biển tên',
+        category: 'personal',
+        unit: 'bộ',
+        qtyPerCycle: 1,
+        lifespanYears: 0,
+        season: 'on_demand',
+        shared: false,
+        basis: 'NĐ 82/2016 & TT 47/2026',
+        note: 'Cấp khi thay quân phục mới hoặc thăng quân hàm (chế độ theo đợt, không báo thiếu hằng năm).',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+
+      // 4. Sinh hoạt doanh trại — Vùng không rét đậm (4 món)
+      {
+        id: 'bar_mat',
+        name: 'Chiếu cá nhân',
+        category: 'barracks',
+        unit: 'cái',
+        qtyPerCycle: 1,
+        lifespanYears: 2,
+        season: 'spring_summer',
+        shared: false,
+        basis: 'TT 47/2026 (Tham chiếu)',
+        note: 'Chiếu cá nhân sinh hoạt doanh trại.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'bar_blanket',
+        name: 'Chăn & vỏ chăn (vùng không rét đậm)',
+        category: 'barracks',
+        unit: 'bộ',
+        qtyPerCycle: 1,
+        lifespanYears: 4,
+        season: 'autumn_winter',
+        shared: false,
+        basis: 'TT 47/2026 & TT 71/2026',
+        note: 'Vùng khí hậu không rét đậm hưởng chăn thường/nhẹ, không cấp áo bông & ruột chăn bông dày vùng rét đậm.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'bar_pillow',
+        name: 'Gối & vỏ gối cá nhân',
+        category: 'barracks',
+        unit: 'bộ',
+        qtyPerCycle: 1,
+        lifespanYears: 3,
+        season: 'year_round',
+        shared: false,
+        basis: 'TT 47/2026 (Tham chiếu)',
+        note: 'Ruột gối và vỏ gối sinh hoạt doanh trại.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+      {
+        id: 'bar_bag',
+        name: 'Ba lô / Túi (va-li) quân trang sĩ quan',
+        category: 'barracks',
+        unit: 'cái',
+        qtyPerCycle: 1,
+        lifespanYears: 4,
+        season: 'year_round',
+        shared: false,
+        basis: 'TT 47/2026 (Tham chiếu)',
+        note: 'Ba lô hoặc túi/va-li quân trang dùng khi cơ động, công tác.',
+        size: '',
+        anchorYear: null,
+        active: true,
+      },
+    ];
+  }
+
+  function getCurrentYear() {
+    return new Date().getFullYear();
+  }
+
+  function getInitialGearYear(state) {
+    const startYear = Math.max(2020, Math.round(Number(state && state.gearStartYear) || DEFAULT_START_YEAR));
+    return Math.max(getCurrentYear(), startYear);
+  }
+
+  function getDefaultReceiptDateForYear(targetYear) {
+    const Engine = root.MealEngine;
+    const todayStr = Engine ? Engine.getTodayStr() : new Date().toISOString().slice(0, 10);
+    const curYear = Number(todayStr.slice(0, 4));
+    if (targetYear === curYear) return todayStr;
+    if (targetYear > curYear) return `${targetYear}-01-01`;
+    return `${targetYear}-12-31`;
+  }
+
+  function formatDisplayDate(dateStr) {
+    if (!dateStr || typeof dateStr !== 'string' || dateStr.length < 10) return '';
+    return `${dateStr.slice(8, 10)}/${dateStr.slice(5, 7)}/${dateStr.slice(0, 4)}`;
+  }
+
+  function formatShortDate(dateStr) {
+    if (!dateStr || typeof dateStr !== 'string' || dateStr.length < 10) return '';
+    return `${dateStr.slice(8, 10)}/${dateStr.slice(5, 7)}`;
+  }
+
+  function getReceiptYear(receipt) {
+    if (receipt && Number.isInteger(receipt.year)) return receipt.year;
+    if (receipt && typeof receipt.date === 'string' && /^\d{4}/.test(receipt.date)) {
+      return Number(receipt.date.slice(0, 4));
+    }
+    return DEFAULT_START_YEAR;
+  }
+
+  function computeGearItemStatus(item, allReceipts, targetYear) {
+    const qtyPerCycle = Math.max(1, Math.round(Number(item.qtyPerCycle) || 1));
+    const lifespan = Math.max(0, Math.round(Number(item.lifespanYears) || 0));
+    const variants = Array.isArray(item.variants) ? item.variants : [];
+
+    const itemReceipts = (allReceipts || [])
+      .filter((r) => r && r.itemId === item.id)
+      .map((r) => ({
+        ...r,
+        year: getReceiptYear(r),
+        qty: Math.max(1, Math.round(Number(r.qty) || 1)),
+      }))
+      .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+    const yearReceipts = itemReceipts.filter((r) => r.year === targetYear);
+    const receivedQty = yearReceipts.reduce((sum, r) => sum + r.qty, 0);
+    const latestYearDate = yearReceipts.length > 0 ? yearReceipts[0].date : null;
+    const latestYearVariant = yearReceipts.length > 0 ? yearReceipts[0].variant || '' : '';
+
+    const priorReceipts = itemReceipts.filter((r) => r.year < targetYear);
+    const latestPriorReceipt = priorReceipts.length > 0 ? priorReceipts[0] : null;
+    const latestPriorReceiptYear = latestPriorReceipt ? latestPriorReceipt.year : null;
+    const latestPriorVariant = latestPriorReceipt ? latestPriorReceipt.variant || '' : '';
+
+    let suggestedVariant = null;
+    if (variants.length === 2 && latestPriorVariant) {
+      if (latestPriorVariant === variants[0] || /hè/i.test(latestPriorVariant)) {
+        suggestedVariant = variants[1];
+      } else if (latestPriorVariant === variants[1] || /đông/i.test(latestPriorVariant)) {
+        suggestedVariant = variants[0];
+      }
+    }
+
+    const anchorYear =
+      item.anchorYear != null && Number.isInteger(Number(item.anchorYear)) && Number(item.anchorYear) < targetYear
+        ? Number(item.anchorYear)
+        : null;
+
+    let lastPriorYear = null;
+    if (latestPriorReceiptYear != null && anchorYear != null) {
+      lastPriorYear = Math.max(latestPriorReceiptYear, anchorYear);
+    } else if (latestPriorReceiptYear != null) {
+      lastPriorYear = latestPriorReceiptYear;
+    } else if (anchorYear != null) {
+      lastPriorYear = anchorYear;
+    }
+
+    const futureReceipts = itemReceipts.filter((r) => r.year > targetYear);
+    const nextFutureYear =
+      futureReceipts.length > 0 ? futureReceipts[futureReceipts.length - 1].year : null;
+
+    let status = 'missing';
+    let isDueThisYear = false;
+    let nextDueYear = null;
+    let overdueYears = 0;
+    let statusLabel = '';
+    let statusDetail = '';
+
+    if (receivedQty > 0) {
+      isDueThisYear = true;
+      nextDueYear = lifespan > 0 ? targetYear + lifespan : null;
+      const variantTag = latestYearVariant ? ` (${latestYearVariant})` : '';
+      if (receivedQty >= qtyPerCycle) {
+        status = 'done';
+        statusLabel = latestYearVariant
+          ? `${latestYearVariant} • ${formatShortDate(latestYearDate)}`
+          : `Đã nhận ${formatShortDate(latestYearDate)}`;
+        statusDetail =
+          lifespan > 1
+            ? `Đủ ${receivedQty}/${qtyPerCycle} ${item.unit}${variantTag} • Đợt tới: năm ${nextDueYear}`
+            : lifespan === 1
+            ? `Đủ ${receivedQty}/${qtyPerCycle} ${item.unit}${variantTag} • Nhận ngày ${formatDisplayDate(latestYearDate)}`
+            : `Đã nhận ${receivedQty} ${item.unit}${variantTag} ngày ${formatDisplayDate(latestYearDate)}`;
+      } else {
+        status = 'partial';
+        const remain = qtyPerCycle - receivedQty;
+        statusLabel = `Đã nhận ${receivedQty}/${qtyPerCycle} • Thiếu ${remain}`;
+        statusDetail = `Mới nhận ${receivedQty}/${qtyPerCycle} ${item.unit} (${formatShortDate(
+          latestYearDate
+        )}) • Còn thiếu ${remain} ${item.unit}`;
+      }
+    } else if (lifespan === 0) {
+      status = 'on_demand';
+      isDueThisYear = false;
+      statusLabel = 'Theo đợt';
+      statusDetail = 'Cấp theo đợt / khi thăng quân hàm • Tích nhận khi được phát';
+    } else if (lifespan === 1) {
+      status = 'missing';
+      isDueThisYear = true;
+      nextDueYear = targetYear;
+      if (suggestedVariant && latestPriorReceiptYear) {
+        statusLabel = `Gợi ý: ${suggestedVariant}`;
+        statusDetail = `Năm ${latestPriorReceiptYear} đã nhận ${latestPriorVariant} → Năm ${targetYear} luân phiên gợi ý nhận ${suggestedVariant} (1 bộ/năm)`;
+      } else {
+        statusLabel = `Thiếu ${qtyPerCycle} ${item.unit}`;
+        statusDetail =
+          variants.length === 2
+            ? `Tiêu chuẩn 01 bộ/năm (chọn Mùa hè hoặc Mùa đông khi hậu cần phát)`
+            : `Tiêu chuẩn hằng năm • Chưa nhận năm ${targetYear}`;
+      }
+    } else {
+      if (lastPriorYear != null) {
+        nextDueYear = lastPriorYear + lifespan;
+        if (targetYear < nextDueYear) {
+          status = 'not_due';
+          isDueThisYear = false;
+          const yearsLeft = nextDueYear - targetYear;
+          statusLabel = `Hạn ${nextDueYear}`;
+          statusDetail = `Đã nhận năm ${lastPriorYear} • Đợt tới năm ${nextDueYear} (còn ${yearsLeft} năm)`;
+        } else {
+          status = 'missing';
+          isDueThisYear = true;
+          overdueYears = targetYear - nextDueYear;
+          statusLabel = overdueYears > 0 ? `Quá hạn ${overdueYears} năm` : `Đến hạn ${targetYear}`;
+          statusDetail =
+            overdueYears > 0
+              ? `Nhận gần nhất năm ${lastPriorYear} → đến hạn từ ${nextDueYear} (chưa nhận)`
+              : `Nhận gần nhất năm ${lastPriorYear} → đến hạn cấp mới năm ${targetYear}`;
+        }
+      } else {
+        status = 'untracked';
+        isDueThisYear = false;
+        statusLabel = `Chu kỳ ${lifespan} năm`;
+        statusDetail = nextFutureYear
+          ? `Chu kỳ ${lifespan} năm • Có lịch sử nhận năm ${nextFutureYear}`
+          : `Chưa rõ năm nhận trước • Bấm nhận khi được phát hoặc nhập năm cũ nếu nhớ`;
+      }
+    }
+
+    const remainingQty = Math.max(0, qtyPerCycle - receivedQty);
+    const seasonInfo = SEASON_META[item.season || 'year_round'] || SEASON_META.year_round;
+
+    return {
+      item,
+      targetYear,
+      qtyPerCycle,
+      lifespanYears: lifespan,
+      variants,
+      seasonInfo,
+      receivedQty,
+      remainingQty,
+      status,
+      isDueThisYear,
+      isAttentionNeeded: status === 'missing' || status === 'partial',
+      isMultiYearGroup: status === 'untracked' || status === 'not_due' || status === 'on_demand',
+      lastPriorYear,
+      latestPriorVariant,
+      latestYearVariant,
+      suggestedVariant,
+      nextDueYear,
+      overdueYears,
+      latestYearDate,
+      yearReceipts,
+      allItemReceipts: itemReceipts,
+      statusLabel,
+      statusDetail,
+    };
+  }
+
+  function computeGearYearSummary(state, targetYear) {
+    const items = (state.gearItems || []).filter((it) => it && it.active !== false);
+    const receipts = state.gearReceipts || [];
+    const statuses = items.map((it) => computeGearItemStatus(it, receipts, targetYear));
+
+    const dueItems = statuses.filter((s) => s.isDueThisYear);
+    const doneItems = statuses.filter((s) => s.status === 'done');
+    const partialItems = statuses.filter((s) => s.status === 'partial');
+    const missingOnlyItems = statuses.filter((s) => s.status === 'missing');
+    const attentionItems = statuses.filter((s) => s.isAttentionNeeded);
+    const untrackedItems = statuses.filter((s) => s.status === 'untracked');
+    const notDueItems = statuses.filter((s) => s.status === 'not_due');
+    const onDemandItems = statuses.filter((s) => s.status === 'on_demand');
+    const multiYearPendingItems = statuses.filter((s) => s.isMultiYearGroup);
+
+    const dueTotal = dueItems.length;
+    const dueDone = dueItems.filter((s) => s.status === 'done').length;
+    const progressPct = dueTotal > 0 ? Math.round((dueDone / dueTotal) * 100) : 100;
+
+    return {
+      year: targetYear,
+      totalActive: statuses.length,
+      statuses,
+      dueTotal,
+      dueDone,
+      progressPct,
+      doneCount: doneItems.length,
+      partialCount: partialItems.length,
+      missingOnlyCount: missingOnlyItems.length,
+      attentionCount: attentionItems.length,
+      untrackedCount: untrackedItems.length,
+      notDueCount: notDueItems.length,
+      onDemandCount: onDemandItems.length,
+      multiYearCount: multiYearPendingItems.length,
+      attentionItems,
+      doneItems,
+      untrackedItems,
+      notDueItems,
+      multiYearPendingItems,
+    };
+  }
+
+  function formatMissingGearReport(state, targetYear) {
+    const summary = computeGearYearSummary(state, targetYear);
+    const lines = [
+      `DANH SÁCH QUÂN TRANG CÒN THIẾU NĂM ${targetYear}`,
+      `Tiến độ năm ${targetYear}: Đã nhận đủ ${summary.dueDone}/${summary.dueTotal} mặt hàng đến hạn`,
+      '----------------------------------------',
+    ];
+
+    if (summary.attentionItems.length === 0) {
+      lines.push(`Đã nhận đủ tất cả mặt hàng quân trang đến hạn trong năm ${targetYear}.`);
+    } else {
+      let idx = 1;
+      CATEGORIES.forEach((cat) => {
+        const list = summary.attentionItems.filter((s) => s.item.category === cat.id);
+        if (list.length === 0) return;
+        lines.push(`[${cat.label.toUpperCase()}]`);
+        list.forEach((s) => {
+          const sizeTag = s.item.size ? ` (cỡ ${s.item.size})` : '';
+          const suggestTag = s.suggestedVariant ? ` [luân phiên: ${s.suggestedVariant}]` : '';
+          const partialTag =
+            s.receivedQty > 0 ? ` — đã nhận ${s.receivedQty}/${s.qtyPerCycle}` : '';
+          const overdueTag =
+            s.overdueYears > 0 ? ` [quá hạn từ ${s.nextDueYear}]` : '';
+          lines.push(
+            `${idx}. ${s.item.name}${sizeTag}: còn thiếu ${s.remainingQty} ${s.item.unit}${suggestTag}${partialTag}${overdueTag}`
+          );
+          idx += 1;
+        });
+      });
+    }
+
+    if (summary.untrackedItems.length > 0) {
+      lines.push('----------------------------------------');
+      lines.push(
+        `Lưu ý: Còn ${summary.untrackedItems.length} mặt hàng nhiều năm/lần chưa ghi nhận mốc đợt trước.`
+      );
+    }
+
+    return lines.join('\n');
+  }
+
+  root.GearEngine = {
+    DEFAULT_START_YEAR,
+    CATEGORIES,
+    CATEGORY_MAP,
+    SEASON_META,
+    createDefaultCatalog,
+    getCurrentYear,
+    getInitialGearYear,
+    getDefaultReceiptDateForYear,
+    formatDisplayDate,
+    formatShortDate,
+    getReceiptYear,
+    computeGearItemStatus,
+    computeGearYearSummary,
+    formatMissingGearReport,
+  };
+})(window);
+
+
+(function (root) {
+  'use strict';
+
   const STORAGE_KEY = 'tinh_tien_an_v1';
+
+  function defaultGearItems() {
+    if (root.GearEngine && typeof root.GearEngine.createDefaultCatalog === 'function') {
+      return root.GearEngine.createDefaultCatalog();
+    }
+    return [];
+  }
 
   function createDefaultState() {
     return {
-      version: 1,
+      version: 8,
       baseMode: 'single',
       statusHistory: [],
       defaultRate: { breakfast: 66000, lunch: 92000, dinner: 92000 },
@@ -3342,15 +5404,136 @@ html, body {
       milkStartMonth: null,
       milkPackSize: 48,
       milkWithdrawals: [],
+      gearStartYear: 2027,
+      gearItems: defaultGearItems(),
+      gearReceipts: [],
     };
+  }
+
+  function normalizeGearItems(rawItems, sourceVersion) {
+    const defaults = defaultGearItems();
+    if (!Array.isArray(rawItems) || rawItems.length === 0) {
+      return defaults;
+    }
+
+    const defaultById = {};
+    defaults.forEach((d) => {
+      defaultById[d.id] = d;
+    });
+
+    const ver = Number(sourceVersion) || 1;
+    const normalized = rawItems
+      .filter((it) => it && typeof it === 'object' && it.id && it.name)
+      .map((it) => {
+        const def = defaultById[it.id];
+        let name = String(it.name);
+        let basis = typeof it.basis === 'string' ? it.basis : '';
+        let note = typeof it.note === 'string' ? it.note : '';
+
+        // v1..v7 -> v8 upgrade: refresh default item titles & accurate notes
+        if (ver < 8 && def) {
+          if (
+            it.id === 'uni_winter' ||
+            it.id === 'uni_shirt' ||
+            it.id === 'flt_flight_suit' ||
+            it.id === 'uni_summer' ||
+            it.id === 'uni_transition'
+          ) {
+            name = def.name;
+          }
+          if (it.id === 'flt_flight_suit' && Array.isArray(def.variants)) {
+            it.variants = def.variants.slice();
+          }
+          basis = def.basis;
+          note = def.note;
+        }
+
+        return {
+          id: String(it.id),
+          name,
+          category: typeof it.category === 'string' ? it.category : 'personal',
+          unit: String(it.unit || 'cái'),
+          qtyPerCycle: Math.max(1, Math.round(Number(it.qtyPerCycle) || 1)),
+          lifespanYears: Math.max(0, Math.round(Number(it.lifespanYears) || 0)),
+          season: typeof it.season === 'string' ? it.season : def ? def.season : 'year_round',
+          variants: Array.isArray(it.variants)
+            ? it.variants.slice()
+            : def && Array.isArray(def.variants)
+            ? def.variants.slice()
+            : [],
+          shared: Boolean(it.shared),
+          basis,
+          note,
+          size: typeof it.size === 'string' ? it.size : '',
+          anchorYear:
+            it.anchorYear != null && it.anchorYear !== '' && Number.isInteger(Number(it.anchorYear))
+              ? Number(it.anchorYear)
+              : null,
+          active: it.active !== false,
+        };
+      });
+
+    if (ver < 8) {
+      for (let i = normalized.length - 1; i >= 0; i--) {
+        if (normalized[i].id === 'per_canvas_shoes') {
+          normalized.splice(i, 1);
+        }
+      }
+      const existingIds = new Set(normalized.map((x) => x.id));
+      defaults.forEach((d) => {
+        if (!existingIds.has(d.id)) {
+          if (d.id === 'uni_transition') {
+            const idx = normalized.findIndex((x) => x.id === 'uni_summer');
+            if (idx !== -1) {
+              normalized.splice(idx + 1, 0, d);
+              return;
+            }
+          }
+          if (d.id === 'per_sandals') {
+            const idx = normalized.findIndex((x) => x.id === 'per_leather_shoes');
+            if (idx !== -1) {
+              normalized.splice(idx + 1, 0, d);
+              return;
+            }
+          }
+          normalized.push(d);
+        }
+      });
+    }
+
+    return normalized;
+  }
+
+  function normalizeGearReceipts(rawReceipts) {
+    if (!Array.isArray(rawReceipts)) return [];
+    return rawReceipts
+      .filter((r) => r && typeof r === 'object' && r.itemId && r.date)
+      .map((r) => {
+        const dateStr = String(r.date).slice(0, 10);
+        const parsedYear = /^\d{4}/.test(dateStr) ? Number(dateStr.slice(0, 4)) : 2027;
+        return {
+          id: String(r.id || generateId('gr')),
+          itemId: String(r.itemId),
+          year: Number.isInteger(Number(r.year)) ? Number(r.year) : parsedYear,
+          date: dateStr,
+          qty: Math.max(1, Math.round(Number(r.qty) || 1)),
+          variant: typeof r.variant === 'string' ? r.variant : '',
+          size: typeof r.size === 'string' ? r.size : '',
+          note: typeof r.note === 'string' ? r.note : '',
+        };
+      });
   }
 
   function normalizeState(raw) {
     const def = createDefaultState();
     if (!raw || typeof raw !== 'object') return def;
 
+    const rawStart = Number(raw.gearStartYear);
+    const gearStartYear =
+      Number.isInteger(rawStart) && rawStart >= 2020 && rawStart <= 2050 ? rawStart : 2027;
+
     return {
-      version: 1,
+      version: 8,
       baseMode: raw.baseMode === 'married' ? 'married' : 'single',
       statusHistory: Array.isArray(raw.statusHistory) ? raw.statusHistory : [],
       defaultRate:
@@ -3372,6 +5555,9 @@ html, body {
       milkStartMonth: typeof raw.milkStartMonth === 'string' && /^\d{4}-\d{2}$/.test(raw.milkStartMonth) ? raw.milkStartMonth : null,
       milkPackSize: Math.max(1, Math.round(Number(raw.milkPackSize) || 48)),
       milkWithdrawals: Array.isArray(raw.milkWithdrawals) ? raw.milkWithdrawals : [],
+      gearStartYear,
+      gearItems: normalizeGearItems(raw.gearItems, raw.version),
+      gearReceipts: normalizeGearReceipts(raw.gearReceipts),
     };
   }
 
@@ -3503,12 +5689,25 @@ html, body {
   'use strict';
 
   const Engine = root.MealEngine;
+  const Gear = root.GearEngine;
   const Storage = root.MealStorage;
 
+  const initialState = Storage.loadState();
+
   const ui = {
-    state: Storage.loadState(),
+    state: initialState,
+    activeModule: 'meal', // 'meal' | 'gear'
     selectedMonth: Engine.getCurrentMonthKey(),
     activeTab: 'calendar',
+    activeGearTab: 'gear-year', // 'gear-year' | 'gear-history' | 'gear-catalog'
+    selectedGearYear: Gear ? Gear.getInitialGearYear(initialState) : 2027,
+    gearFilter: 'missing', // 'missing' | 'multiyear' | 'done' | 'all'
+    gearCatalogFilter: 'active', // 'active' | 'hidden' | 'all'
+    gearSearch: '',
+    gearHistScope: 'year', // 'year' | 'all'
+    gearModalItemId: null,
+    gearModalOpenSection: null, // null | 'anchor' | 'edit'
+    gearGroupOpen: { flight: true, uniform: true, personal: true, barracks: true },
     heroScope: 'mtd', // 'mtd' | 'full'
     modalDateStr: null,
     tripFormType: 'trip',
@@ -3560,6 +5759,19 @@ html, body {
         '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
         s
       ),
+    wallet: (s) =>
+      svgIcon(
+        '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+        s
+      ),
+    shield: (s) =>
+      svgIcon('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>', s),
+    copy: (s) =>
+      svgIcon(
+        '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+        s
+      ),
+    undo: (s) => svgIcon('<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>', s),
   };
 
   function getCurrentTheme() {
@@ -3657,25 +5869,51 @@ html, body {
     if (ui.modalDateStr) {
       renderDayModal(ui.modalDateStr);
     }
+    if (ui.gearModalItemId) {
+      renderGearDetailModal(ui.gearModalItemId);
+    }
     if (toastMsg) showToast(toastMsg);
   }
 
   /* ======================== HEADER & NAVIGATION ======================== */
   function renderHeader(summary) {
-    const { rate, modeInfo, closedInfo } = summary;
-    const dailyTotal = rate.breakfast + rate.lunch + rate.dinner;
+    const isGear = ui.activeModule === 'gear';
+
+    $('btnModMeal').classList.toggle('active', !isGear);
+    $('btnModMeal').setAttribute('aria-selected', String(!isGear));
+    $('btnModGear').classList.toggle('active', isGear);
+    $('btnModGear').setAttribute('aria-selected', String(isGear));
+
+    $('mealMonthBar').hidden = isGear;
+    $('gearYearBar').hidden = !isGear;
+    $('mealBottomNav').hidden = isGear;
+    $('gearBottomNav').hidden = !isGear;
+
+    if (isGear) {
+      const startYear = Number(ui.state.gearStartYear) || Gear.DEFAULT_START_YEAR;
+      if (ui.selectedGearYear < startYear) ui.selectedGearYear = startYear;
+      const curYear = Gear.getCurrentYear();
+      $('yearLabelText').textContent = `Năm ${ui.selectedGearYear}`;
+      $('btnPrevYear').disabled = ui.selectedGearYear <= startYear;
+      const pill = $('pillCurrentYear');
+      if (ui.selectedGearYear === curYear) {
+        pill.textContent = 'Năm nay';
+        pill.hidden = false;
+      } else if (ui.selectedGearYear === startYear) {
+        pill.textContent = 'Năm bắt đầu';
+        pill.hidden = false;
+      } else {
+        pill.hidden = true;
+      }
+      $('headerBadges').innerHTML = '<span class="badge badge-single">Sổ quân trang</span>';
+      return;
+    }
+
+    const { modeInfo, closedInfo } = summary;
     const currentMonth = Engine.getCurrentMonthKey();
 
     $('monthLabelText').textContent = Engine.formatMonthLabel(ui.selectedMonth);
     $('pillCurrentMonth').hidden = ui.selectedMonth !== currentMonth;
-
-    let modeShort = modeInfo.startMode === 'single' ? 'Độc thân' : 'Có gia đình';
-    if (modeInfo.hasTransition) {
-      modeShort = `${modeInfo.startMode === 'single' ? 'Độc thân' : 'Có GĐ'} → ${
-        modeInfo.endMode === 'single' ? 'Độc thân' : 'Có GĐ'
-      }`;
-    }
-    $('headerModeSub').textContent = `${modeShort} • ${Engine.formatCompactVnd(dailyTotal)}/ngày`;
 
     const badges = [];
     if (modeInfo.hasTransition) {
@@ -3691,18 +5929,42 @@ html, body {
     $('headerBadges').innerHTML = badges.join('');
   }
 
-  function switchTab(tabName) {
-    ui.activeTab = tabName;
+  function syncVisiblePanels() {
+    const activePanelId = ui.activeModule === 'gear' ? `tab-${ui.activeGearTab}` : `tab-${ui.activeTab}`;
     document.querySelectorAll('.tab-panel').forEach((panel) => {
-      const active = panel.id === `tab-${tabName}`;
+      const active = panel.id === activePanelId;
       panel.hidden = !active;
       panel.classList.toggle('active', active);
     });
-    document.querySelectorAll('.nav-btn').forEach((btn) => {
-      const active = btn.dataset.tab === tabName;
+    document.querySelectorAll('#mealBottomNav .nav-btn').forEach((btn) => {
+      const active = btn.dataset.tab === ui.activeTab;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-selected', String(active));
     });
+    document.querySelectorAll('#gearBottomNav .nav-btn').forEach((btn) => {
+      const active = btn.dataset.gearTab === ui.activeGearTab;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+  }
+
+  function switchModule(mod) {
+    ui.activeModule = mod === 'gear' ? 'gear' : 'meal';
+    syncVisiblePanels();
+    renderAll();
+  }
+
+  function switchTab(tabName) {
+    ui.activeModule = 'meal';
+    ui.activeTab = tabName;
+    syncVisiblePanels();
+    renderAll();
+  }
+
+  function switchGearTab(tabName) {
+    ui.activeModule = 'gear';
+    ui.activeGearTab = tabName;
+    syncVisiblePanels();
     renderAll();
   }
 
@@ -4914,10 +7176,950 @@ html, body {
     };
   }
 
+  /* ======================== SỔ QUÂN TRANG VIEWS ======================== */
+  async function copyTextWithFallback(text, successMsg) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+        return;
+      }
+    } catch (_) {}
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(successMsg);
+  }
+
+  function renderGearHero(gearSummary) {
+    const { year, attentionCount, dueDone, dueTotal, progressPct, multiYearCount, untrackedCount, notDueCount, doneCount } =
+      gearSummary;
+    const isAllComplete = attentionCount === 0;
+    const startYear = Number(ui.state.gearStartYear) || Gear.DEFAULT_START_YEAR;
+
+    const radius = 23;
+    const circum = 2 * Math.PI * radius;
+    const dashOffset = circum - (circum * Math.min(100, Math.max(0, progressPct))) / 100;
+
+    $('gearHeroCard').innerHTML = `
+      <div class="gear-hero-head">
+        <div class="gear-ring-wrap" aria-label="Tiến độ ${progressPct}%">
+          <svg class="gear-ring-svg" viewBox="0 0 58 58">
+            <circle class="gear-ring-track" cx="29" cy="29" r="${radius}"></circle>
+            <circle class="gear-ring-fill" cx="29" cy="29" r="${radius}" stroke-dasharray="${circum.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}"></circle>
+          </svg>
+          <span class="gear-ring-text tabular">${progressPct}%</span>
+        </div>
+        <div class="gear-hero-info">
+          <div class="gear-hero-kicker">Theo dõi quân trang cá nhân • Từ năm ${startYear}</div>
+          <div class="gear-hero-headline">${
+            isAllComplete ? `Đủ quân trang năm ${year}` : `Còn thiếu ${attentionCount} món năm ${year}`
+          }</div>
+          <div class="gear-hero-subline tabular">Đã nhận đủ ${dueDone}/${dueTotal} món đến hạn trong năm</div>
+        </div>
+      </div>
+
+      <div class="gear-hero-kpis">
+        <button type="button" class="gear-kpi-tile ${isAllComplete ? 'is-ok' : 'is-alert'}" data-gear-jump-filter="missing">
+          <div class="gear-kpi-num tabular">${attentionCount}</div>
+          <div class="gear-kpi-lbl">Cần nhận</div>
+        </button>
+        <button type="button" class="gear-kpi-tile" data-gear-jump-filter="multiyear">
+          <div class="gear-kpi-num tabular">${multiYearCount}</div>
+          <div class="gear-kpi-lbl">Nhiều năm</div>
+        </button>
+        <button type="button" class="gear-kpi-tile" data-gear-jump-filter="done">
+          <div class="gear-kpi-num tabular">${doneCount}</div>
+          <div class="gear-kpi-lbl">Đã nhận</div>
+        </button>
+      </div>
+
+      <div class="gear-hero-footer">
+        <span class="gear-hero-note">${
+          untrackedCount > 0
+            ? `Chưa rõ: ${untrackedCount} • Chưa hạn: ${notDueCount}`
+            : `Đang trong niên hạn: ${notDueCount} món`
+        }</span>
+        <button type="button" class="hero-action-btn" id="btnCopyMissingGear">
+          ${ICONS.copy(12)} Sao chép thiếu
+        </button>
+      </div>
+    `;
+  }
+
+  function renderGearFilterRow(gearSummary) {
+    const tabs = [
+      { id: 'missing', label: 'Cần nhận', count: gearSummary.attentionCount, missing: true },
+      { id: 'multiyear', label: 'Nhiều năm', count: gearSummary.multiYearCount },
+      { id: 'done', label: 'Đã nhận', count: gearSummary.doneCount },
+      { id: 'all', label: 'Tất cả', count: gearSummary.totalActive },
+    ];
+
+    $('gearFilterRow').innerHTML = tabs
+      .map(
+        (t) => `
+      <button type="button" class="gear-view-btn ${ui.gearFilter === t.id ? 'active' : ''} ${
+          t.missing && t.count > 0 ? 'is-missing-tab' : ''
+        }" data-gear-filter="${t.id}" role="tab" aria-selected="${String(ui.gearFilter === t.id)}">
+        <span class="gv-label">${t.label}</span>
+        <span class="gv-count tabular">${t.count}</span>
+      </button>
+    `
+      )
+      .join('');
+  }
+
+  function matchesGearFilter(st) {
+    if (ui.gearFilter === 'missing') return st.isAttentionNeeded;
+    if (ui.gearFilter === 'multiyear') return st.isMultiYearGroup;
+    if (ui.gearFilter === 'done') return st.status === 'done';
+    return true;
+  }
+
+  function formatCycleSpec(item) {
+    if (item.lifespanYears === 0) return `${item.qtyPerCycle} ${item.unit} • Theo đợt`;
+    if (item.lifespanYears === 1) return `${item.qtyPerCycle} ${item.unit}/năm`;
+    return `${item.qtyPerCycle} ${item.unit} / ${item.lifespanYears} năm`;
+  }
+
+  function renderSingleGearRow(st) {
+    const it = st.item;
+    const rowCls = st.overdueYears > 0 ? 'st-overdue' : `st-${st.status}`;
+    const pillCls = st.overdueYears > 0 ? 'st-overdue' : `st-${st.status}`;
+
+    let actionBtnHtml = '';
+    if (st.status === 'done') {
+      actionBtnHtml = `<button type="button" class="gear-undo-btn" data-gear-undo="${escapeHtml(
+        it.id
+      )}" title="Hoàn tác đưa lại về mục Cần nhận">${ICONS.undo(12)} Hoàn tác</button>`;
+    } else if (st.status === 'not_due') {
+      actionBtnHtml = `<button type="button" class="gear-quick-btn is-muted" data-gear-detail="${escapeHtml(
+        it.id
+      )}">Chi tiết</button>`;
+    } else if (st.variants && st.variants.length === 2) {
+      actionBtnHtml = `<div class="gear-variant-actions">${st.variants
+        .map((v) => {
+          const shortV = /hè/i.test(v) ? 'Hè rời' : /đông/i.test(v) ? 'Đông liền' : v;
+          const isSug = st.suggestedVariant === v;
+          return `<button type="button" class="gear-var-btn ${isSug ? 'is-suggested' : ''}" data-gear-quick="${escapeHtml(
+            it.id
+          )}" data-gear-variant="${escapeHtml(v)}" title="Tích nhanh nhận ${escapeHtml(v)}">✓ ${escapeHtml(
+            shortV
+          )}</button>`;
+        })
+        .join('')}</div>`;
+    } else if (st.qtyPerCycle > 1) {
+      // Multi-quantity item: allow receiving 1 by 1 (+1) OR full batch (Đủ), plus quick minus (−) if partial!
+      const minusBtn =
+        st.receivedQty > 0
+          ? `<button type="button" class="gear-step-btn is-minus" data-gear-undo-one="${escapeHtml(
+              it.id
+            )}" title="Bớt lại 1 ${escapeHtml(it.unit)}" aria-label="Bớt 1">−</button>`
+          : '';
+      const plusOneBtn = `<button type="button" class="gear-step-btn" data-gear-step="${escapeHtml(
+        it.id
+      )}" title="Nhận lẻ 1 ${escapeHtml(it.unit)}">+1</button>`;
+      const fullBtn = `<button type="button" class="gear-step-btn is-full" data-gear-quick="${escapeHtml(
+        it.id
+      )}" title="Nhận đủ hết ${st.remainingQty} ${escapeHtml(it.unit)}">Đủ</button>`;
+      actionBtnHtml = `<div class="gear-stepper">${minusBtn}${plusOneBtn}${fullBtn}</div>`;
+    } else {
+      actionBtnHtml = `<button type="button" class="gear-quick-btn" data-gear-quick="${escapeHtml(
+        it.id
+      )}" title="Tích nhanh lưu ngày">${ICONS.check(13)} Nhận</button>`;
+    }
+
+    const nextDueHint =
+      st.status === 'done' && st.lifespanYears > 1 && st.nextDueYear
+        ? `<span>• Đợt tới ${st.nextDueYear}</span>`
+        : '';
+    const seasonTag =
+      st.status !== 'done' && st.seasonInfo && st.seasonInfo.id !== 'year_round' && st.seasonInfo.id !== 'on_demand'
+        ? `<span class="gear-season-pill">• ${escapeHtml(st.seasonInfo.short)}</span>`
+        : '';
+
+    let qtyDotsHtml = '';
+    if (st.qtyPerCycle > 1 && st.qtyPerCycle <= 5 && st.status !== 'not_due') {
+      const dots = [];
+      for (let i = 0; i < st.qtyPerCycle; i++) {
+        dots.push(`<i class="gear-qdot ${i < st.receivedQty ? 'filled' : ''}"></i>`);
+      }
+      qtyDotsHtml = `<span class="gear-qty-dots" aria-hidden="true">${dots.join('')}</span>`;
+    }
+
+    const anchorQuickHtml =
+      st.status === 'untracked' && st.lifespanYears > 1
+        ? `<button type="button" class="gear-anchor-link" data-gear-anchor-open="${escapeHtml(
+            it.id
+          )}">+ Nhớ năm cũ</button>`
+        : '';
+
+    return `
+      <div class="gear-row ${rowCls}">
+        <div class="gear-row-main" data-gear-detail="${escapeHtml(it.id)}" role="button" tabindex="0">
+          <div class="gear-row-title-line">
+            <span class="gear-row-name">${escapeHtml(it.name)}</span>
+            ${it.shared ? '<span class="gear-shared-pill">Dùng chung</span>' : ''}
+            ${it.size ? `<span class="gear-size-pill">Cỡ ${escapeHtml(it.size)}</span>` : ''}
+          </div>
+          <div class="gear-row-meta">
+            <span class="tabular">${formatCycleSpec(it)}</span>
+            ${qtyDotsHtml}
+            ${seasonTag}
+            <span class="gear-status-pill ${pillCls}">${escapeHtml(st.statusLabel)}</span>
+            ${nextDueHint}
+            ${anchorQuickHtml}
+          </div>
+        </div>
+        ${actionBtnHtml}
+      </div>
+    `;
+  }
+
+  function renderGearChecklist(gearSummary) {
+    const q = ui.gearSearch.trim().toLowerCase();
+    // When searching, search across ALL items regardless of active tab so nothing is hidden!
+    const filtered = gearSummary.statuses.filter((st) => {
+      if (q) {
+        const hay = `${st.item.name} ${st.item.note || ''} ${st.item.size || ''} ${st.item.basis || ''}`.toLowerCase();
+        return hay.indexOf(q) !== -1;
+      }
+      return matchesGearFilter(st);
+    });
+
+    const container = $('gearChecklistContainer');
+    if (filtered.length === 0) {
+      let msg = 'Không có mặt hàng nào thuộc mục đang chọn.';
+      if (q) {
+        msg = `Không tìm thấy mặt hàng khớp "${escapeHtml(ui.gearSearch)}".`;
+      } else if (ui.gearFilter === 'missing') {
+        msg = `Tuyệt vời! Bạn đã nhận đủ tất cả mặt hàng đến hạn trong năm ${gearSummary.year}.`;
+      } else if (ui.gearFilter === 'done') {
+        msg = `Chưa tích nhận món nào trong năm ${gearSummary.year}. Chuyển sang mục <strong>Cần nhận</strong> để tích nhanh.`;
+      }
+      container.innerHTML = `<div class="empty-state">${msg}</div>`;
+      return;
+    }
+
+    const blocks = [];
+
+    if (q) {
+      blocks.push(
+        `<div class="gear-context-tip">Tìm thấy <strong>${filtered.length}</strong> mặt hàng trong toàn bộ sổ quân trang.</div>`
+      );
+    } else if (ui.gearFilter === 'multiyear') {
+      blocks.push(
+        `<div class="gear-context-tip"><strong>Món nhiều năm/lần (2–5 năm):</strong> Nếu chưa nhớ đợt trước nhận năm nào cứ để nguyên đây — khi nào hậu cần phát bấm <strong>✓ Nhận</strong>, app sẽ tự lưu ngày và bắt đầu tính chu kỳ cho các năm tới.</div>`
+      );
+    }
+
+    // Special logical grouping in "Nhiều năm" view: separate Chưa rõ mốc vs Chưa đến hạn vs Theo đợt
+    if (!q && ui.gearFilter === 'multiyear') {
+      const untracked = filtered.filter((s) => s.status === 'untracked');
+      const notDue = filtered.filter((s) => s.status === 'not_due');
+      const onDemand = filtered.filter((s) => s.status === 'on_demand');
+
+      if (untracked.length > 0) {
+        blocks.push(`
+          <details class="card gear-group-card" open>
+            <summary class="gear-group-summary">
+              <div class="gear-group-head">
+                <div class="gear-group-title">Chưa rõ mốc đợt trước</div>
+                <div class="gear-group-sub">Bấm ✓ Nhận khi được phát (hoặc chạm vào món nhập năm nhận trước)</div>
+              </div>
+              <span class="gear-group-badge tabular">${untracked.length} món</span>
+            </summary>
+            <div class="gear-group-list">${untracked.map(renderSingleGearRow).join('')}</div>
+          </details>
+        `);
+      }
+
+      if (notDue.length > 0) {
+        blocks.push(`
+          <details class="card gear-group-card" open>
+            <summary class="gear-group-summary">
+              <div class="gear-group-head">
+                <div class="gear-group-title">Chưa đến hạn năm ${gearSummary.year}</div>
+                <div class="gear-group-sub">Đã có lịch sử nhận — đang trong niên hạn sử dụng</div>
+              </div>
+              <span class="gear-group-badge all-done tabular">${notDue.length} món</span>
+            </summary>
+            <div class="gear-group-list">${notDue.map(renderSingleGearRow).join('')}</div>
+          </details>
+        `);
+      }
+
+      if (onDemand.length > 0) {
+        blocks.push(`
+          <details class="card gear-group-card" open>
+            <summary class="gear-group-summary">
+              <div class="gear-group-head">
+                <div class="gear-group-title">Cấp theo đợt / khi thay đổi</div>
+                <div class="gear-group-sub">Thăng quân hàm, đổi lễ phục hoặc nhiệm vụ nghi lễ</div>
+              </div>
+              <span class="gear-group-badge tabular">${onDemand.length} món</span>
+            </summary>
+            <div class="gear-group-list">${onDemand.map(renderSingleGearRow).join('')}</div>
+          </details>
+        `);
+      }
+
+      container.innerHTML = blocks.join('');
+      return;
+    }
+
+    // Standard 4-category grouping (sort overdue & partial first inside each group!)
+    Gear.CATEGORIES.forEach((cat) => {
+      const rows = filtered
+        .filter((s) => s.item.category === cat.id)
+        .slice()
+        .sort((a, b) => {
+          const rank = (x) =>
+            x.overdueYears > 0 ? 0 : x.status === 'partial' ? 1 : x.status === 'missing' ? 2 : x.status === 'untracked' ? 3 : x.status === 'done' ? 4 : 5;
+          return rank(a) - rank(b);
+        });
+      if (rows.length === 0) return;
+
+      const catMissing = rows.filter((s) => s.isAttentionNeeded).length;
+      const catDone = rows.filter((s) => s.status === 'done').length;
+      const badgeClass = catMissing > 0 ? 'has-missing' : catDone === rows.length ? 'all-done' : '';
+      const badgeText =
+        catMissing > 0
+          ? `Thiếu ${catMissing}`
+          : catDone === rows.length
+          ? `Đủ ${catDone}/${rows.length}`
+          : `${rows.length} món`;
+      const isOpen = ui.gearGroupOpen[cat.id] !== false;
+
+      blocks.push(`
+        <details class="card gear-group-card" data-gear-group="${cat.id}" ${isOpen ? 'open' : ''}>
+          <summary class="gear-group-summary">
+            <div class="gear-group-head">
+              <div class="gear-group-title">${escapeHtml(cat.label)}</div>
+              <div class="gear-group-sub">${escapeHtml(cat.subtitle)}</div>
+            </div>
+            <span class="gear-group-badge ${badgeClass} tabular">${badgeText}</span>
+          </summary>
+          <div class="gear-group-list">${rows.map(renderSingleGearRow).join('')}</div>
+        </details>
+      `);
+    });
+
+    container.innerHTML = blocks.join('');
+  }
+
+  function renderGearYearTab() {
+    const gearSummary = Gear.computeGearYearSummary(ui.state, ui.selectedGearYear);
+    renderGearHero(gearSummary);
+    renderGearFilterRow(gearSummary);
+    renderGearChecklist(gearSummary);
+  }
+
+  function renderGearHistoryTab() {
+    $('btnGearHistYear').classList.toggle('active', ui.gearHistScope === 'year');
+    $('btnGearHistAll').classList.toggle('active', ui.gearHistScope === 'all');
+    $('btnGearHistYear').textContent = `Năm ${ui.selectedGearYear}`;
+
+    const itemMap = {};
+    (ui.state.gearItems || []).forEach((it) => {
+      itemMap[it.id] = it;
+    });
+
+    const allReceipts = (ui.state.gearReceipts || [])
+      .filter((r) => ui.gearHistScope === 'all' || Gear.getReceiptYear(r) === ui.selectedGearYear)
+      .slice()
+      .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+    const totalEvents = allReceipts.length;
+    const totalUnits = allReceipts.reduce((sum, r) => sum + (Number(r.qty) || 1), 0);
+    const uniqueItems = new Set(allReceipts.map((r) => r.itemId)).size;
+
+    $('gearHistoryKpi').innerHTML = `
+      <div class="kpi-cell">
+        <div class="kpi-num tabular">${totalEvents}</div>
+        <div class="kpi-lbl">Lượt nhận</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-num tabular">${uniqueItems}</div>
+        <div class="kpi-lbl">Loại mặt hàng</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-num tabular">${totalUnits}</div>
+        <div class="kpi-lbl">Tổng số lượng</div>
+      </div>
+    `;
+
+    const listEl = $('gearHistoryList');
+    if (allReceipts.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">Chưa có lần nhận quân trang nào${
+        ui.gearHistScope === 'year' ? ` trong năm ${ui.selectedGearYear}` : ''
+      }.<br/>Vào tab <strong>Sổ năm</strong> và bấm <strong>✓ Nhận</strong> để tích nhanh tự lưu ngày.</div>`;
+      return;
+    }
+
+    // Group by date
+    const byDate = {};
+    allReceipts.forEach((r) => {
+      const d = r.date || 'Không rõ ngày';
+      if (!byDate[d]) byDate[d] = [];
+      byDate[d].push(r);
+    });
+
+    listEl.innerHTML = Object.keys(byDate)
+      .sort((a, b) => b.localeCompare(a))
+      .map((dateStr) => {
+        const rows = byDate[dateStr]
+          .map((r) => {
+            const it = itemMap[r.itemId];
+            const name = it ? it.name : '(Mặt hàng đã xóa)';
+            const unit = it ? it.unit : 'cái';
+            const cat = it && Gear.CATEGORY_MAP[it.category] ? Gear.CATEGORY_MAP[it.category].shortLabel : '';
+            const metaParts = [cat, r.variant || '', r.size ? `Cỡ ${r.size}` : '', r.note || ''].filter(Boolean);
+            return `
+              <div class="item-card-alt">
+                <div class="item-main">
+                  <div class="item-title">
+                    <span>${escapeHtml(name)}</span>
+                    <span class="tag tag-cash tabular">+${r.qty} ${escapeHtml(unit)}</span>
+                  </div>
+                  ${metaParts.length > 0 ? `<div class="item-meta">${escapeHtml(metaParts.join(' • '))}</div>` : ''}
+                </div>
+                <div class="item-actions">
+                  ${
+                    it
+                      ? `<button type="button" class="mini-btn" data-gear-detail="${escapeHtml(it.id)}">Sửa</button>`
+                      : ''
+                  }
+                  <button type="button" class="mini-btn danger" data-delete-gear-receipt="${escapeHtml(
+                    r.id
+                  )}">Xóa</button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="gear-date-group">
+            <div class="gear-date-heading inline-icon-lbl">${ICONS.calendar(12)} Ngày ${Gear.formatDisplayDate(
+          dateStr
+        )} (${byDate[dateStr].length} món)</div>
+            ${rows}
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  function renderGearCatalogTab() {
+    const startSel = $('gearStartYearSelect');
+    if (startSel) {
+      startSel.value = String(Number(ui.state.gearStartYear) || Gear.DEFAULT_START_YEAR);
+    }
+
+    const items = ui.state.gearItems || [];
+    const activeCount = items.filter((it) => it.active !== false).length;
+    const hiddenCount = items.length - activeCount;
+
+    const filterBar = $('gearCatalogFilterBar');
+    if (filterBar) {
+      filterBar.querySelectorAll('[data-cat-filter]').forEach((btn) => {
+        const f = btn.dataset.catFilter;
+        btn.classList.toggle('active', ui.gearCatalogFilter === f);
+        if (f === 'active') btn.textContent = `Đang theo dõi (${activeCount})`;
+        else if (f === 'hidden') btn.textContent = `Đã bỏ bớt (${hiddenCount})`;
+        else btn.textContent = `Tất cả (${items.length})`;
+      });
+    }
+
+    const sizedItems = items.filter((it) => it.active !== false && it.size && it.size.trim());
+    const sizesCard = $('gearSizesCard');
+    if (sizedItems.length === 0) {
+      sizesCard.innerHTML = `
+        <h3 class="card-title">Bảng cỡ số cá nhân</h3>
+        <p class="card-sub">Chưa lưu cỡ số nào. Chạm vào từng mặt hàng (vd: Giày bay, Mũ kê pi, Quần áo bay) để lưu cỡ số dùng khi đăng ký quân trang đầu năm.</p>
+      `;
+    } else {
+      sizesCard.innerHTML = `
+        <h3 class="card-title mb-8">Bảng cỡ số cá nhân (${sizedItems.length} món)</h3>
+        <div class="sizes-grid">
+          ${sizedItems
+            .map(
+              (it) =>
+                `<button type="button" class="size-summary-pill" data-gear-detail="${escapeHtml(
+                  it.id
+                )}"><span>${escapeHtml(it.name)}:</span> <strong>${escapeHtml(it.size)}</strong></button>`
+            )
+            .join('')}
+        </div>
+      `;
+    }
+
+    const visibleItems = items.filter((it) => {
+      if (ui.gearCatalogFilter === 'active') return it.active !== false;
+      if (ui.gearCatalogFilter === 'hidden') return it.active === false;
+      return true;
+    });
+
+    if (visibleItems.length === 0) {
+      $('gearCatalogList').innerHTML =
+        '<div class="empty-state">Không có mặt hàng nào trong nhóm lọc này.</div>';
+      return;
+    }
+
+    $('gearCatalogList').innerHTML = visibleItems
+      .map((it) => {
+        const isActive = it.active !== false;
+        const cat = Gear.CATEGORY_MAP[it.category] ? Gear.CATEGORY_MAP[it.category].shortLabel : '';
+        const anchorTag = it.anchorYear ? ` • Mốc trước: ${it.anchorYear}` : '';
+        return `
+          <div class="item-card-alt" style="${!isActive ? 'opacity:0.62' : ''}">
+            <div class="item-main">
+              <div class="item-title">
+                <span>${escapeHtml(it.name)}</span>
+              </div>
+              <div class="item-meta">${escapeHtml(cat)} • ${formatCycleSpec(it)}${
+          it.size ? ` • Cỡ ${escapeHtml(it.size)}` : ''
+        }${anchorTag}</div>
+            </div>
+            <div class="item-actions" style="align-items:center">
+              <button type="button" class="mini-btn" data-gear-edit-open="${escapeHtml(it.id)}">Sửa</button>
+              <button type="button" class="switch-toggle switch-toggle-sm ${
+                isActive ? 'is-on' : ''
+              }" data-gear-toggle-active="${escapeHtml(it.id)}" role="switch" aria-checked="${String(
+          isActive
+        )}" aria-label="${isActive ? 'Bỏ khỏi danh mục theo dõi' : 'Đưa lại vào danh mục theo dõi'}"></button>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  function quickReceiveGear(itemId, variant, overrideQty) {
+    const item = (ui.state.gearItems || []).find((it) => it.id === itemId);
+    if (!item) return;
+    const st = Gear.computeGearItemStatus(item, ui.state.gearReceipts, ui.selectedGearYear);
+    const defaultRem = st.remainingQty > 0 ? st.remainingQty : st.qtyPerCycle;
+    const qty = overrideQty ? Math.min(defaultRem, Math.max(1, overrideQty)) : defaultRem;
+    const dateStr = Gear.getDefaultReceiptDateForYear(ui.selectedGearYear);
+    const chosenVariant = variant || '';
+
+    ui.state.gearReceipts.push({
+      id: Storage.generateId('gr'),
+      itemId: item.id,
+      year: ui.selectedGearYear,
+      date: dateStr,
+      qty,
+      variant: chosenVariant,
+      size: item.size || '',
+      note: '',
+    });
+
+    const newTotal = st.receivedQty + qty;
+    const varTag = chosenVariant ? ` (${chosenVariant})` : '';
+    const progressMsg =
+      st.qtyPerCycle > 1 && newTotal < st.qtyPerCycle
+        ? ` • Đã nhận ${newTotal}/${st.qtyPerCycle} (còn thiếu ${st.qtyPerCycle - newTotal})`
+        : item.lifespanYears > 1
+        ? ` • Đợt tới ${ui.selectedGearYear + item.lifespanYears}`
+        : '';
+    commitState(
+      `✓ Đã nhận +${qty} ${item.unit} ${item.name}${varTag} (${Gear.formatDisplayDate(dateStr)})${progressMsg}`
+    );
+  }
+
+  function undoLatestGearReceipt(itemId, singleUnitOnly) {
+    const item = (ui.state.gearItems || []).find((it) => it.id === itemId);
+    if (!item) return;
+    const yearReceipts = (ui.state.gearReceipts || [])
+      .filter((r) => r && r.itemId === itemId && Gear.getReceiptYear(r) === ui.selectedGearYear)
+      .slice()
+      .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+    if (yearReceipts.length === 0) return;
+    const latest = yearReceipts[0];
+
+    if (singleUnitOnly && latest.qty > 1) {
+      latest.qty -= 1;
+      commitState(`Đã bớt 1 ${item.unit} ${item.name} (năm ${ui.selectedGearYear})`);
+      return;
+    }
+
+    ui.state.gearReceipts = (ui.state.gearReceipts || []).filter((r) => r.id !== latest.id);
+    commitState(`Đã hoàn tác "${item.name}" về mục Cần nhận`);
+  }
+
+  function openGearDetailModal(itemId, openSection) {
+    const item = (ui.state.gearItems || []).find((it) => it.id === itemId);
+    if (!item) return;
+    ui.gearModalItemId = itemId;
+    ui.gearModalOpenSection = openSection || null;
+    $('gearDetailBackdrop').hidden = false;
+    renderGearDetailModal(itemId);
+  }
+
+  function closeGearDetailModal() {
+    ui.gearModalItemId = null;
+    ui.gearModalOpenSection = null;
+    $('gearDetailBackdrop').hidden = true;
+    renderAll();
+  }
+
+  function renderGearDetailModal(itemId) {
+    const item = (ui.state.gearItems || []).find((it) => it.id === itemId);
+    if (!item) {
+      closeGearDetailModal();
+      return;
+    }
+
+    const st = Gear.computeGearItemStatus(item, ui.state.gearReceipts, ui.selectedGearYear);
+    const cat = Gear.CATEGORY_MAP[item.category];
+    const defaultDate = Gear.getDefaultReceiptDateForYear(ui.selectedGearYear);
+    const defaultQty = st.remainingQty > 0 ? st.remainingQty : st.qtyPerCycle;
+
+    $('gearDetailTitle').textContent = item.name;
+    $('gearDetailSub').textContent = `${cat ? cat.shortLabel : ''} • ${formatCycleSpec(item)}${
+      item.basis ? ` • ${item.basis}` : ''
+    }`;
+
+    const receiptsHtml =
+      st.allItemReceipts.length === 0
+        ? '<div class="empty-state">Chưa ghi nhận lần nhận nào cho mặt hàng này.</div>'
+        : st.allItemReceipts
+            .map(
+              (r) => `
+          <div class="item-card-alt">
+            <div class="item-main">
+              <div class="item-title">
+                <span class="tag tag-cash tabular">+${r.qty} ${escapeHtml(item.unit)}</span>
+                ${r.variant ? `<span class="tag tag-milk">${escapeHtml(r.variant)}</span>` : ''}
+                <span>Ngày ${Gear.formatDisplayDate(r.date)}</span>
+              </div>
+              ${
+                r.note || r.size
+                  ? `<div class="item-meta">${escapeHtml([r.size ? `Cỡ ${r.size}` : '', r.note || ''].filter(Boolean).join(' • '))}</div>`
+                  : ''
+              }
+            </div>
+            <button type="button" class="mini-btn danger" data-delete-gear-receipt="${escapeHtml(r.id)}">Xóa</button>
+          </div>
+        `
+            )
+            .join('');
+
+    const variantFieldHtml =
+      st.variants && st.variants.length > 0
+        ? `
+          <label class="field">
+            <span>Loại mùa phát (1 bộ/năm luân phiên)</span>
+            <select id="gearRecVariant">
+              ${st.variants
+                .map(
+                  (v) =>
+                    `<option value="${escapeHtml(v)}" ${
+                      st.suggestedVariant === v ? 'selected' : ''
+                    }>${escapeHtml(v)}${st.suggestedVariant === v ? ' (Gợi ý luân phiên)' : ''}</option>`
+                )
+                .join('')}
+            </select>
+          </label>
+        `
+        : '';
+
+    const quickYears = [];
+    for (let y = ui.selectedGearYear - 1; y >= ui.selectedGearYear - 5; y--) {
+      quickYears.push(y);
+    }
+
+    const anchorFieldHtml =
+      item.lifespanYears > 1
+        ? `
+          <div class="field">
+            <span>Năm đã nhận đợt trước (nếu nhớ • chọn nhanh hoặc gõ năm)</span>
+            <div class="gear-anchor-chips">
+              ${quickYears
+                .map(
+                  (y) =>
+                    `<button type="button" class="gear-anchor-chip ${
+                      item.anchorYear === y ? 'active' : ''
+                    }" data-quick-anchor="${y}">${y}</button>`
+                )
+                .join('')}
+              <button type="button" class="gear-anchor-chip ${
+                item.anchorYear == null ? 'active' : ''
+              }" data-quick-anchor="">Chưa rõ</button>
+            </div>
+            <input type="number" id="gearAnchorYearInput" min="2015" max="${ui.selectedGearYear - 1}" step="1" value="${
+            item.anchorYear != null ? item.anchorYear : ''
+          }" placeholder="Hoặc gõ năm khác (vd: ${ui.selectedGearYear - item.lifespanYears})" />
+          </div>
+        `
+        : '';
+
+    const undoYearBtnHtml =
+      st.yearReceipts.length > 0
+        ? `<button type="button" class="danger-btn btn-full" id="btnUndoAllYearReceipts">${ICONS.undo(
+            14
+          )} Hoàn tác toàn bộ năm ${ui.selectedGearYear} (đưa về Cần nhận)</button>`
+        : '';
+
+    const catOptions = Gear.CATEGORIES.map(
+      (c) => `<option value="${c.id}" ${c.id === item.category ? 'selected' : ''}>${escapeHtml(c.shortLabel)}</option>`
+    ).join('');
+
+    const isEditOpen = ui.gearModalOpenSection === 'edit';
+
+    $('gearDetailBody').innerHTML = `
+      <div class="gear-detail-banner st-${st.status}">
+        <strong>Năm ${ui.selectedGearYear}: ${escapeHtml(st.statusLabel)}</strong>
+        <div style="margin-top:3px;font-size:12.5px">${escapeHtml(st.statusDetail)}</div>
+        <div style="margin-top:4px;font-size:12px;opacity:.88">Thời điểm thường phát: <strong>${escapeHtml(
+          st.seasonInfo.label
+        )}</strong></div>
+        ${item.note ? `<div style="margin-top:4px;font-size:12px;opacity:.88">Ghi chú chế độ: ${escapeHtml(item.note)}</div>` : ''}
+      </div>
+
+      ${undoYearBtnHtml}
+
+      ${
+        item.lifespanYears > 1
+          ? `
+        <form id="gearMetaForm" class="stack-form">
+          <div class="sub-heading" style="margin:0">Mốc năm nhận trước & Cỡ số cá nhân</div>
+          ${anchorFieldHtml}
+          <label class="field">
+            <span>Cỡ số của bạn</span>
+            <input type="text" id="gearSizeInput" maxlength="24" value="${escapeHtml(
+              item.size || ''
+            )}" placeholder="Vd: 42, 57, 4B..." />
+          </label>
+          <button type="submit" class="secondary-btn btn-full">Lưu mốc năm & cỡ số</button>
+        </form>
+        <div class="divider" style="margin:4px 0"></div>
+      `
+          : ''
+      }
+
+      <form id="gearReceiptForm" class="stack-form">
+        <div class="sub-heading" style="margin:0">Ghi nhận lần phát mới (nhận lẻ hoặc nhận đủ)</div>
+        <div class="form-row-2">
+          <label class="field">
+            <span>Ngày nhận</span>
+            <input type="date" id="gearRecDate" value="${defaultDate}" required />
+          </label>
+          <label class="field">
+            <span>Số lượng (${escapeHtml(item.unit)})</span>
+            <input type="number" id="gearRecQty" min="1" max="50" step="1" value="${
+              st.qtyPerCycle > 1 ? 1 : defaultQty
+            }" required />
+          </label>
+        </div>
+        ${variantFieldHtml}
+        <label class="field">
+          <span>Ghi chú đợt nhận (tùy chọn)</span>
+          <input type="text" id="gearRecNote" maxlength="100" placeholder="Vd: Nhận đợt 1, nhận lẻ..." />
+        </label>
+        <button type="submit" class="primary-btn btn-full">+ Lưu lần nhận quân trang</button>
+      </form>
+
+      ${
+        item.lifespanYears <= 1
+          ? `
+        <div class="divider" style="margin:4px 0"></div>
+        <form id="gearMetaForm" class="stack-form">
+          <div class="sub-heading" style="margin:0">Cỡ số cá nhân</div>
+          <label class="field">
+            <span>Cỡ số của bạn</span>
+            <input type="text" id="gearSizeInput" maxlength="24" value="${escapeHtml(
+              item.size || ''
+            )}" placeholder="Vd: 42, 57, 4B..." />
+          </label>
+          <button type="submit" class="secondary-btn btn-full">Lưu cỡ số</button>
+        </form>
+      `
+          : ''
+      }
+
+      <div>
+        <div class="sub-heading" style="margin-top:2px">Lịch sử đã nhận (${st.allItemReceipts.length})</div>
+        <div class="stack-list">${receiptsHtml}</div>
+      </div>
+
+      <details class="gear-edit-details" ${isEditOpen ? 'open' : ''}>
+        <summary>Chỉnh sửa định mức, chu kỳ nhận hoặc xóa mặt hàng</summary>
+        <form id="gearItemEditForm" class="stack-form">
+          <label class="field">
+            <span>Tên mặt hàng</span>
+            <input type="text" id="gearEditName" value="${escapeHtml(item.name)}" required maxlength="90" />
+          </label>
+          <div class="form-row-2">
+            <label class="field">
+              <span>Nhóm</span>
+              <select id="gearEditCategory">${catOptions}</select>
+            </label>
+            <label class="field">
+              <span>Đơn vị tính</span>
+              <input type="text" id="gearEditUnit" value="${escapeHtml(item.unit)}" required maxlength="16" />
+            </label>
+          </div>
+          <div class="form-row-2">
+            <label class="field">
+              <span>Số lượng / đợt</span>
+              <input type="number" id="gearEditQty" min="1" max="50" step="1" value="${item.qtyPerCycle}" required />
+            </label>
+            <label class="field">
+              <span>Chu kỳ (năm • 0 = Theo đợt)</span>
+              <input type="number" id="gearEditLifespan" min="0" max="15" step="1" value="${item.lifespanYears}" required />
+            </label>
+          </div>
+          <div class="preset-row" style="margin-bottom:0">
+            <span class="preset-label">Chu kỳ nhanh:</span>
+            <button type="button" class="chip-btn" data-edit-cycle="1">1 năm</button>
+            <button type="button" class="chip-btn" data-edit-cycle="2">2 năm</button>
+            <button type="button" class="chip-btn" data-edit-cycle="3">3 năm</button>
+            <button type="button" class="chip-btn" data-edit-cycle="4">4 năm</button>
+            <button type="button" class="chip-btn" data-edit-cycle="5">5 năm</button>
+            <button type="button" class="chip-btn" data-edit-cycle="0">Theo đợt</button>
+          </div>
+          <label class="field">
+            <span>Ghi chú chế độ</span>
+            <input type="text" id="gearEditNote" value="${escapeHtml(item.note || '')}" maxlength="160" />
+          </label>
+          <div class="close-check-row">
+            <label><input type="checkbox" id="gearEditShared" ${item.shared ? 'checked' : ''} /> Cấp dùng chung</label>
+            <label><input type="checkbox" id="gearEditActive" ${item.active !== false ? 'checked' : ''} /> Đưa vào danh mục theo dõi</label>
+          </div>
+          <div class="form-row-2">
+            <button type="submit" class="primary-btn">Lưu chỉnh sửa</button>
+            <button type="button" class="danger-btn" id="btnDeleteGearItem">Xóa mặt hàng</button>
+          </div>
+        </form>
+      </details>
+    `;
+
+    const undoAllBtn = $('btnUndoAllYearReceipts');
+    if (undoAllBtn) {
+      undoAllBtn.addEventListener('click', () => {
+        ui.state.gearReceipts = (ui.state.gearReceipts || []).filter(
+          (r) => !(r.itemId === item.id && Gear.getReceiptYear(r) === ui.selectedGearYear)
+        );
+        commitState(`Đã hoàn tác "${item.name}" năm ${ui.selectedGearYear} về Cần nhận`);
+      });
+    }
+
+    $('gearDetailBody')
+      .querySelectorAll('[data-quick-anchor]')
+      .forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const val = chip.dataset.quickAnchor;
+          item.anchorYear = val ? Number(val) : null;
+          commitState(
+            val
+              ? `Đã lưu mốc "${item.name}" nhận trước năm ${val} → đợt tới ${Number(val) + item.lifespanYears}`
+              : `Đã đặt lại "${item.name}" về Chưa rõ mốc`
+          );
+        });
+      });
+
+    $('gearDetailBody')
+      .querySelectorAll('[data-edit-cycle]')
+      .forEach((chip) => {
+        chip.addEventListener('click', () => {
+          $('gearEditLifespan').value = chip.dataset.editCycle;
+        });
+      });
+
+    $('gearReceiptForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const dateStr = $('gearRecDate').value;
+      const qty = Math.max(1, Math.round(Number($('gearRecQty').value) || 1));
+      const varEl = $('gearRecVariant');
+      const variant = varEl ? varEl.value : '';
+      const note = $('gearRecNote').value.trim();
+      if (!dateStr) return;
+      const recYear = Number(dateStr.slice(0, 4)) || ui.selectedGearYear;
+      ui.state.gearReceipts.push({
+        id: Storage.generateId('gr'),
+        itemId: item.id,
+        year: recYear,
+        date: dateStr,
+        qty,
+        variant,
+        size: item.size || '',
+        note,
+      });
+      commitState(
+        `Đã lưu nhận ${qty} ${item.unit} ${item.name}${variant ? ` (${variant})` : ''} (${Gear.formatDisplayDate(
+          dateStr
+        )})`
+      );
+    });
+
+    $('gearMetaForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      item.size = $('gearSizeInput').value.trim();
+      const anchorEl = $('gearAnchorYearInput');
+      if (anchorEl) {
+        const rawVal = anchorEl.value.trim();
+        item.anchorYear = rawVal ? Math.round(Number(rawVal)) : null;
+      }
+      commitState(`Đã cập nhật thông tin ${item.name}`);
+    });
+
+    $('gearItemEditForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      item.name = $('gearEditName').value.trim() || item.name;
+      item.category = $('gearEditCategory').value;
+      item.unit = $('gearEditUnit').value.trim() || 'cái';
+      item.qtyPerCycle = Math.max(1, Math.round(Number($('gearEditQty').value) || 1));
+      item.lifespanYears = Math.max(0, Math.round(Number($('gearEditLifespan').value) || 0));
+      item.note = $('gearEditNote').value.trim();
+      item.shared = $('gearEditShared').checked;
+      item.active = $('gearEditActive').checked;
+      commitState(`Đã cập nhật định mức ${item.name}`);
+    });
+
+    $('btnDeleteGearItem').addEventListener('click', () => {
+      if (!root.confirm(`Xóa "${item.name}" khỏi sổ quân trang?`)) return;
+      ui.state.gearItems = (ui.state.gearItems || []).filter((x) => x.id !== item.id);
+      ui.state.gearReceipts = (ui.state.gearReceipts || []).filter((r) => r.itemId !== item.id);
+      closeGearDetailModal();
+      commitState(`Đã xóa ${item.name}`);
+    });
+  }
+
+  function openGearAddModal() {
+    $('gearAddForm').reset();
+    $('gearAddUnit').value = 'cái';
+    $('gearAddQty').value = '1';
+    $('gearAddLifespan').value = '1';
+    $('gearAddBackdrop').hidden = false;
+  }
+
+  function closeGearAddModal() {
+    $('gearAddBackdrop').hidden = true;
+  }
+
   /* ======================== RENDER ALL ======================== */
   function renderAll() {
+    syncVisiblePanels();
     const summary = Engine.computeMonthSummary(ui.state, ui.selectedMonth);
     renderHeader(summary);
+
+    if (ui.activeModule === 'gear') {
+      if (ui.activeGearTab === 'gear-year') {
+        renderGearYearTab();
+      } else if (ui.activeGearTab === 'gear-history') {
+        renderGearHistoryTab();
+      } else if (ui.activeGearTab === 'gear-catalog') {
+        renderGearCatalogTab();
+      }
+      return;
+    }
 
     if (ui.activeTab === 'calendar') {
       renderHero(summary);
@@ -4934,7 +8136,11 @@ html, body {
 
   /* ======================== EVENT BINDINGS ======================== */
   function bindEvents() {
-    // Month navigation
+    // Module switcher
+    $('btnModMeal').addEventListener('click', () => switchModule('meal'));
+    $('btnModGear').addEventListener('click', () => switchModule('gear'));
+
+    // Month navigation (Meal)
     $('btnPrevMonth').addEventListener('click', () => {
       ui.selectedMonth = Engine.shiftMonth(ui.selectedMonth, -1);
       renderAll();
@@ -4948,9 +8154,229 @@ html, body {
       renderAll();
     });
 
-    // Bottom Nav
-    document.querySelectorAll('.nav-btn').forEach((btn) => {
+    // Year navigation (Gear — clamped to gearStartYear)
+    $('btnPrevYear').addEventListener('click', () => {
+      const startYear = Number(ui.state.gearStartYear) || Gear.DEFAULT_START_YEAR;
+      if (ui.selectedGearYear <= startYear) return;
+      ui.selectedGearYear -= 1;
+      renderAll();
+    });
+    $('btnNextYear').addEventListener('click', () => {
+      ui.selectedGearYear += 1;
+      renderAll();
+    });
+    $('btnCurrentYear').addEventListener('click', () => {
+      ui.selectedGearYear = Gear.getInitialGearYear(ui.state);
+      renderAll();
+    });
+
+    // Bottom Navs
+    document.querySelectorAll('#mealBottomNav .nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.querySelectorAll('#gearBottomNav .nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchGearTab(btn.dataset.gearTab));
+    });
+
+    // Gear Hero actions & filter jump
+    $('gearHeroCard').addEventListener('click', (e) => {
+      if (e.target.closest('#btnCopyMissingGear')) {
+        const txt = Gear.formatMissingGearReport(ui.state, ui.selectedGearYear);
+        copyTextWithFallback(txt, `Đã sao chép danh sách còn thiếu năm ${ui.selectedGearYear}`);
+        return;
+      }
+      const jumpBtn = e.target.closest('[data-gear-jump-filter]');
+      if (jumpBtn) {
+        ui.gearFilter = jumpBtn.dataset.gearJumpFilter;
+        renderGearYearTab();
+      }
+    });
+
+    // Gear Search & Filter chips
+    $('gearSearchInput').addEventListener('input', (e) => {
+      ui.gearSearch = e.target.value || '';
+      const gearSummary = Gear.computeGearYearSummary(ui.state, ui.selectedGearYear);
+      renderGearChecklist(gearSummary);
+    });
+
+    $('gearFilterRow').addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-gear-filter]');
+      if (!chip) return;
+      ui.gearFilter = chip.dataset.gearFilter;
+      renderGearYearTab();
+    });
+
+    // Gear Checklist interactions (+1 step, full Đủ, − undo 1, Hoàn tác, + Nhớ năm cũ, detail)
+    $('btnAddGearQuick').addEventListener('click', openGearAddModal);
+    $('gearChecklistContainer').addEventListener('click', (e) => {
+      const anchorBtn = e.target.closest('[data-gear-anchor-open]');
+      if (anchorBtn) {
+        e.stopPropagation();
+        openGearDetailModal(anchorBtn.dataset.gearAnchorOpen, 'anchor');
+        return;
+      }
+      const stepBtn = e.target.closest('[data-gear-step]');
+      if (stepBtn) {
+        quickReceiveGear(stepBtn.dataset.gearStep, '', 1);
+        return;
+      }
+      const undoOneBtn = e.target.closest('[data-gear-undo-one]');
+      if (undoOneBtn) {
+        undoLatestGearReceipt(undoOneBtn.dataset.gearUndoOne, true);
+        return;
+      }
+      const undoBtn = e.target.closest('[data-gear-undo]');
+      if (undoBtn) {
+        undoLatestGearReceipt(undoBtn.dataset.gearUndo, false);
+        return;
+      }
+      const quickBtn = e.target.closest('[data-gear-quick]');
+      if (quickBtn) {
+        quickReceiveGear(quickBtn.dataset.gearQuick, quickBtn.dataset.gearVariant || '');
+        return;
+      }
+      const detailBtn = e.target.closest('[data-gear-detail]');
+      if (detailBtn) {
+        openGearDetailModal(detailBtn.dataset.gearDetail);
+      }
+    });
+
+    $('gearChecklistContainer').addEventListener(
+      'toggle',
+      (e) => {
+        const det = e.target;
+        if (det && det.dataset && det.dataset.gearGroup) {
+          ui.gearGroupOpen[det.dataset.gearGroup] = det.open;
+        }
+      },
+      true
+    );
+
+    // Gear History Tab
+    $('btnGearHistYear').addEventListener('click', () => {
+      ui.gearHistScope = 'year';
+      renderGearHistoryTab();
+    });
+    $('btnGearHistAll').addEventListener('click', () => {
+      ui.gearHistScope = 'all';
+      renderGearHistoryTab();
+    });
+    $('gearHistoryList').addEventListener('click', (e) => {
+      const detailBtn = e.target.closest('[data-gear-detail]');
+      if (detailBtn) {
+        openGearDetailModal(detailBtn.dataset.gearDetail);
+        return;
+      }
+      const delBtn = e.target.closest('[data-delete-gear-receipt]');
+      if (delBtn) {
+        const id = delBtn.dataset.deleteGearReceipt;
+        ui.state.gearReceipts = (ui.state.gearReceipts || []).filter((r) => r.id !== id);
+        commitState('Đã xóa lần nhận quân trang');
+      }
+    });
+
+    // Gear Catalog Tab
+    $('btnAddGearItem').addEventListener('click', openGearAddModal);
+    $('gearStartYearSelect').addEventListener('change', (e) => {
+      const yr = Math.max(2020, Math.round(Number(e.target.value) || 2027));
+      ui.state.gearStartYear = yr;
+      if (ui.selectedGearYear < yr) ui.selectedGearYear = yr;
+      commitState(`Đã đặt năm bắt đầu theo dõi từ ${yr}`);
+    });
+    $('btnRestoreDefaultGear').addEventListener('click', () => {
+      const defaults = Gear.createDefaultCatalog();
+      const existingIds = new Set((ui.state.gearItems || []).map((it) => it.id));
+      let added = 0;
+      defaults.forEach((d) => {
+        if (!existingIds.has(d.id)) {
+          ui.state.gearItems.push(d);
+          added += 1;
+        }
+      });
+      if (added === 0) {
+        showToast('Danh mục đã đầy đủ tất cả mặt hàng chuẩn');
+      } else {
+        commitState(`Đã bổ sung ${added} mặt hàng chuẩn vào sổ`);
+      }
+    });
+    $('gearCatalogFilterBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cat-filter]');
+      if (!btn) return;
+      ui.gearCatalogFilter = btn.dataset.catFilter;
+      renderGearCatalogTab();
+    });
+    $('gearSizesCard').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-gear-detail]');
+      if (btn) openGearDetailModal(btn.dataset.gearDetail);
+    });
+    $('gearCatalogList').addEventListener('click', (e) => {
+      const toggleBtn = e.target.closest('[data-gear-toggle-active]');
+      if (toggleBtn) {
+        const it = (ui.state.gearItems || []).find((x) => x.id === toggleBtn.dataset.gearToggleActive);
+        if (!it) return;
+        it.active = it.active === false;
+        commitState(
+          it.active
+            ? `Đã bật "${it.name}" vào sổ theo dõi`
+            : `Đã bỏ bớt "${it.name}" khỏi sổ năm`
+        );
+        return;
+      }
+      const editBtn = e.target.closest('[data-gear-edit-open]');
+      if (editBtn) {
+        openGearDetailModal(editBtn.dataset.gearEditOpen, 'edit');
+        return;
+      }
+      const btn = e.target.closest('[data-gear-detail]');
+      if (btn) openGearDetailModal(btn.dataset.gearDetail);
+    });
+
+    // Quick cycle preset chips in Add Gear Modal
+    document.querySelectorAll('[data-add-cycle]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        $('gearAddLifespan').value = chip.dataset.addCycle;
+      });
+    });
+
+    // Gear Detail Modal
+    $('btnCloseGearDetail').addEventListener('click', closeGearDetailModal);
+    $('gearDetailBackdrop').addEventListener('click', (e) => {
+      if (e.target === $('gearDetailBackdrop')) closeGearDetailModal();
+    });
+    $('gearDetailBody').addEventListener('click', (e) => {
+      const delBtn = e.target.closest('[data-delete-gear-receipt]');
+      if (!delBtn) return;
+      const id = delBtn.dataset.deleteGearReceipt;
+      ui.state.gearReceipts = (ui.state.gearReceipts || []).filter((r) => r.id !== id);
+      commitState('Đã xóa lần nhận quân trang');
+    });
+
+    // Gear Add Modal
+    $('btnCloseGearAdd').addEventListener('click', closeGearAddModal);
+    $('btnCancelGearAdd').addEventListener('click', closeGearAddModal);
+    $('gearAddBackdrop').addEventListener('click', (e) => {
+      if (e.target === $('gearAddBackdrop')) closeGearAddModal();
+    });
+    $('gearAddForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = $('gearAddName').value.trim();
+      if (!name) return;
+      ui.state.gearItems.push({
+        id: Storage.generateId('gitem'),
+        name,
+        category: $('gearAddCategory').value,
+        unit: $('gearAddUnit').value.trim() || 'cái',
+        qtyPerCycle: Math.max(1, Math.round(Number($('gearAddQty').value) || 1)),
+        lifespanYears: Math.max(0, Math.round(Number($('gearAddLifespan').value) || 0)),
+        shared: false,
+        basis: 'Tùy chỉnh đơn vị',
+        note: $('gearAddNote').value.trim(),
+        size: $('gearAddSize').value.trim(),
+        anchorYear: null,
+        active: true,
+      });
+      closeGearAddModal();
+      commitState(`Đã thêm "${name}" vào sổ quân trang`);
     });
 
     // Hero scope toggle
